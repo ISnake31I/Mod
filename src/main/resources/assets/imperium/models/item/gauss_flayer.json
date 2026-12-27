@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "imperium:item/gauss_flayer",
+    "particle": "imperium:item/gauss_flayer"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        7
+      ],
+      "to": [
+        14,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            0,
+            112,
+            128
+          ],
+          "texture": "#layer0"
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            112,
+            128
+          ],
+          "texture": "#layer0"
+        },
+        "east": {
+          "uv": [
+            14,
+            0,
+            16,
+            128
+          ],
+          "texture": "#layer0"
+        },
+        "west": {
+          "uv": [
+            112,
+            0,
+            114,
+            128
+          ],
+          "texture": "#layer0"
+        },
+        "up": {
+          "uv": [
+            16,
+            0,
+            112,
+            2
+          ],
+          "texture": "#layer0"
+        },
+        "down": {
+          "uv": [
+            16,
+            126,
+            112,
+            128
+          ],
+          "texture": "#layer0"
+        }
+      }
+    }
+  ]
+}

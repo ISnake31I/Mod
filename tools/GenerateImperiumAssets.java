@@ -45,6 +45,16 @@ public final class GenerateImperiumAssets {
         write(weaponAtlas("pistol"), items.resolve("bolt_pistol.png"));
         write(weaponAtlas("shoota"), items.resolve("ork_shoota.png"));
         write(weaponAtlas("flesh"), items.resolve("tyranid_fleshborer.png"));
+        write(weaponAtlas("gauss"), items.resolve("gauss_flayer.png"));
+        write(weaponAtlas("pulse"), items.resolve("tau_pulse_rifle.png"));
+        write(weaponAtlas("shuriken"), items.resolve("shuriken_catapult.png"));
+        write(weaponAtlas("chaos"), items.resolve("chaos_bolter.png"));
+        write(weaponAtlas("venom"), items.resolve("venom_cannon.png"));
+        write(ammoIcon(new Color(28, 67, 45), new Color(95, 231, 137)), items.resolve("gauss_cell.png"));
+        write(ammoIcon(new Color(37, 71, 108), new Color(79, 195, 234)), items.resolve("pulse_cell.png"));
+        write(ammoIcon(new Color(85, 78, 64), new Color(218, 228, 216)), items.resolve("shuriken_disc.png"));
+        write(ammoIcon(new Color(70, 32, 43), new Color(179, 62, 72)), items.resolve("chaos_bolt.png"));
+        write(ammoIcon(new Color(63, 39, 78), new Color(179, 224, 97)), items.resolve("venom_spike.png"));
         write(ammoIcon(new Color(25, 68, 96), new Color(65, 205, 244)), items.resolve("plasma_cell.png"));
         write(ammoIcon(new Color(80, 46, 28), new Color(240, 117, 41)), items.resolve("promethium_cell.png"));
         write(ammoIcon(new Color(67, 63, 47), new Color(190, 149, 63)), items.resolve("scrap_round.png"));
@@ -56,6 +66,13 @@ public final class GenerateImperiumAssets {
         write(voxBeacon(), blocks.resolve("vox_beacon.png"));
         write(orkSkin(), entities.resolve("ork_boy.png"));
         write(hormagauntSkin(), entities.resolve("hormagaunt.png"));
+        write(factionWarriorTexture("guardsman"), entities.resolve("guardsman.png"));
+        write(factionWarriorTexture("chaos"), entities.resolve("chaos_marine.png"));
+        write(factionWarriorTexture("necron"), entities.resolve("necron_warrior.png"));
+        write(factionWarriorTexture("tau"), entities.resolve("tau_fire_warrior.png"));
+        write(factionWarriorTexture("aeldari"), entities.resolve("aeldari_guardian.png"));
+        write(factionWarriorTexture("tyranid"), entities.resolve("tyranid_warrior.png"));
+        write(factionWarriorTexture("genestealer"), entities.resolve("genestealer.png"));
         write(exoskeletonTexture(), entities.resolve("astartes_exoskeleton.png"));
         write(armourLayerOne(), armour.resolve("power_armor_layer_1.png"));
         write(armourLayerTwo(), armour.resolve("power_armor_layer_2.png"));
@@ -154,6 +171,11 @@ public final class GenerateImperiumAssets {
             case "pistol" -> { base = new Color(47, 49, 51); highlight = new Color(151, 155, 151); accent = new Color(175, 47, 45); }
             case "shoota" -> { base = new Color(56, 61, 40); highlight = new Color(143, 133, 87); accent = new Color(208, 164, 55); }
             case "flesh" -> { base = new Color(68, 40, 78); highlight = new Color(164, 89, 143); accent = new Color(173, 226, 98); }
+            case "gauss" -> { base = new Color(27, 49, 40); highlight = new Color(104, 151, 127); accent = new Color(86, 255, 142); }
+            case "pulse" -> { base = new Color(42, 66, 97); highlight = new Color(125, 163, 194); accent = new Color(242, 151, 60); }
+            case "shuriken" -> { base = new Color(55, 62, 68); highlight = new Color(160, 181, 190); accent = new Color(112, 221, 211); }
+            case "chaos" -> { base = new Color(58, 31, 39); highlight = new Color(150, 88, 82); accent = new Color(191, 48, 52); }
+            case "venom" -> { base = new Color(52, 39, 67); highlight = new Color(136, 91, 144); accent = new Color(182, 232, 97); }
             default -> { base = IRON; highlight = IRON_LIGHT; accent = GOLD; }
         }
 
@@ -257,6 +279,35 @@ public final class GenerateImperiumAssets {
                 panel(g, 50, 24, 24, 15, new Color(17, 27, 39), GOLD, BLACK);
                 g.setColor(new Color(177, 220, 232)); g.drawOval(56, 24, 13, 13);
                 line(g, GOLD, 62, 22, 62, 40, 1.4F);
+            }
+            if (type.equals("gauss")) {
+                for (int i=0;i<5;i++) {
+                    rect(g,new Color(48,174,103),48+i*6,23,3,16);
+                    rect(g,new Color(159,255,183),49+i*6,24,1,13);
+                }
+                line(g,accent,44,28,82,28,2.0F);
+            } else if (type.equals("pulse")) {
+                panel(g,48,20,31,20,new Color(23,43,66),accent,BLACK);
+                rect(g,accent,52,24,22,3);
+                rect(g,new Color(255,215,145),56,31,14,2);
+            } else if (type.equals("shuriken")) {
+                for(int i=0;i<3;i++) {
+                    g.setColor(new Color(190,205,208));
+                    g.drawOval(48+i*10,26+(i%2)*8,10,10);
+                    line(g,accent,53+i*10,24+(i%2)*8,53+i*10,38+(i%2)*8,1.2F);
+                }
+            } else if (type.equals("chaos")) {
+                for(int i=0;i<5;i++) {
+                    Polygon rune=new Polygon(new int[]{49+i*6,52+i*6,55+i*6},new int[]{26,20,26},3);
+                    g.setColor(accent); g.fillPolygon(rune);
+                }
+                rect(g,new Color(20,12,17),51,32,28,4);
+            } else if (type.equals("venom")) {
+                for(int i=0;i<5;i++) {
+                    g.setColor(new Color(167,82,142));
+                    g.fillOval(48+i*6,24+(i%2)*6,6,7);
+                    g.setColor(accent); g.drawOval(48+i*6,24+(i%2)*6,6,7);
+                }
             }
         }
 
@@ -608,6 +659,86 @@ public final class GenerateImperiumAssets {
         // Tail segments and hind claws.
         facePanel(g,56,96,3,3,new Color(51,29,65),chitinHi,shadow);
         for(int i=0;i<4;i++) line(g,new Color(165,88,150),56,97+i,58,97+i,1.0F);
+        g.dispose();
+        return im;
+    }
+
+    private static BufferedImage factionWarriorTexture(String faction) {
+        BufferedImage im = image(128, 128);
+        Graphics2D g = im.createGraphics();
+        Color armour, highlight, accent, shadow, skin;
+        switch (faction) {
+            case "chaos" -> { armour=new Color(58,29,39); highlight=new Color(151,86,79); accent=new Color(191,50,53); shadow=new Color(20,12,17); skin=new Color(116,73,67); }
+            case "necron" -> { armour=new Color(72,87,81); highlight=new Color(159,171,153); accent=new Color(70,239,147); shadow=new Color(17,26,25); skin=new Color(59,89,79); }
+            case "tau" -> { armour=new Color(49,83,125); highlight=new Color(136,171,202); accent=new Color(226,133,61); shadow=new Color(16,28,43); skin=new Color(77,102,126); }
+            case "aeldari" -> { armour=new Color(65,91,99); highlight=new Color(164,195,191); accent=new Color(82,211,197); shadow=new Color(21,33,40); skin=new Color(152,165,161); }
+            case "tyranid" -> { armour=new Color(69,43,83); highlight=new Color(157,93,144); accent=new Color(177,225,96); shadow=new Color(22,16,31); skin=new Color(112,70,105); }
+            case "genestealer" -> { armour=new Color(65,37,85); highlight=new Color(151,83,158); accent=new Color(173,223,105); shadow=new Color(23,15,34); skin=new Color(105,62,132); }
+            default -> { armour=new Color(68,78,59); highlight=new Color(148,151,108); accent=new Color(177,145,86); shadow=new Color(24,30,24); skin=new Color(180,137,100); }
+        }
+
+        cubeNet(g,0,0,7,8,7,skin,highlight,shadow);
+        cubeNet(g,32,0,8,11,5,armour,highlight,shadow);
+        cubeNet(g,62,0,4,10,4,armour.darker(),highlight,shadow);
+        cubeNet(g,82,0,4,10,4,armour.darker(),highlight,shadow);
+        cubeNet(g,42,32,5,4,5,armour,highlight,shadow);
+        cubeNet(g,66,32,5,4,5,armour,highlight,shadow);
+        cubeNet(g,0,56,4.4F,10,4.4F,armour.darker(),highlight,shadow);
+        cubeNet(g,20,56,4.4F,10,4.4F,armour.darker(),highlight,shadow);
+        cubeNet(g,88,32,6,7,1,armour.brighter(),highlight,shadow);
+
+        // Helmet/face: faction-specific lenses and distinctive brow markings.
+        facePanel(g,7,7,7,8,skin,highlight,shadow);
+        rect(g,shadow,7,9,7,2);
+        rect(g,accent,8,11,2,2);
+        rect(g,accent,12,11,2,2);
+        if(faction.equals("necron")) {
+            rect(g,new Color(53,255,137),8,12,2,1);
+            rect(g,new Color(53,255,137),12,12,2,1);
+        }
+        if(faction.equals("tyranid") || faction.equals("genestealer")) {
+            rect(g,new Color(15,18,26),8,14,6,1);
+            rect(g,new Color(226,203,174),8,15,1,2);
+            rect(g,new Color(226,203,174),13,15,1,2);
+        }
+
+        // Chest plate, belt and faction insignia.
+        facePanel(g,37,5,8,11,armour,highlight,shadow);
+        rect(g,accent,39,7,4,2);
+        rect(g,new Color(12,18,22),38,11,6,1);
+        if(faction.equals("chaos")) {
+            Polygon star = new Polygon(new int[]{40,42,44,42,40,38},new int[]{8,10,12,14,12,10},6);
+            g.setColor(new Color(212,177,128)); g.fillPolygon(star);
+        } else if(faction.equals("necron")) {
+            rect(g,accent,40,8,2,6); rect(g,new Color(32,99,69),38,10,6,2);
+        } else if(faction.equals("tau")) {
+            line(g,accent,39,8,44,14,2.0F); line(g,accent,44,8,39,14,2.0F);
+        } else if(faction.equals("aeldari")) {
+            g.setColor(accent); g.drawOval(39,8,5,6);
+        } else if(faction.equals("tyranid") || faction.equals("genestealer")) {
+            for(int i=0;i<3;i++) line(g,accent,39+i*2,8,41+i*2,14,1.0F);
+        } else {
+            rect(g,new Color(216,202,165),40,8,2,6);
+            line(g,GOLD,38,10,46,10,1.0F);
+        }
+
+        // Shoulder heraldry and forearm details.
+        facePanel(g,47,37,5,4,armour,highlight,shadow);
+        facePanel(g,71,37,5,4,armour,highlight,shadow);
+        for(int i=0;i<4;i++) {
+            rect(g,accent,48+i%2,38+i/2,1,1);
+            rect(g,accent,72+i%2,38+i/2,1,1);
+        }
+        facePanel(g,5,60,4,10,armour.darker(),highlight,shadow);
+        facePanel(g,25,60,4,10,armour.darker(),highlight,shadow);
+        for(int y=62;y<69;y+=2) {
+            line(g,accent,6,y,8,y,1.0F);
+            line(g,accent,26,y,28,y,1.0F);
+        }
+        // Chest inset and unit serial marks.
+        facePanel(g,89,33,6,7,armour,highlight,shadow);
+        rect(g,accent,90,35,4,1);
+        rect(g,shadow,90,38,4,1);
         g.dispose();
         return im;
     }

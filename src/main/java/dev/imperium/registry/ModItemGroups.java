@@ -26,6 +26,11 @@ public final class ModItemGroups {
                         output.accept(ModItems.CHAIN_SWORD);
                         output.accept(ModItems.ORK_SHOOTA);
                         output.accept(ModItems.TYRANID_FLESHBORER);
+                        output.accept(ModItems.NECRON_GAUSS_FLAYER);
+                        output.accept(ModItems.TAU_PULSE_RIFLE);
+                        output.accept(ModItems.AELDARI_SHURIKEN_CATAPULT);
+                        output.accept(ModItems.CHAOS_BOLTER_GUN);
+                        output.accept(ModItems.TYRANID_VENOM_CANNON);
                         output.accept(ModItems.CHARGE_CELL);
                         output.accept(ModItems.BOLT_ROUND);
                         output.accept(ModItems.LAS_BOLT);
@@ -33,16 +38,25 @@ public final class ModItemGroups {
                         output.accept(ModItems.PROMETHIUM_CELL);
                         output.accept(ModItems.SCRAP_ROUND);
                         output.accept(ModItems.BIOMASS_SPIKE);
+                        output.accept(ModItems.GAUSS_CELL);
+                        output.accept(ModItems.PULSE_CELL);
+                        output.accept(ModItems.SHURIKEN_DISC);
+                        output.accept(ModItems.CHAOS_BOLT);
+                        output.accept(ModItems.VENOM_SPIKE);
                         output.accept(ModBlocks.VOX_BEACON_ITEM);
                         output.accept(ModItems.ORK_BOY_SPAWN_EGG);
                         output.accept(ModItems.HORMAGAUNT_SPAWN_EGG);
+                        output.accept(ModItems.GUARDSMAN_SPAWN_EGG);
+                        output.accept(ModItems.CHAOS_MARINE_SPAWN_EGG);
+                        output.accept(ModItems.NECRON_WARRIOR_SPAWN_EGG);
+                        output.accept(ModItems.TAU_FIRE_WARRIOR_SPAWN_EGG);
+                        output.accept(ModItems.AELDARI_GUARDIAN_SPAWN_EGG);
+                        output.accept(ModItems.TYRANID_WARRIOR_SPAWN_EGG);
+                        output.accept(ModItems.GENESTEALER_SPAWN_EGG);
                     })
                     .build()
     );
 
-    public static void initialize() {
-    }
-
-    private ModItemGroups() {
-    }
+    public static void initialize() { }
+    private ModItemGroups() { }
 }
