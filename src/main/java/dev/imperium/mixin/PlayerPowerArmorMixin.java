@@ -21,15 +21,14 @@ public abstract class PlayerPowerArmorMixin {
     private void imperium$resizeAstartes(Pose pose,
             CallbackInfoReturnable<EntityDimensions> cir) {
         if ((Object) this instanceof Player player && PowerArmor.isEquipped(player)) {
-            // Iron Golem class footprint: 1.4 blocks wide and 2.7 blocks high.
-            cir.setReturnValue(cir.getReturnValue().scale(2.333333F, 1.5F));
+            // Astartes scale: still imposing, but no longer Iron-Golem sized.
+            cir.setReturnValue(cir.getReturnValue().scale(1.25F, 1.20F));
         }
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void imperium$refreshExoskeletonDimensions(CallbackInfo ci) {
         if (!((Object) this instanceof Player player)) return;
-
         boolean wearing = PowerArmor.isEquipped(player);
         if (wearing != this.imperium$wasWearingExoskeleton) {
             this.imperium$wasWearingExoskeleton = wearing;

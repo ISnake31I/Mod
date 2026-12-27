@@ -15,7 +15,7 @@ public abstract class PlayerPowerArmorRenderMixin {
     private void imperium$scaleAstartes(AbstractClientPlayer player, PoseStack poseStack,
                                         float partialTick, CallbackInfo ci) {
         if (PowerArmor.isEquipped(player)) {
-            poseStack.scale(2.333333F, 1.5F, 2.333333F);
+            poseStack.scale(1.25F, 1.20F, 1.25F);
         }
     }
 }
