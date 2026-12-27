@@ -11,7 +11,7 @@ public final class ModItemGroups {
     public static final CreativeModeTab IMPERIUM_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             Imperium.id("arsenal"),
-            CreativeModeTab.builder()
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("itemGroup.imperium.arsenal"))
                     .icon(() -> new ItemStack(ModItems.ASTARTES_EXOSKELETON))
                     .displayItems((parameters, output) -> {
