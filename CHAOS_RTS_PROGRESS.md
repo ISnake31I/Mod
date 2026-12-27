@@ -75,3 +75,14 @@ Bone Imp — рабочий; Baby Skeleton — разведчик; Barrel Zombie
 - Геометрия построек пока использует доступные шаблоны Reign of Nether (склеп использует шаблон Mausoleum; другие здания — spruce stockpile, pumpkin farm и haunted house), а не авторские структуры.
 - У GeckoLib-контроллеров пока включены idle/walk анимации; соответствие боевых/кастовых анимаций и эффекты модели нужно пройти визуально в клиенте.
 - Следующие задачи: проверить запуск клиента, исправить возможные runtime ошибки, довести модельные анимации/отрисовку held items и отбалансировать цены/характеристики по результатам матча.
+
+
+## Клиентский запуск пользователя — 2026-12-28
+- Получен лог запуска Minecraft 1.20.1 / Forge 47.4.32 / Java 17.0.21 с аддоном и двумя целевыми модами.
+- Аддон успешно инициализировался; в логе есть `Registered playable faction: chaosrts:chaos`. Таким образом, регистрация фракции не падает на этапе FMLLoadComplete.
+- В предоставленном отрывке нет FATAL или сообщения о завершённом падении JVM; однако лог заканчивается на этапе создания atlas'ов (02:13:21.667), поэтому переход в главное меню и вход в матч по этому файлу подтвердить нельзя.
+- GeckoLib warnings `Unable to parse animation: idle` (3 раза) и `attack` (1 раз) сопоставлены с исходным Born in Chaos JAR: его старые `babyskeleton.animation.json`, `babyskeletondeamon.animation.json`, `boneimp.animation.json` содержат строковый символ `-` в векторе; `scarletpersecutor.animation.json` содержит два таких значения в клипе attack. Используемые аддоном `babyskeleton2`, `boneimp2`, `zombiesinabarrel`, `bonescaller`, `bloodygadfly` проверены отдельно и этих некорректных значений не содержат.
+- Остальные заметные resource/model warnings в этом фрагменте относятся к оригинальным Born in Chaos и Reign of Nether (в том числе invalid model `icysweetness`, отсутствующий/повреждённый `scroll_of_recall`, отсутствующие item models и blockstate variants), а не к пространству имён chaosrts.
+- Исправлен ключ локализации фракции на формат, используемый Reign of Nether: `hud.faction.reignofnether.chaos`.
+- Добавлен `pack.mcmeta` с pack_format 15 для Minecraft 1.20.1, чтобы убрать предупреждение `Missing metadata in pack: mod:chaosrts`.
+- Следующий шаг: пересобрать аддон; пользователь проверяет главное меню, выбор стороны и тестовый матч. Пока не получен дальнейший участок latest.log, запуск до меню/матча остаётся не подтверждённым.
