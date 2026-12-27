@@ -11,9 +11,9 @@ public final class ChaosUnitModel<T extends GeoAnimatable> extends GeoModel<T> {
     private final ResourceLocation animations;
 
     public ChaosUnitModel(String model, String texture, String animations) {
-        this.model = ResourceLocation.fromNamespaceAndPath("born_in_chaos_v1", model);
-        this.texture = ResourceLocation.fromNamespaceAndPath("born_in_chaos_v1", texture);
-        this.animations = ResourceLocation.fromNamespaceAndPath("born_in_chaos_v1", animations);
+        this.model = new ResourceLocation("born_in_chaos_v1", model);
+        this.texture = new ResourceLocation("born_in_chaos_v1", texture);
+        this.animations = new ResourceLocation("born_in_chaos_v1", animations);
     }
 
     @Override
