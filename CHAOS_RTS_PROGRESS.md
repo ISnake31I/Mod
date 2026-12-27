@@ -110,3 +110,14 @@ Bone Imp — рабочий; Baby Skeleton — разведчик; Barrel Zombie
 - SHA-256: `d2cc588972666f9ad01e19624127adef28bc3929db2d9bf95f7cbb355554c481`.
 - Проверено наличие `MatchStartScreenMixin.class`, `chaosrts.mixins.json`, `chaosrts.refmap.json`, записи в mods.toml и manifest.
 - Runtime-тест внедрения в меню ещё не выполнен. Пользователь должен заменить JAR, открыть экран старта Classic (кнопка режима / F9 при наличии стартовых позиций), занять свободную стартовую позицию и выбрать пятый значок «Порождения хаоса». Пока не выбран слот, игрок остаётся наблюдателем; это штатное состояние Reign of Nether.
+
+
+## Диагностическая сборка после отсутствия кнопки — 2026-12-28
+- По сообщению пользователя, предыдущий JAR с Mixin-патчем не показал пятую кнопку; runtime-применение Mixin не было подтверждено.
+- Проверен байткод точного JAR Reign of Nether 1.5.1d: `renderSlotRow` действительно содержит literal `bipush 70`, затем цикл рендера четырёх фракций, затем `renderReadyTile`. Сигнатуры приватных методов также совпали с Mixin invoker.
+- Чтобы убрать хрупкую точку внедрения перед вызовом `renderReadyTile`, вставка пятой кнопки перенесена на `TAIL` метода `renderSlotRow`. Ширина оригинального ряда увеличивается с 70 до 92 px; пятая кнопка рисуется штатным `renderFactionTile` в отдельной позиции слева от Ready.
+- Добавлена диагностическая запись в latest.log при первом выполнении хука: `Chaos RTS: MatchStartScreen faction selector hook active; factionRegistered=true/false`. Она позволяет различить неоткрытый/необработанный экран и отсутствующую запись фракции.
+- Важно: верхний правый угол HUD не является местом выбора фракции. Выбор доступен в отдельном Match Start overlay Classic при наличии стартовых позиций на RTS-карте. Игрок сначала занимает свободный слот (клик по пустому слоту/области с плюсом); затем кнопки фракций становятся активными, так как Reign of Nether включает их только для занятого слота.
+- Workflow run `52153081153` (#56), commit `8645f1354851a167477cfcb6f97565c05ba1fbc9`: Gradle build прошёл, артефакт скачан.
+- Текущий диагностический JAR: `chaos-rts-addon-0.1.0-selector-diagnostic.jar`, 38 885 bytes, SHA-256 `fd75049cf8e1f0eb372016d6156267ad091056aad8194a93b533c08da5b13425`. Проверены mixin config, Forge mods.toml registration, MixinConfigs manifest entry и наличие класса `MatchStartScreenMixin`.
+- Не заявлять, что клиентский Mixin уже отработал: его выполнение ещё нужно подтвердить строкой diagnostic log. Следующий тест — открыть Match Start overlay на RTS-карте со стартовыми слотами и прислать строку `Chaos RTS: MatchStartScreen faction selector hook active` либо последние строки latest.log.
