@@ -50,6 +50,14 @@ public final class GenerateImperiumAssets {
         write(weaponAtlas("shuriken"), items.resolve("shuriken_catapult.png"));
         write(weaponAtlas("chaos"), items.resolve("chaos_bolter.png"));
         write(weaponAtlas("venom"), items.resolve("venom_cannon.png"));
+        write(weaponSprite("las"),items.resolve("lasgun.png"));write(weaponSprite("bolter"),items.resolve("boltgun.png"));
+        write(weaponSprite("rifle"),items.resolve("bolt_rifle.png"));write(weaponSprite("chain"),items.resolve("chainsword.png"));
+        write(weaponSprite("plasma"),items.resolve("plasma_gun.png"));write(weaponSprite("melta"),items.resolve("melta_gun.png"));
+        write(weaponSprite("heavy"),items.resolve("heavy_bolter.png"));write(weaponSprite("pistol"),items.resolve("bolt_pistol.png"));
+        write(weaponSprite("shoota"),items.resolve("ork_shoota.png"));write(weaponSprite("flesh"),items.resolve("tyranid_fleshborer.png"));
+        write(weaponSprite("gauss"),items.resolve("gauss_flayer.png"));write(weaponSprite("pulse"),items.resolve("tau_pulse_rifle.png"));
+        write(weaponSprite("shuriken"),items.resolve("shuriken_catapult.png"));write(weaponSprite("chaos"),items.resolve("chaos_bolter.png"));
+        write(weaponSprite("venom"),items.resolve("venom_cannon.png"));
         write(ammoIcon(new Color(28, 67, 45), new Color(95, 231, 137)), items.resolve("gauss_cell.png"));
         write(ammoIcon(new Color(37, 71, 108), new Color(79, 195, 234)), items.resolve("pulse_cell.png"));
         write(ammoIcon(new Color(85, 78, 64), new Color(218, 228, 216)), items.resolve("shuriken_disc.png"));
@@ -64,6 +72,7 @@ public final class GenerateImperiumAssets {
         write(lasBolt(), items.resolve("las_bolt.png"));
         write(exoskeletonIcon(), items.resolve("astartes_exoskeleton.png"));
         write(voxBeacon(), blocks.resolve("vox_beacon.png"));
+        for(String id:new String[]{"plasteel_panel","imperial_bastion","aquila_shrine","manufactorum","ork_scrap_wall","waaagh_banner","chaos_altar","necron_obelisk","tau_shield_pylon","aeldari_waystone","tyranid_biomass_node","rhino_hull","leman_russ_hull","ork_trukk_hull","dreadnought_hull","titan_hull"})write(structureBlockTexture(id),blocks.resolve(id+".png"));
         write(orkSkin(), entities.resolve("ork_boy.png"));
         write(hormagauntSkin(), entities.resolve("hormagaunt.png"));
         write(factionWarriorTexture("guardsman"), entities.resolve("guardsman.png"));
@@ -73,11 +82,21 @@ public final class GenerateImperiumAssets {
         write(factionWarriorTexture("aeldari"), entities.resolve("aeldari_guardian.png"));
         write(factionWarriorTexture("tyranid"), entities.resolve("tyranid_warrior.png"));
         write(factionWarriorTexture("genestealer"), entities.resolve("genestealer.png"));
+        write(factionWarriorTexture("astartes"),entities.resolve("astartes_intercessor.png"));
+        write(factionWarriorTexture("sister"),entities.resolve("battle_sister.png"));
+        write(factionWarriorTexture("custodian"),entities.resolve("custodian_guard.png"));
+        write(factionWarriorTexture("ork_nob"),entities.resolve("ork_nob.png"));
+        write(factionWarriorTexture("gretchin"),entities.resolve("gretchin.png"));
+        write(factionWarriorTexture("termagant"),entities.resolve("termagant.png"));
+        write(factionWarriorTexture("immortal"),entities.resolve("necron_immortal.png"));
+        write(factionWarriorTexture("crisis"),entities.resolve("tau_crisis_suit.png"));
+        write(factionWarriorTexture("drukhari"),entities.resolve("drukhari_warrior.png"));
+        write(factionWarriorTexture("cultist"),entities.resolve("chaos_cultist.png"));
         write(exoskeletonTexture(), entities.resolve("astartes_exoskeleton.png"));
         write(armourLayerOne(), armour.resolve("power_armor_layer_1.png"));
         write(armourLayerTwo(), armour.resolve("power_armor_layer_2.png"));
         write(icon(), assets.resolve("icon.png"));
-        System.out.println("Generated high-detail 3D weapon atlases, Mk X exoskeleton surfaces and faction textures.");
+        System.out.println("Generated flat 2D weapon sprites, faction construction textures and unit skins.");
     }
 
     private static void write(BufferedImage image, Path path) throws Exception {
@@ -155,6 +174,47 @@ public final class GenerateImperiumAssets {
         g.dispose();
     }
 
+
+
+ private static BufferedImage weaponSprite(String type){
+  BufferedImage im=image(128,128);Graphics2D g=im.createGraphics();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_OFF);Color base,hi,accent,shadow=BLACK;
+  switch(type){
+   case "las"->{base=new Color(59,73,74);hi=new Color(169,181,163);accent=new Color(205,161,83);}
+   case "bolter","rifle","pistol","heavy"->{base=new Color(47,54,59);hi=new Color(160,164,157);accent=new Color(157,46,41);}
+   case "chain"->{base=new Color(70,50,37);hi=new Color(184,148,94);accent=new Color(223,217,192);}
+   case "plasma"->{base=new Color(42,57,72);hi=new Color(134,170,192);accent=new Color(77,213,255);}
+   case "melta"->{base=new Color(69,54,42);hi=new Color(190,143,93);accent=new Color(250,145,51);}
+   case "shoota"->{base=new Color(62,67,44);hi=new Color(159,146,91);accent=new Color(218,169,51);}
+   case "flesh","venom"->{base=new Color(75,45,84);hi=new Color(174,100,160);accent=new Color(183,238,106);}
+   case "gauss"->{base=new Color(33,56,47);hi=new Color(129,175,145);accent=new Color(80,255,150);}
+   case "pulse"->{base=new Color(46,72,103);hi=new Color(147,184,212);accent=new Color(247,163,70);}
+   case "shuriken"->{base=new Color(72,86,92);hi=new Color(200,215,213);accent=new Color(105,229,217);}
+   case "chaos"->{base=new Color(65,31,40);hi=new Color(163,91,84);accent=new Color(214,49,56);}
+   default->{base=IRON;hi=IRON_LIGHT;accent=GOLD;}
+  }
+  if(type.equals("chain")){Polygon b=new Polygon(new int[]{20,101,120,112,31},new int[]{39,31,38,50,57},5);g.setColor(shadow);g.fillPolygon(b);Polygon f=new Polygon(new int[]{24,100,114,108,32},new int[]{39,34,39,47,52},5);g.setColor(new Color(126,137,137));g.fillPolygon(f);line(g,new Color(231,231,214),30,39,104,35,2);for(int i=0;i<17;i++){int x=31+i*4;Polygon t=new Polygon(new int[]{x,x+3,x+4},new int[]{51,61,50},3);g.setColor(i%2==0?new Color(238,237,221):new Color(168,179,177));g.fillPolygon(t);}panel(g,12,51,43,16,new Color(77,51,33),hi,shadow);panel(g,28,64,16,26,new Color(49,47,43),hi,shadow);rect(g,accent,18,54,25,3);rivet(g,18,52,2);rivet(g,51,65,2);}
+  else if(type.equals("flesh")||type.equals("venom")){Polygon b=new Polygon(new int[]{12,26,42,66,91,115,121,103,73,42,23},new int[]{57,42,40,29,39,34,51,65,70,69,67},11);g.setColor(shadow);g.fillPolygon(b);Polygon f=new Polygon(new int[]{18,30,45,68,93,112,115,101,74,43,27},new int[]{54,44,43,34,44,40,52,61,66,65,64},11);g.setColor(base);g.fillPolygon(f);line(g,hi,34,47,103,44,4);for(int i=0;i<7;i++){Polygon t=new Polygon(new int[]{44+i*9,49+i*9,54+i*9},new int[]{42,23+(i%2)*5,42},3);g.setColor(accent);g.fillPolygon(t);}g.setColor(shadow);g.fillOval(85,47,26,18);g.setColor(accent);g.fillOval(92,51,12,10);panel(g,26,63,29,14,base.darker(),hi,shadow);}
+  else{Polygon stock=new Polygon(new int[]{7,31,39,37,28,10},new int[]{45,42,48,64,68,61},6);g.setColor(shadow);g.fillPolygon(stock);panel(g,10,46,27,17,base.darker(),hi,shadow);panel(g,29,36,63,31,base,hi,shadow);panel(g,45,62,17,27,base.darker(),hi,shadow);panel(g,68,61,17,25,base.darker(),hi,shadow);panel(g,81,43,35,14,base.darker(),hi,shadow);rect(g,shadow,112,40,13,20);rect(g,hi,114,43,7,3);rect(g,hi,33,39,44,2);rect(g,shadow,36,58,47,3);rect(g,shadow,43,29,43,8);rect(g,hi,45,30,39,2);rect(g,shadow,51,24,7,9);rect(g,base,53,22,3,7);rect(g,shadow,91,38,8,5);rect(g,accent,93,39,4,2);for(int i=0;i<5;i++)rect(g,shadow,59+i*5,44,2,7);for(int i=0;i<4;i++)rivet(g,34+i*12,63,2);rect(g,accent,38,47,12,3);
+   if(type.equals("plasma"))for(int i=0;i<4;i++){g.setColor(shadow);g.fillOval(65+i*10,34,12,12);g.setColor(accent);g.drawOval(65+i*10,34,12,12);rect(g,new Color(208,248,255),69+i*10,37,4,2);}
+   if(type.equals("melta")){panel(g,91,33,27,29,new Color(75,51,37),hi,shadow);for(int i=0;i<4;i++){rect(g,accent,95+i*5,36,2,22);rect(g,new Color(255,218,148),96+i*5,38,1,16);}}
+   if(type.equals("heavy")){rect(g,shadow,86,35,35,7);rect(g,hi,90,35,29,2);rect(g,shadow,86,55,35,7);rect(g,hi,90,55,29,2);}
+   if(type.equals("pistol")){rect(g,shadow,78,43,28,7);rect(g,hi,82,43,22,2);}
+   if(type.equals("shoota")){Polygon c=new Polygon(new int[]{77,91,119,124,111,86},new int[]{43,35,40,54,59,55},6);g.setColor(new Color(28,31,24));g.fillPolygon(c);line(g,new Color(203,182,117),87,42,119,45,2);rect(g,new Color(174,46,32),28,39,17,9);}
+   if(type.equals("gauss")){rect(g,shadow,82,44,37,8);rect(g,accent,85,46,31,2);for(int i=0;i<5;i++)rect(g,new Color(164,255,194),88+i*6,49,2,1);}
+   if(type.equals("pulse")){panel(g,84,38,35,20,new Color(31,53,81),hi,shadow);rect(g,accent,89,42,24,3);}
+   if(type.equals("shuriken")){panel(g,75,35,38,25,new Color(61,77,87),hi,shadow);g.setColor(accent);g.drawOval(84,39,17,14);g.drawOval(90,42,8,8);}
+   if(type.equals("chaos"))for(int i=0;i<5;i++){Polygon t=new Polygon(new int[]{43+i*9,48+i*9,52+i*9},new int[]{36,20+(i%2)*5,36},3);g.setColor(accent);g.fillPolygon(t);}
+   rect(g,shadow,64,69,21,5);rect(g,hi,67,71,14,2);g.setColor(shadow);g.drawArc(43,58,22,20,190,160);
+  }
+  rect(g,accent,25,84,25,3);rect(g,shadow,25,89,31,2);g.dispose();return im;
+ }
+ private static BufferedImage structureBlockTexture(String id){
+  BufferedImage im=image(16,16);Graphics2D g=im.createGraphics();Color base,hi,accent;
+  switch(id){case "aquila_shrine"->{base=new Color(119,103,78);hi=new Color(211,190,143);accent=GOLD;}case "manufactorum"->{base=new Color(49,56,60);hi=new Color(144,153,151);accent=GOLD;}case "ork_scrap_wall","ork_trukk_hull"->{base=new Color(64,68,44);hi=new Color(150,139,86);accent=RED;}case "waaagh_banner"->{base=new Color(49,85,35);hi=new Color(142,164,79);accent=GOLD;}case "chaos_altar"->{base=new Color(63,35,43);hi=new Color(151,89,81);accent=RED;}case "necron_obelisk"->{base=new Color(42,60,53);hi=new Color(128,164,143);accent=new Color(70,248,149);}case "tau_shield_pylon"->{base=new Color(53,79,107);hi=new Color(146,179,202);accent=new Color(232,144,65);}case "aeldari_waystone"->{base=new Color(70,83,91);hi=new Color(175,202,199);accent=new Color(101,226,215);}case "tyranid_biomass_node"->{base=new Color(70,43,80);hi=new Color(156,92,144);accent=new Color(180,232,103);}case "titan_hull","dreadnought_hull","leman_russ_hull","rhino_hull"->{base=new Color(44,53,59);hi=new Color(136,150,155);accent=RED;}default->{base=new Color(54,61,65);hi=new Color(139,150,151);accent=GOLD;}}
+  rect(g,base.darker(),0,0,16,16);panel(g,1,1,14,14,base,hi,base.darker());line(g,accent,2,3,13,3,1);line(g,base.darker(),2,12,13,12,1);
+  if(id.equals("necron_obelisk")||id.equals("aeldari_waystone")||id.equals("tau_shield_pylon")){rect(g,accent,7,5,2,6);rect(g,hi,6,7,4,2);}else if(id.equals("waaagh_banner")||id.equals("ork_scrap_wall")){line(g,accent,3,6,12,10,2);line(g,hi,3,10,12,6,1);}else if(id.equals("chaos_altar")){for(int i=0;i<3;i++)rect(g,accent,4+i*4,5,2,5);}else{rect(g,accent,6,6,4,4);rect(g,hi,7,7,2,2);}
+  g.dispose();return im;
+ }
 
     private static void atlasTile(Graphics2D g, int index, Color base,
                                    Color highlight, Color accent, String type) {
@@ -720,6 +780,16 @@ public final class GenerateImperiumAssets {
             case "aeldari" -> { armour=new Color(65,91,99); highlight=new Color(164,195,191); accent=new Color(82,211,197); shadow=new Color(21,33,40); skin=new Color(152,165,161); }
             case "tyranid" -> { armour=new Color(69,43,83); highlight=new Color(157,93,144); accent=new Color(177,225,96); shadow=new Color(22,16,31); skin=new Color(112,70,105); }
             case "genestealer" -> { armour=new Color(65,37,85); highlight=new Color(151,83,158); accent=new Color(173,223,105); shadow=new Color(23,15,34); skin=new Color(105,62,132); }
+            case "astartes" -> { armour=new Color(48,65,79); highlight=new Color(145,163,173); accent=new Color(197,160,91); shadow=new Color(18,26,34); skin=new Color(124,143,150); }
+            case "sister" -> { armour=new Color(92,36,47); highlight=new Color(184,147,129); accent=new Color(211,194,163); shadow=new Color(30,18,24); skin=new Color(190,148,116); }
+            case "custodian" -> { armour=new Color(153,111,42); highlight=new Color(237,201,112); accent=new Color(71,45,37); shadow=new Color(33,25,18); skin=new Color(163,137,105); }
+            case "ork_nob" -> { armour=new Color(67,100,43); highlight=new Color(159,157,99); accent=new Color(173,56,35); shadow=new Color(23,31,20); skin=new Color(89,145,54); }
+            case "gretchin" -> { armour=new Color(82,96,55); highlight=new Color(149,139,92); accent=new Color(126,65,41); shadow=new Color(26,32,21); skin=new Color(128,167,82); }
+            case "termagant" -> { armour=new Color(68,43,89); highlight=new Color(147,93,159); accent=new Color(181,224,105); shadow=new Color(21,16,33); skin=new Color(112,72,131); }
+            case "immortal" -> { armour=new Color(84,101,93); highlight=new Color(179,194,173); accent=new Color(57,245,143); shadow=new Color(18,26,24); skin=new Color(63,87,75); }
+            case "crisis" -> { armour=new Color(52,86,127); highlight=new Color(153,185,208); accent=new Color(236,144,63); shadow=new Color(18,31,49); skin=new Color(81,108,136); }
+            case "drukhari" -> { armour=new Color(53,38,72); highlight=new Color(143,111,166); accent=new Color(73,202,193); shadow=new Color(19,15,29); skin=new Color(157,112,160); }
+            case "cultist" -> { armour=new Color(66,39,39); highlight=new Color(145,92,76); accent=new Color(190,55,49); shadow=new Color(27,16,18); skin=new Color(132,91,78); }
             default -> { armour=new Color(68,78,59); highlight=new Color(148,151,108); accent=new Color(177,145,86); shadow=new Color(24,30,24); skin=new Color(180,137,100); }
         }
 

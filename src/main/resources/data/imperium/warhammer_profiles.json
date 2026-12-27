@@ -19,7 +19,8 @@
     "adeptus_astartes": {
       "units": [
         "mk_x_powered_exoskeleton",
-        "bolter infantry"
+        "bolter infantry",
+        "astartes_intercessor"
       ],
       "special_rules": [
         "powered armour",
@@ -28,7 +29,8 @@
     },
     "chaos": {
       "units": [
-        "chaos_marine"
+        "chaos_marine",
+        "chaos_cultist"
       ],
       "special_rules": [
         "heavy armour",
@@ -37,7 +39,8 @@
     },
     "necrons": {
       "units": [
-        "necron_warrior"
+        "necron_warrior",
+        "necron_immortal"
       ],
       "special_rules": [
         "slow self-repair",
@@ -46,7 +49,8 @@
     },
     "tau_empire": {
       "units": [
-        "tau_fire_warrior"
+        "tau_fire_warrior",
+        "tau_crisis_suit"
       ],
       "special_rules": [
         "pulse weapon profile"
@@ -62,7 +66,9 @@
     },
     "orks": {
       "units": [
-        "ork_boy"
+        "ork_boy",
+        "ork_nob",
+        "gretchin"
       ],
       "special_rules": [
         "Waaagh surge",
@@ -73,11 +79,39 @@
       "units": [
         "hormagaunt",
         "tyranid_warrior",
-        "genestealer"
+        "genestealer",
+        "termagant"
       ],
       "special_rules": [
         "leap assault",
         "bio-weapons"
+      ]
+    },
+    "adepta_sororitas": {
+      "units": [
+        "battle_sister"
+      ],
+      "special_rules": [
+        "power-armoured infantry",
+        "bolter and close-combat support"
+      ]
+    },
+    "adeptus_custodes": {
+      "units": [
+        "custodian_guard"
+      ],
+      "special_rules": [
+        "elite heavy infantry",
+        "exceptional durability"
+      ]
+    },
+    "drukhari": {
+      "units": [
+        "drukhari_warrior"
+      ],
+      "special_rules": [
+        "rapid assault",
+        "high mobility"
       ]
     }
   },
@@ -242,5 +276,41 @@
       ]
     }
   },
-  "note": "This data profile records the playable subset currently implemented. It is not a complete catalogue of Warhammer 40,000 factions, units, vehicles, lore or tabletop rules."
+  "note": "Expanded playable conversion, not an exhaustive catalogue of every published Warhammer 40,000 unit, weapon, campaign, vehicle or tabletop rule.",
+  "structures": {
+    "imperial": [
+      "plasteel_panel",
+      "imperial_bastion",
+      "aquila_shrine",
+      "manufactorum",
+      "vox_beacon"
+    ],
+    "orks": [
+      "ork_scrap_wall",
+      "waaagh_banner",
+      "ork_trukk_hull"
+    ],
+    "chaos": [
+      "chaos_altar"
+    ],
+    "necrons": [
+      "necron_obelisk"
+    ],
+    "tau": [
+      "tau_shield_pylon"
+    ],
+    "aeldari": [
+      "aeldari_waystone"
+    ],
+    "tyranids": [
+      "tyranid_biomass_node"
+    ],
+    "vehicle_construction_segments": [
+      "rhino_hull",
+      "leman_russ_hull",
+      "dreadnought_hull",
+      "titan_hull"
+    ]
+  },
+  "structure_mechanics": "Faction shrines periodically heal matching faction creatures within six blocks. Rhino, Leman Russ, Trukk, Dreadnought and Titan segments are construction parts, not drivable vehicles."
 }
