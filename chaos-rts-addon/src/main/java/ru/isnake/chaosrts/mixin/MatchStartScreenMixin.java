@@ -1,14 +1,14 @@
 package ru.isnake.chaosrts.mixin;
 
+import com.mojang.logging.LogUtils;
 import com.solegendary.reignofnether.faction.Faction;
 import com.solegendary.reignofnether.faction.Factions;
 import com.solegendary.reignofnether.matchstart.MatchStartScreen;
 import com.solegendary.reignofnether.startpos.StartPos;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
-import org.spongepowered.asm.mixin.Final;
+import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -16,19 +16,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 /**
- * Reign of Nether 1.5.1d hard-codes Villagers, Monsters, Piglins and Random
- * in MatchStartScreen.renderSlotRow. This mixin adds our playable Chaos faction
- * as a fifth selectable tile and widens the reserved row area to fit it.
+ * Reign of Nether 1.5.1d hard-codes four faction tiles in renderSlotRow.
+ * This mixin reserves one more tile and draws Chaos after the original row.
  */
-@Mixin(MatchStartScreen.class)
+@Mixin(value = MatchStartScreen.class, remap = false)
 public abstract class MatchStartScreenMixin {
-    @Shadow(remap = false) @Final private static int FRAME_SIZE;
-    @Shadow(remap = false) @Final private static int ROW_H;
+    private static final Logger CHAOSRTS_LOGGER = LogUtils.getLogger();
+    private static final AtomicBoolean CHAOSRTS_HOOK_LOGGED = new AtomicBoolean(false);
+    private static final int TILE_SIZE = 22;
+    private static final int ROW_HEIGHT = 26;
 
     @Invoker(value = "renderFactionTile", remap = false)
-    protected abstract void chaosrts$renderFactionTile(GuiGraphics graphics, StartPos startPos, Faction faction,
-                                                        int x, int y, String localName, int mouseX, int mouseY);
+    protected abstract void chaosrts$renderFactionTile(
+            GuiGraphics graphics, StartPos startPos, Faction faction,
+            int x, int y, String localName, int mouseX, int mouseY);
 
     @ModifyConstant(
             method = "renderSlotRow",
@@ -37,36 +41,27 @@ public abstract class MatchStartScreenMixin {
             require = 1
     )
     private int chaosrts$makeRoomForFifthFaction(int original) {
-        // Original 1.5.1d reserves 70 px for the four hard-coded buttons.
-        return original + FRAME_SIZE;
+        return original + TILE_SIZE;
     }
 
-    @Inject(
-            method = "renderSlotRow",
-            remap = false,
-            at = @At(
-                    value = "INVOKE",
-                    remap = false,
-                    target = "Lcom/solegendary/reignofnether/matchstart/MatchStartScreen;renderReadyTile(Lnet/minecraft/client/gui/GuiGraphics;Lcom/solegendary/reignofnether/startpos/StartPos;IILjava/lang/String;II)V"
-            ),
-            require = 1
-    )
+    @Inject(method = "renderSlotRow", at = @At("TAIL"), remap = false, require = 1)
     private void chaosrts$renderChaosFactionTile(
             GuiGraphics graphics, StartPos startPos, String localName,
             int x, int y, int width, int mouseX, int mouseY,
             boolean overlayActive, CallbackInfo ci) {
-        Faction chaos = Factions.getFaction(
-                new ResourceLocation("chaosrts", "chaos"));
-        if (chaos == Factions.NONE) {
+        Faction chaos = Factions.getFaction(new ResourceLocation("chaosrts", "chaos"));
+        if (CHAOSRTS_HOOK_LOGGED.compareAndSet(false, true)) {
+            CHAOSRTS_LOGGER.info("Chaos RTS: MatchStartScreen faction selector hook active; factionRegistered={}",
+                    chaos != Factions.NONE);
+        }
+        if (chaos == null || chaos == Factions.NONE) {
+            CHAOSRTS_LOGGER.warn("Chaos RTS: selector hook ran, but chaosrts:chaos is not in the Reign of Nether faction registry");
             return;
         }
 
-        int readyX = x + width - FRAME_SIZE - 2;
-        int tileY = y + ((ROW_H - FRAME_SIZE) / 2) - 1;
-        int chaosX = readyX - FRAME_SIZE - 8;
-
-        // renderFactionTile creates the normal selectable button and routes
-        // clicks through Reign of Nether's pickFaction flow.
+        int readyX = x + width - TILE_SIZE - 2;
+        int tileY = y + ((ROW_HEIGHT - TILE_SIZE) / 2) - 1;
+        int chaosX = readyX - TILE_SIZE - 8;
         chaosrts$renderFactionTile(graphics, startPos, chaos, chaosX, tileY,
                 localName, mouseX, mouseY);
     }
