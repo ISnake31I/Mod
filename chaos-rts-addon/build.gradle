@@ -13,7 +13,9 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
 
-apply plugin: 'org.spongepowered.mixin'\n\ngroup = 'ru.isnake.chaosrts'
+apply plugin: 'org.spongepowered.mixin'
+
+group = 'ru.isnake.chaosrts'
 version = '0.1.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
@@ -36,14 +38,20 @@ repositories {
     maven { url = 'https://www.cursemaven.com/' }
 }
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'\n    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
     // Compile-only target mod APIs; original mods are not bundled.
     compileOnly fg.deobf('curse.maven:reign-of-nether-rts-in-minecraft-1118855:9574247')
     compileOnly fg.deobf('curse.maven:born-in-chaos-686437:7917933')
     compileOnly fg.deobf('curse.maven:geckolib-388172:6027567')
 }
-mixin {\n    add sourceSets.main, 'chaosrts.refmap.json'\n}\n\ntasks.named('jar', Jar).configure {\n    manifest { attributes(['MixinConfigs': 'chaosrts.mixins.json']) }
+mixin {
+    add sourceSets.main, 'chaosrts.refmap.json'
+}
+
+tasks.named('jar', Jar).configure {
+    manifest { attributes(['MixinConfigs': 'chaosrts.mixins.json']) }
     finalizedBy 'reobfJar'
 }
 
