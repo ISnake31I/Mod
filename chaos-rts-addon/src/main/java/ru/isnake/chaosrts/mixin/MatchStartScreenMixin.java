@@ -23,15 +23,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(MatchStartScreen.class)
 public abstract class MatchStartScreenMixin {
-    @Shadow @Final private static int FRAME_SIZE;
-    @Shadow @Final private static int ROW_H;
+    @Shadow(remap = false) @Final private static int FRAME_SIZE;
+    @Shadow(remap = false) @Final private static int ROW_H;
 
-    @Invoker("renderFactionTile")
+    @Invoker(value = "renderFactionTile", remap = false)
     protected abstract void chaosrts$renderFactionTile(GuiGraphics graphics, StartPos startPos, Faction faction,
                                                         int x, int y, String localName, int mouseX, int mouseY);
 
     @ModifyConstant(
             method = "renderSlotRow",
+            remap = false,
             constant = @Constant(intValue = 70),
             require = 1
     )
@@ -42,8 +43,10 @@ public abstract class MatchStartScreenMixin {
 
     @Inject(
             method = "renderSlotRow",
+            remap = false,
             at = @At(
                     value = "INVOKE",
+                    remap = false,
                     target = "Lcom/solegendary/reignofnether/matchstart/MatchStartScreen;renderReadyTile(Lnet/minecraft/client/gui/GuiGraphics;Lcom/solegendary/reignofnether/startpos/StartPos;IILjava/lang/String;II)V"
             ),
             require = 1
