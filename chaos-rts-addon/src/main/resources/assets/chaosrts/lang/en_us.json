@@ -1,5 +1,4 @@
 {
-  "hud.faction.chaosrts.chaos": "Chaos Spawn",
   "matchstart.reignofnether.faction.chaos": "CHAOS SPAWN",
   "building.chaosrts.crypt": "Crypt of Chaos (Capitol)",
   "building.chaosrts.crypt.description": "The seat of the Chaos Spawn. Trains Bone Imps, scouts and battle units.",
@@ -18,5 +17,6 @@
   "building.chaosrts.farm": "Chaos Garden",
   "building.chaosrts.farm.description": "Produces food for the faction.",
   "building.chaosrts.dwelling": "Haunted Dwelling",
-  "building.chaosrts.dwelling.description": "Increases the population supply."
+  "building.chaosrts.dwelling.description": "Increases the population supply.",
+  "hud.faction.reignofnether.chaos": "Chaos Spawn"
 }
