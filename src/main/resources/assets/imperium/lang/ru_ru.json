@@ -1,0 +1,9 @@
+{
+  "item.imperium.lasgun": "Лазган M36",
+  "item.imperium.boltgun": "Болтер образца Годвин",
+  "item.imperium.charge_cell": "Энергоячейка лазгана",
+  "item.imperium.bolt_round": "Болт-патрон",
+  "block.imperium.vox_beacon": "Вокс-маяк",
+  "entity.imperium.ork_boy": "Орк-парень",
+  "message.imperium.no_ammo": "Нет боеприпасов!"
+}

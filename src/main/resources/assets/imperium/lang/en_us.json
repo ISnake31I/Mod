@@ -1,0 +1,9 @@
+{
+  "item.imperium.lasgun": "M36 Lasgun",
+  "item.imperium.boltgun": "Godwyn-pattern Bolter",
+  "item.imperium.charge_cell": "Lasgun Power Cell",
+  "item.imperium.bolt_round": "Bolt Round",
+  "block.imperium.vox_beacon": "Vox Relay Beacon",
+  "entity.imperium.ork_boy": "Ork Boy",
+  "message.imperium.no_ammo": "No ammunition!"
+}

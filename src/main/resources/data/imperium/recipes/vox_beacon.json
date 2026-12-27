@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": ["GIG", "CRC", "III"],
+  "key": {
+    "G": {"item": "minecraft:gold_ingot"},
+    "I": {"item": "minecraft:iron_ingot"},
+    "C": {"item": "minecraft:copper_ingot"},
+    "R": {"item": "minecraft:redstone"}
+  },
+  "result": {"id": "imperium:vox_beacon", "count": 1}
+}

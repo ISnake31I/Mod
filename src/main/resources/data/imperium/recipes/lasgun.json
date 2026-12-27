@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["III", "RCS", " I "],
+  "key": {
+    "I": {"item": "minecraft:iron_ingot"},
+    "R": {"item": "minecraft:redstone"},
+    "C": {"item": "minecraft:copper_ingot"},
+    "S": {"item": "minecraft:stick"}
+  },
+  "result": {"id": "imperium:lasgun", "count": 1}
+}
