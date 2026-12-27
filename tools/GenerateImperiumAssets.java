@@ -182,7 +182,7 @@ public final class GenerateImperiumAssets {
         // Draw in a horizontal side-view, then angle the complete weapon for the inventory icon.
         g.translate(64, 64);
         g.rotate(-Math.PI / 4.0);
-        g.scale(0.82, 0.82);
+        g.scale(0.72, 0.72);
         g.translate(-64, -64);
 
         if (type.equals("chain")) {
@@ -341,11 +341,23 @@ public final class GenerateImperiumAssets {
             }
         }
 
-        // Distinct surface seams and manufacturer plate; no opaque background tiles.
-        panel(g,40,57,34,8,new Color(18,23,27),highlight,BLACK);
-        g.setColor(new Color(232,223,194));
-        g.setFont(new Font("Dialog",Font.BOLD,6));
-        g.drawString(type.equals("flesh")||type.equals("venom")?"BIO":"MUNITORUM",44,63);
+        // Serial marks are placed on a broad receiver plate, never across the blade.
+        if (type.equals("chain")) {
+            panel(g,13,54,23,7,new Color(18,23,27),highlight,BLACK);
+            g.setColor(new Color(232,223,194));
+            g.setFont(new Font("Dialog",Font.BOLD,6));
+            g.drawString("CHAIN",16,60);
+        } else if (type.equals("flesh") || type.equals("venom")) {
+            panel(g,43,56,31,8,new Color(26,22,32),highlight,BLACK);
+            g.setColor(new Color(232,223,194));
+            g.setFont(new Font("Dialog",Font.BOLD,6));
+            g.drawString("BIO",48,62);
+        } else {
+            panel(g,40,57,34,8,new Color(18,23,27),highlight,BLACK);
+            g.setColor(new Color(232,223,194));
+            g.setFont(new Font("Dialog",Font.BOLD,6));
+            g.drawString("MUNITORUM",44,63);
+        }
         g.dispose();
         return im;
     }
@@ -622,6 +634,25 @@ public final class GenerateImperiumAssets {
         // Scarred scrap armour and crude chest glyph.
         facePanel(g,45,35,12,4,new Color(86,61,38),new Color(171,127,72),shadow);
         rect(g,GOLD,46,36,10,1);
+        // Front of the main torso: scarred hide, a crude leather harness and clan paint.
+        facePanel(g,6,34,11,13,skin,skinHi,shadow);
+        line(g,new Color(92,57,34),7,36,16,39,2.0F);
+        line(g,new Color(92,57,34),7,40,16,43,2.0F);
+        facePanel(g,8,41,7,4,new Color(66,63,43),new Color(151,133,81),shadow);
+        rect(g,new Color(136,35,31),9,42,5,2);
+        line(g,GOLD,10,42,12,43,1.0F);
+        // Uneven rivets and scratches on the shoulder/forearm fronts.
+        for(int i=0;i<4;i++) {
+            rivet(g,6,63+i*2,1);
+            rivet(g,30,63+i*2,1);
+        }
+        line(g,new Color(186,178,132),7,70,9,68,1.0F);
+        line(g,new Color(186,178,132),31,71,33,68,1.0F);
+        // Knee plates and mismatched boot bands on both legs.
+        facePanel(g,5,89,5,4,new Color(76,75,58),IRON_LIGHT,shadow);
+        facePanel(g,29,89,5,4,new Color(76,75,58),IRON_LIGHT,shadow);
+        rect(g,GOLD,6,90,3,1);
+        rect(g,GOLD,30,90,3,1);
         facePanel(g,81,29,7,5,new Color(50,54,49),IRON_LIGHT,shadow);
         rect(g,new Color(133,37,34),82,30,5,3);
         rect(g,GOLD,83,31,3,1);
