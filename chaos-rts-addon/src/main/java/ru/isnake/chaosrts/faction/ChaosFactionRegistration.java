@@ -7,6 +7,9 @@ import com.solegendary.reignofnether.keybinds.Keybindings;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import ru.isnake.chaosrts.buildings.ChaosCrypt;
+import ru.isnake.chaosrts.buildings.ChaosFarm;
+import ru.isnake.chaosrts.buildings.ChaosHauntedHouse;
+import ru.isnake.chaosrts.buildings.ChaosStockpile;
 import ru.isnake.chaosrts.entities.ChaosEntities;
 import ru.isnake.chaosrts.production.ChaosUnitProductionItems;
 
@@ -14,8 +17,7 @@ import ru.isnake.chaosrts.production.ChaosUnitProductionItems;
 public final class ChaosFactionRegistration {
     public static final ResourceLocation FACTION_KEY =
             ResourceLocation.fromNamespaceAndPath("chaosrts", "chaos");
-    public static final ResourceLocation BUILDING_KEY =
-            ResourceLocation.fromNamespaceAndPath("chaosrts", "crypt");
+    private static final String BUILDING_NAMESPACE = "chaosrts";
 
     private ChaosFactionRegistration() {}
 
@@ -32,6 +34,7 @@ public final class ChaosFactionRegistration {
                 .noCubeMap();
         faction.setKey(FACTION_KEY);
         Factions.register(FACTION_KEY, faction);
+        // Factions.register(ResourceLocation, Faction) does not update the playable list.
         Factions.PLAYABLE_FACTIONS.add(FACTION_KEY);
 
         Factions.registerWorkerEntity(faction, ChaosEntities.BONE_IMP.get(),
@@ -46,7 +49,23 @@ public final class ChaosFactionRegistration {
                 ChaosUnitProductionItems.BLOODY_GADFLY);
 
         ChaosCrypt crypt = new ChaosCrypt();
-        Registry.register(ReignOfNetherRegistries.BUILDING, BUILDING_KEY, crypt);
+        Registry.register(ReignOfNetherRegistries.BUILDING,
+                ResourceLocation.fromNamespaceAndPath(BUILDING_NAMESPACE, "crypt"), crypt);
         Factions.registerStartBuilding(faction, crypt, Keybindings.abilitySlot1);
+
+        ChaosStockpile stockpile = new ChaosStockpile();
+        Registry.register(ReignOfNetherRegistries.BUILDING,
+                ResourceLocation.fromNamespaceAndPath(BUILDING_NAMESPACE, "stockpile"), stockpile);
+        Factions.registerBuildings(faction, stockpile, Keybindings.abilitySlot2);
+
+        ChaosFarm farm = new ChaosFarm();
+        Registry.register(ReignOfNetherRegistries.BUILDING,
+                ResourceLocation.fromNamespaceAndPath(BUILDING_NAMESPACE, "farm"), farm);
+        Factions.registerBuildings(faction, farm, Keybindings.abilitySlot3);
+
+        ChaosHauntedHouse dwelling = new ChaosHauntedHouse();
+        Registry.register(ReignOfNetherRegistries.BUILDING,
+                ResourceLocation.fromNamespaceAndPath(BUILDING_NAMESPACE, "dwelling"), dwelling);
+        Factions.registerBuildings(faction, dwelling, Keybindings.abilitySlot4);
     }
 }
