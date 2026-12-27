@@ -42,3 +42,6 @@ mandatory=true
 versionRange="[4.7,5)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="chaosrts.mixins.json"
