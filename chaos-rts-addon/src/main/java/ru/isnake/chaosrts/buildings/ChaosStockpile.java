@@ -6,6 +6,7 @@ import com.solegendary.reignofnether.building.buildings.monsters.SpruceStockpile
 import com.solegendary.reignofnether.keybinds.Keybinding;
 import com.solegendary.reignofnether.resources.ResourceCosts;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 
@@ -21,7 +22,7 @@ public final class ChaosStockpile extends SpruceStockpile {
 
     @Override
     public BuildingPlaceButton getBuildButton(Keybinding hotkey) {
-        Component title = Component.translatable("building.chaosrts.stockpile");
+        MutableComponent title = Component.translatable("building.chaosrts.stockpile");
         return new BuildingPlaceButton(
                 title.getString(), this.icon, hotkey,
                 () -> BuildingClientEvents.getBuildingToPlace() == this,
