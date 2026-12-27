@@ -35,3 +35,10 @@ mandatory=true
 versionRange="[1.7.5]"
 ordering="AFTER"
 side="BOTH"
+
+[[dependencies.chaosrts]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.7,5)"
+ordering="AFTER"
+side="BOTH"
