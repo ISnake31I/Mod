@@ -6,6 +6,7 @@ import com.solegendary.reignofnether.building.buildings.monsters.HauntedHouse;
 import com.solegendary.reignofnether.keybinds.Keybinding;
 import com.solegendary.reignofnether.resources.ResourceCosts;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 
@@ -21,7 +22,7 @@ public final class ChaosHauntedHouse extends HauntedHouse {
 
     @Override
     public BuildingPlaceButton getBuildButton(Keybinding hotkey) {
-        Component title = Component.translatable("building.chaosrts.dwelling");
+        MutableComponent title = Component.translatable("building.chaosrts.dwelling");
         return new BuildingPlaceButton(
                 title.getString(), this.icon, hotkey,
                 () -> BuildingClientEvents.getBuildingToPlace() == this,
