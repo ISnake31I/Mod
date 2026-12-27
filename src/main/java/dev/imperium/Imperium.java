@@ -48,6 +48,8 @@ public class Imperium implements ModInitializer {
             entries.accept(ModItems.CHARGE_CELL);
             entries.accept(ModItems.BOLT_ROUND);
         });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries ->
+                entries.accept(ModItems.ORK_BOY_SPAWN_EGG));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
                 entries.accept(ModBlocks.VOX_BEACON_ITEM));
 
