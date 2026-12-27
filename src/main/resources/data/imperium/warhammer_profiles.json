@@ -1,47 +1,24 @@
 {
-  "edition": "Warhammer 40,000 11th Edition",
-  "conversion": {
-    "movement": "tabletop inches converted to a relative Minecraft movement speed",
-    "wounds": "1 tabletop Wound = 10 Minecraft health points for these infantry profiles",
-    "saves": "armour saves are represented with armour points/toughness; xenos 5+ saves also have a 1-in-3 save roll",
-    "note": "The Minecraft implementation is a playable balance conversion, not a literal tabletop rules engine."
+  "edition_reference": "Warhammer 40,000 11th Edition",
+  "minecraft_conversion": {
+    "movement": "tabletop move converted to relative Minecraft speed",
+    "wounds": "1 Wound is represented as 10 Minecraft health points for these infantry profiles",
+    "saves": "armour saves are represented with armour points and/or a save roll",
+    "weapon_abilities": "Rapid Fire adds an extra projectile against a target inside half range; weapon recoil, projectile velocity and impact profile differ by firearm"
   },
-  "intercessor": {
-    "move": "6in",
-    "toughness": 5,
-    "save": "3+",
-    "wounds": 2,
-    "leadership": "6+",
-    "objective_control": 2,
-    "bolt_rifle": {"range": "24in", "attacks": "1 focused / 2 saturation", "strength": "6 / 5", "ap": -1, "damage": "2 / 1"}
+  "weapons": {
+    "lasgun": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":7,"range_blocks":64,"projectile":"fast, straight, luminous energy bolt","cooldown_ticks":7}},
+    "boltgun": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":12,"range_blocks":48,"projectile":"heavy, slower mass-reactive bolt","impact":"smoke and kinetic sparks","cooldown_ticks":16}},
+    "bolt_rifle": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":10,"range_blocks":72,"projectile":"high-velocity bolt with tighter spread","cooldown_ticks":11}},
+    "chainsword": {"core_ability":"MELEE / rev mechanic","minecraft":{"damage":8,"attack_speed":-2.35,"rev_hold_ticks":8,"impact":"saw audio and contact sparks"}}
   },
-  "ork_boy": {
-    "move": "6in",
-    "toughness": 5,
-    "save": "5+",
-    "wounds": 3,
-    "leadership": "7+",
-    "objective_control": 2,
-    "shoota": {"range": "18in", "attacks": 2, "strength": 4, "ap": 0, "damage": 1},
-    "choppa": {"attacks": 3, "strength": 5, "ap": -1, "damage": 1},
-    "abilities": ["Waaagh!", "Tide of Muscle / charge aggression"]
+  "armour": {
+    "mk_x_powered_exoskeleton": {
+      "minecraft_equipment_slot":"chest",
+      "footprint_blocks":{"width":1.4,"height":2.7},
+      "visual_scale":{"width_depth":2.333333,"height":1.5},
+      "features":["full-body exoskeleton overlay","power backpack","armoured pauldrons","reinforced greaves","helmet visor"]
+    }
   },
-  "hormagaunt": {
-    "move": "10in",
-    "toughness": 3,
-    "save": "5+",
-    "wounds": 1,
-    "leadership": "8+",
-    "objective_control": 2,
-    "hormagaunt_talons": {"attacks": 3, "skill": "4+", "strength": 3, "ap": -1, "damage": 1},
-    "abilities": ["Bounding Leap", "Synapse faction hook reserved for later"]
-  },
-  "terminator_reference": {
-    "move": "5in",
-    "toughness": 6,
-    "save": "2+",
-    "wounds": 3,
-    "invulnerable_save": "4+",
-    "note": "A Terminator armour set and teleport homer are planned as a separate equipment tier."
-  }
+  "note":"The data is a gameplay-oriented conversion. It is not a complete tabletop rules simulator."
 }

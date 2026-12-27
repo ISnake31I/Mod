@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["NIN", "BEB", "ICI"],
+  "key": {
+    "N": {"item": "minecraft:netherite_ingot"},
+    "I": {"item": "minecraft:iron_block"},
+    "B": {"item": "minecraft:iron_ingot"},
+    "E": {"item": "minecraft:nether_star"},
+    "C": {"item": "minecraft:copper_block"}
+  },
+  "result": {"id": "imperium:astartes_exoskeleton", "count": 1}
+}

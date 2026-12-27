@@ -15,8 +15,8 @@ public abstract class PlayerPowerArmorRenderMixin {
     @Inject(method = "scale", at = @At("HEAD"))
     private void imperium$scaleAstartes(LivingEntity entity, PoseStack poseStack,
                                         float partialTick, CallbackInfo ci) {
-        if (entity instanceof Player player && PowerArmor.isComplete(player)) {
-            poseStack.scale(1.6667F, 1.6667F, 1.6667F);
+        if (entity instanceof Player player && PowerArmor.isEquipped(player)) {
+            poseStack.scale(2.333333F, 1.5F, 2.333333F);
         }
     }
 }
