@@ -23,7 +23,7 @@ public final class ChaosCrypt extends Mausoleum {
     public ChaosCrypt() {
         super();
         this.name = "Crypt of Chaos";
-        this.icon = ResourceLocation.fromNamespaceAndPath(
+        this.icon = new ResourceLocation(
                 "born_in_chaos_v1", "textures/entities/bonescaller.png");
         this.productions = new ProductionItemList();
         this.productions.add(ChaosUnitProductionItems.BONE_IMP, Keybindings.abilitySlot1);
