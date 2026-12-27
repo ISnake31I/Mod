@@ -8,7 +8,7 @@ import ru.isnake.chaosrts.entities.ChaosUnitCosts;
 /** Production definitions are independent from Born in Chaos survival spawn rules. */
 public final class ChaosUnitProductionItems {
     private static ResourceLocation icon(String path) {
-        return ResourceLocation.fromNamespaceAndPath("born_in_chaos_v1", "textures/entities/" + path + ".png");
+        return new ResourceLocation("born_in_chaos_v1", "textures/entities/" + path + ".png");
     }
 
     public static final ChaosUnitProductionItem BONE_IMP = new ChaosUnitProductionItem(
