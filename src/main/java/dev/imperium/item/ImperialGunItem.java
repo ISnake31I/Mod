@@ -1,6 +1,7 @@
 package dev.imperium.item;
 
 import dev.imperium.registry.ModEntities;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -11,7 +12,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -46,10 +46,16 @@ public class ImperialGunItem extends Item {
         this.rapidFire = rapidFire;
     }
 
+    /**
+     * A single right-click fires immediately. This avoids relying on the
+     * charge/release path, which could leave players aiming without firing.
+     */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack weapon = player.getItemInHand(hand);
-        if (player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(weapon);
+        if (player.getCooldowns().isOnCooldown(this)) {
+            return InteractionResultHolder.fail(weapon);
+        }
 
         if (!player.getAbilities().instabuild && countAmmo(player) < 1) {
             if (level.isClientSide) {
@@ -58,61 +64,50 @@ public class ImperialGunItem extends Item {
             }
             return InteractionResultHolder.fail(weapon);
         }
-        // CROSSBOW use animation gives the weapon a proper braced/aiming pose.
-        return InteractionResultHolder.consume(weapon);
-    }
 
-    @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.CROSSBOW;
-    }
-
-    @Override
-    public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        return 72000;
-    }
-
-    @Override
-    public void releaseUsing(ItemStack weapon, Level level, LivingEntity entity, int timeLeft) {
-        if (!(entity instanceof Player player) || level.isClientSide) return;
-        if (player.getCooldowns().isOnCooldown(this)) return;
-
-        double targetDistance = getTargetDistance(level, player);
-        boolean closeRapidFire = this.rapidFire && targetDistance > 0.0D
-                && targetDistance <= this.range * 0.5D && countAmmo(player) >= 2;
-
-        ItemStack ammo = findAmmo(player);
-        if (ammo.isEmpty()) {
-            player.displayClientMessage(
-                    net.minecraft.network.chat.Component.translatable("message.imperium.no_ammo"), true);
-            return;
+        if (level.isClientSide) {
+            return InteractionResultHolder.sidedSuccess(weapon, true);
         }
 
+        double targetDistance = getTargetDistance(level, player);
+        boolean rapidBurst = this.rapidFire && targetDistance > 0.0D
+                && targetDistance <= this.range * 0.5D && countAmmo(player) >= 2;
+
         if (!player.getAbilities().instabuild) {
-            ammo.shrink(1);
-            if (closeRapidFire) {
-                ItemStack second = findAmmo(player);
-                if (!second.isEmpty()) second.shrink(1);
-                else closeRapidFire = false;
+            ItemStack firstRound = findAmmo(player);
+            if (firstRound.isEmpty()) {
+                return InteractionResultHolder.fail(weapon);
+            }
+            firstRound.shrink(1);
+            if (rapidBurst) {
+                ItemStack secondRound = findAmmo(player);
+                if (secondRound.isEmpty()) {
+                    rapidBurst = false;
+                } else {
+                    secondRound.shrink(1);
+                }
             }
         }
 
         fire(level, player, 0.0F);
-        if (closeRapidFire) {
+        if (rapidBurst) {
             fire(level, player, player.getRandom().nextBoolean() ? 1.15F : -1.15F);
         }
 
         player.getCooldowns().addCooldown(this, this.cooldownTicks);
-        InteractionHand usedHand = player.getUsedItemHand();
-        weapon.hurtAndBreak(1, player, usedHand == InteractionHand.MAIN_HAND
+        weapon.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND
                 ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
-        player.swing(usedHand, true);
+        player.swing(hand, true);
+        return InteractionResultHolder.sidedSuccess(weapon, false);
     }
 
     private int countAmmo(Player player) {
         int count = 0;
         for (ItemStack stack : player.getInventory().items) {
             if (stack.is(this.ammunition)) count += stack.getCount();
+        }
+        if (player.getOffhandItem().is(this.ammunition)) {
+            count += player.getOffhandItem().getCount();
         }
         return count;
     }
@@ -121,7 +116,8 @@ public class ImperialGunItem extends Item {
         for (ItemStack stack : player.getInventory().items) {
             if (stack.is(this.ammunition) && !stack.isEmpty()) return stack;
         }
-        return ItemStack.EMPTY;
+        ItemStack offhand = player.getOffhandItem();
+        return offhand.is(this.ammunition) && !offhand.isEmpty() ? offhand : ItemStack.EMPTY;
     }
 
     private double getTargetDistance(Level level, Player player) {
@@ -149,9 +145,7 @@ public class ImperialGunItem extends Item {
 
         Vec3 muzzle = player.getEyePosition().add(player.getLookAngle().scale(0.55D));
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(this.lasWeapon
-                            ? net.minecraft.core.particles.ParticleTypes.END_ROD
-                            : net.minecraft.core.particles.ParticleTypes.FLAME,
+            serverLevel.sendParticles(this.lasWeapon ? ParticleTypes.END_ROD : ParticleTypes.FLAME,
                     muzzle.x, muzzle.y, muzzle.z, this.lasWeapon ? 4 : 7,
                     0.05D, 0.05D, 0.05D, 0.025D);
         }

@@ -29,6 +29,12 @@ public final class PowerArmor {
         return player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ASTARTES_EXOSKELETON);
     }
 
+    public static boolean otherArmorSlotsEmpty(Player player) {
+        return player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+                && player.getItemBySlot(EquipmentSlot.LEGS).isEmpty()
+                && player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
+    }
+
     private PowerArmor() {
     }
 }

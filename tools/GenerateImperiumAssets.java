@@ -39,6 +39,16 @@ public final class GenerateImperiumAssets {
         write(boltgun(), items.resolve("boltgun.png"));
         write(boltRifle(), items.resolve("bolt_rifle.png"));
         write(chainsword(), items.resolve("chainsword.png"));
+        write(weaponAtlas("plasma"), items.resolve("plasma_gun.png"));
+        write(weaponAtlas("melta"), items.resolve("melta_gun.png"));
+        write(weaponAtlas("heavy"), items.resolve("heavy_bolter.png"));
+        write(weaponAtlas("pistol"), items.resolve("bolt_pistol.png"));
+        write(weaponAtlas("shoota"), items.resolve("ork_shoota.png"));
+        write(weaponAtlas("flesh"), items.resolve("tyranid_fleshborer.png"));
+        write(ammoIcon(new Color(25, 68, 96), new Color(65, 205, 244)), items.resolve("plasma_cell.png"));
+        write(ammoIcon(new Color(80, 46, 28), new Color(240, 117, 41)), items.resolve("promethium_cell.png"));
+        write(ammoIcon(new Color(67, 63, 47), new Color(190, 149, 63)), items.resolve("scrap_round.png"));
+        write(ammoIcon(new Color(68, 39, 78), new Color(163, 220, 91)), items.resolve("biomass_spike.png"));
         write(chargeCell(), items.resolve("charge_cell.png"));
         write(boltRound(), items.resolve("bolt_round.png"));
         write(lasBolt(), items.resolve("las_bolt.png"));
@@ -108,102 +118,122 @@ public final class GenerateImperiumAssets {
         BufferedImage im = image(128, 128);
         Graphics2D g = im.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        Color base = type.equals("las") ? new Color(52, 62, 59)
-                : type.equals("bolt") ? new Color(40, 43, 45)
-                : type.equals("rifle") ? new Color(31, 51, 72)
-                : new Color(42, 44, 44);
-        Color highlight = type.equals("rifle") ? BLUE_LIGHT : IRON_LIGHT;
-        Color accent = type.equals("las") ? new Color(55, 183, 197)
-                : type.equals("rifle") ? GOLD : RED;
 
-        rect(g, BLACK, 0, 0, 128, 128);
-        for (int row = 0; row < 8; row++) {
-            for (int col = 0; col < 8; col++) {
-                int x = col * 16, y = row * 16;
-                Color variation = new Color(
-                        Math.max(0, Math.min(255, base.getRed() + (col % 3 - 1) * 7)),
-                        Math.max(0, Math.min(255, base.getGreen() + (row % 3 - 1) * 6)),
-                        Math.max(0, Math.min(255, base.getBlue() + ((row + col) % 3 - 1) * 5)));
-                panel(g, x + 1, y + 1, 14, 14, variation, highlight, BLACK);
-                if ((row + col) % 2 == 0) {
-                    rect(g, accent, x + 3, y + 4, 2, 8);
-                    rect(g, new Color(13, 17, 18), x + 5, y + 4, 1, 8);
-                } else {
-                    line(g, accent, x + 4, y + 5, x + 12, y + 5, 1.5F);
-                    line(g, new Color(20, 24, 25), x + 4, y + 10, x + 12, y + 10, 1.0F);
-                }
-                rivet(g, x + 3, y + 3, 1);
-                rivet(g, x + 12, y + 12, 1);
-            }
+        Color base;
+        Color highlight;
+        Color accent;
+        switch (type) {
+            case "las" -> { base = new Color(43, 59, 54); highlight = new Color(131, 151, 139); accent = new Color(56, 205, 214); }
+            case "bolt" -> { base = new Color(38, 42, 44); highlight = new Color(133, 139, 134); accent = new Color(155, 43, 43); }
+            case "rifle" -> { base = new Color(32, 49, 66); highlight = BLUE_LIGHT; accent = GOLD; }
+            case "plasma" -> { base = new Color(26, 43, 68); highlight = new Color(104, 151, 190); accent = new Color(69, 189, 255); }
+            case "melta" -> { base = new Color(58, 43, 31); highlight = new Color(166, 119, 71); accent = new Color(232, 102, 34); }
+            case "heavy" -> { base = new Color(31, 34, 36); highlight = new Color(124, 129, 128); accent = new Color(196, 160, 87); }
+            case "pistol" -> { base = new Color(44, 46, 48); highlight = new Color(155, 155, 145); accent = new Color(167, 49, 46); }
+            case "shoota" -> { base = new Color(54, 60, 39); highlight = new Color(133, 128, 86); accent = new Color(192, 154, 57); }
+            case "flesh" -> { base = new Color(62, 38, 76); highlight = new Color(151, 82, 137); accent = new Color(166, 222, 91); }
+            default -> { base = new Color(43, 43, 42); highlight = IRON_LIGHT; accent = GOLD; }
         }
 
-        // Instrument markings, serial plates, heat vents and warning hatches.
-        for (int row = 0; row < 4; row++) {
-            int y = row * 32;
-            panel(g, 67, y + 3, 25, 10, new Color(23, 30, 34), highlight, BLACK);
-            for (int i = 0; i < 5; i++) {
-                line(g, accent, 70 + i * 4, y + 5, 70 + i * 4, y + 10, 1.0F);
-            }
-            panel(g, 98, y + 3, 26, 10, new Color(24, 27, 28), GOLD, BLACK);
-            if (row % 2 == 0) {
-                for (int i = 0; i < 6; i++) {
-                    line(g, new Color(211, 176, 92), 100 + i * 4, y + 4, 103 + i * 4, y + 11, 1.5F);
-                }
-            } else {
-                rect(g, RED, 102, y + 5, 18, 5);
-                rect(g, new Color(232, 214, 175), 107, y + 6, 8, 2);
-            }
+        rect(g, new Color(13, 16, 18), 0, 0, 128, 128);
+        g.setPaint(new GradientPaint(0, 4, highlight, 128, 120, base));
+        g.fillRect(3, 3, 122, 122);
+        panel(g, 5, 5, 118, 118, base, highlight, BLACK);
+
+        // A continuous industrial surface: no repeating checkerboard of square tiles.
+        panel(g, 9, 12, 110, 30, base.darker(), highlight, BLACK);
+        rect(g, accent, 12, 14, 104, 3);
+        rect(g, new Color(16, 20, 22), 12, 18, 104, 2);
+        for (int i = 0; i < 13; i++) {
+            int x = 14 + i * 8;
+            line(g, new Color(18, 22, 23), x, 24, x + 4, 38, 1.4F);
+            line(g, new Color(180, 177, 154, 105), x + 2, 23, x + 5, 36, 0.8F);
         }
 
-        if (type.equals("las")) {
+        panel(g, 10, 49, 108, 48, base, highlight, BLACK);
+        panel(g, 15, 54, 98, 36, base.brighter(), highlight, BLACK);
+        rect(g, new Color(14, 18, 20), 19, 59, 90, 2);
+        rect(g, accent, 19, 62, 90, 2);
+        rect(g, new Color(16, 20, 22), 19, 66, 90, 2);
+
+        panel(g, 20, 72, 39, 12, new Color(18, 22, 24), highlight, BLACK);
+        for (int i = 0; i < 6; i++) line(g, accent, 24 + i * 5, 74, 24 + i * 5, 82, 1.7F);
+        panel(g, 67, 72, 39, 12, new Color(18, 22, 24), highlight, BLACK);
+        for (int i = 0; i < 7; i++) {
+            line(g, new Color(16, 20, 22), 71 + i * 5, 74, 71 + i * 5, 82, 2.1F);
+            line(g, highlight, 72 + i * 5, 74, 72 + i * 5, 82, 0.7F);
+        }
+
+        for (int i = 0; i < 10; i++) {
+            rivet(g, 12 + i * 11, 10, 2);
+            rivet(g, 12 + i * 11, 116, 2);
+        }
+        panel(g, 17, 101, 43, 13, new Color(22, 26, 27), GOLD, BLACK);
+        g.setColor(new Color(226, 218, 188));
+        g.setFont(new Font("Dialog", Font.BOLD, 8));
+        g.drawString(type.equals("flesh") ? "BIO-09" : "MUNITORUM", 21, 110);
+        for (int i = 0; i < 7; i++) line(g, GOLD, 83 + i * 5, 102, 86 + i * 5, 112, 1.8F);
+
+        if (type.equals("plasma")) {
             for (int i = 0; i < 5; i++) {
-                rect(g, new Color(35, 198, 220), 8 + i * 6, 104, 3, 12);
-                rect(g, new Color(162, 239, 238), 9 + i * 6, 106, 1, 8);
+                rect(g, new Color(42, 160, 227), 23 + i * 16, 45, 8, 4);
+                rect(g, new Color(186, 239, 255), 25 + i * 16, 45, 2, 4);
             }
-            panel(g, 5, 4, 55, 14, new Color(34, 47, 45), new Color(122, 139, 125), BLACK);
-            g.setColor(new Color(40, 220, 230));
-            g.fillOval(22, 38, 12, 12);
-            g.setColor(new Color(189, 247, 235));
-            g.drawOval(19, 35, 18, 18);
-        } else if (type.equals("bolt")) {
-            panel(g, 5, 4, 56, 14, new Color(34, 37, 39), new Color(130, 131, 123), BLACK);
-            rect(g, RED, 10, 7, 42, 5);
-            for (int i = 0; i < 7; i++) {
-                rivet(g, 8 + i * 7, 24, 2);
-                line(g, new Color(209, 195, 159), 8 + i * 7, 29, 8 + i * 7, 36, 1.0F);
+        } else if (type.equals("melta")) {
+            for (int i = 0; i < 5; i++) {
+                rect(g, new Color(220, 90, 36), 23 + i * 16, 45, 8, 4);
+                rect(g, new Color(246, 190, 107), 25 + i * 16, 45, 2, 4);
             }
-            panel(g, 5, 90, 58, 24, new Color(30, 33, 34), GOLD, BLACK);
-            g.setColor(new Color(217, 194, 146));
-            g.setFont(new Font("Dialog", Font.BOLD, 10));
-            g.drawString("A-998", 13, 106);
-        } else if (type.equals("rifle")) {
-            panel(g, 5, 4, 56, 14, new Color(21, 37, 56), BLUE_LIGHT, BLACK);
-            rect(g, GOLD, 10, 7, 42, 3);
-            // Small target reticle / optic motif.
-            g.setColor(new Color(176, 216, 226));
-            g.drawOval(12, 36, 28, 28);
-            line(g, GOLD, 26, 31, 26, 68, 1.5F);
-            line(g, GOLD, 7, 50, 45, 50, 1.5F);
-            panel(g, 5, 90, 58, 24, new Color(21, 35, 49), GOLD, BLACK);
-            g.setColor(new Color(217, 220, 215));
-            g.setFont(new Font("Dialog", Font.BOLD, 9));
-            g.drawString("MK II / 40K", 9, 105);
-        } else {
-            // Exposed cutting-chain pattern for the chainsword.
-            panel(g, 4, 3, 58, 20, new Color(28, 31, 32), IRON_LIGHT, BLACK);
-            for (int i = 0; i < 9; i++) {
-                Polygon tooth = new Polygon(
-                        new int[]{5 + i * 6, 10 + i * 6, 13 + i * 6},
-                        new int[]{31, 19, 31}, 3);
-                g.setColor(i % 2 == 0 ? new Color(221, 223, 210) : GOLD);
+        } else if (type.equals("shoota")) {
+            for (int i = 0; i < 4; i++) line(g, new Color(36, 39, 28), 21, 45 + i * 5, 104, 45 + i * 5, 2.2F);
+            rect(g, accent, 20, 92, 82, 3);
+        } else if (type.equals("flesh")) {
+            for (int i = 0; i < 8; i++) {
+                g.setColor(new Color(157, 71, 133));
+                g.fillOval(20 + i * 11, 44 + (i % 2) * 5, 6, 6);
+                g.setColor(accent);
+                g.drawOval(20 + i * 11, 44 + (i % 2) * 5, 6, 6);
+            }
+        } else if (type.equals("chain")) {
+            for (int i = 0; i < 12; i++) {
+                Polygon tooth = new Polygon(new int[]{16 + i * 8, 20 + i * 8, 23 + i * 8},
+                        new int[]{46, 39, 46}, 3);
+                g.setColor(i % 2 == 0 ? new Color(225, 225, 208) : GOLD);
                 g.fillPolygon(tooth);
             }
-            rect(g, RED, 8, 41, 46, 8);
-            rect(g, new Color(222, 203, 151), 12, 43, 38, 2);
-            for (int i = 0; i < 6; i++) rivet(g, 10 + i * 8, 59, 2);
+            rect(g, RED, 15, 49, 95, 4);
+        } else if (type.equals("las")) {
+            panel(g, 23, 45, 82, 5, new Color(16, 27, 30), accent, BLACK);
+            rect(g, new Color(177, 247, 237), 30, 46, 66, 2);
+        } else if (type.equals("bolt") || type.equals("heavy") || type.equals("pistol")) {
+            rect(g, accent, 24, 45, 76, 4);
+            for (int i = 0; i < 9; i++) rivet(g, 25 + i * 9, 52, 1);
+        } else if (type.equals("rifle")) {
+            panel(g, 24, 45, 82, 6, new Color(17, 27, 39), GOLD, BLACK);
+            g.setColor(new Color(173, 211, 223));
+            g.drawOval(53, 44, 24, 24);
+            line(g, GOLD, 65, 42, 65, 72, 1.2F);
         }
+
         g.dispose();
-        textureNoise(im, type.hashCode() * 51L, new Color(12, 15, 17), new Color(194, 184, 155), 1500);
+        textureNoise(im, type.hashCode() * 51L, new Color(12, 15, 17), new Color(194, 184, 155), 700);
+        return im;
+    }
+
+    private static BufferedImage ammoIcon(Color casing, Color accent) {
+        BufferedImage im = image(64, 64);
+        Graphics2D g = im.createGraphics();
+        rect(g, new Color(10, 14, 17), 0, 0, 64, 64);
+        panel(g, 10, 6, 44, 52, casing, IRON_LIGHT, BLACK);
+        panel(g, 16, 11, 32, 42, casing.brighter(), accent, BLACK);
+        rect(g, accent, 22, 17, 20, 29);
+        rect(g, new Color(233, 226, 203), 27, 19, 4, 25);
+        rect(g, BLACK, 17, 45, 30, 4);
+        rect(g, GOLD, 19, 50, 26, 3);
+        rivet(g, 14, 12, 2); rivet(g, 50, 12, 2);
+        rivet(g, 14, 52, 2); rivet(g, 50, 52, 2);
+        g.dispose();
+        textureNoise(im, casing.getRGB() * 31L, BLACK, IRON_LIGHT, 180);
         return im;
     }
 

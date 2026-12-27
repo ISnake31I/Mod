@@ -4,7 +4,8 @@
   "package": "dev.imperium.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "PlayerPowerArmorMixin"
+    "PlayerPowerArmorMixin",
+    "ArmorSlotMixin"
   ],
   "client": [
     "PlayerPowerArmorRenderMixin"
