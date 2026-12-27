@@ -28,3 +28,10 @@ dependencies {
 tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
+
+tasks.register('checkRoster', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ru.isnake.chaosrts.balance.RosterCheck'
+}
+tasks.named('check').configure { dependsOn 'checkRoster' }
