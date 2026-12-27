@@ -155,8 +155,151 @@ public final class GenerateImperiumAssets {
         g.dispose();
     }
 
+
+    private static void atlasTile(Graphics2D g, int index, Color base,
+                                   Color highlight, Color accent, String type) {
+        int x = (index % 8) * 16;
+        int y = (index / 8) * 16;
+        rect(g, BLACK, x, y, 16, 16);
+        panel(g, x + 1, y + 1, 14, 14, base, highlight, BLACK);
+
+        if (type.equals("chain")) {
+            if (index <= 3) {
+                rect(g, new Color(49, 56, 61), x + 2, y + 3, 12, 10);
+                rect(g, new Color(164, 174, 174), x + 2, y + 3, 12, 2);
+                for (int i = 0; i < 4; i++) {
+                    int tx = x + 3 + i * 3;
+                    Polygon tooth = new Polygon(
+                            new int[]{tx, tx + 2, tx + 3},
+                            new int[]{y + 5, y + 11, y + 6}, 3);
+                    g.setColor(i % 2 == 0 ? new Color(235, 234, 218) : new Color(188, 195, 190));
+                    g.fillPolygon(tooth);
+                }
+                line(g, new Color(25, 30, 34), x + 2, y + 12, x + 13, y + 12, 1.0F);
+            } else if (index == 4 || index == 7) {
+                panel(g, x + 3, y + 2, 10, 12, new Color(72, 43, 30),
+                        new Color(171, 120, 71), BLACK);
+                for (int yy = y + 4; yy < y + 13; yy += 3)
+                    line(g, new Color(33, 25, 22), x + 4, yy, x + 12, yy, 1.2F);
+                rivet(g, x + 5, y + 4, 1);
+                rivet(g, x + 11, y + 12, 1);
+            } else {
+                panel(g, x + 2, y + 2, 12, 12, base.darker(), highlight, BLACK);
+                rect(g, accent, x + 3, y + 4, 10, 2);
+                for (int i = 0; i < 3; i++) rivet(g, x + 4 + i * 4, y + 11, 1);
+            }
+            return;
+        }
+
+        if (type.equals("flesh") || type.equals("venom")) {
+            g.setColor(base.darker());
+            g.fillOval(x + 2, y + 2, 12, 12);
+            g.setColor(base);
+            g.fillOval(x + 3, y + 3, 10, 10);
+            for (int i = 0; i < 4; i++)
+                line(g, highlight, x + 4 + i * 2, y + 4, x + 5 + i * 2, y + 12, 1.0F);
+            g.setColor(accent);
+            g.fillOval(x + 6, y + 6, 4, 4);
+            g.setColor(new Color(226, 250, 192));
+            g.drawOval(x + 6, y + 6, 4, 4);
+            return;
+        }
+
+        switch (index) {
+            case 0 -> {
+                panel(g, x + 2, y + 3, 12, 10, base.brighter(), highlight, BLACK);
+                rect(g, accent, x + 3, y + 5, 10, 2);
+                rect(g, new Color(17, 22, 25), x + 3, y + 9, 10, 2);
+                rivet(g, x + 4, y + 4, 1);
+                rivet(g, x + 12, y + 12, 1);
+            }
+            case 1 -> {
+                rect(g, new Color(19, 23, 27), x + 2, y + 6, 12, 4);
+                rect(g, highlight, x + 2, y + 5, 12, 2);
+                rect(g, base, x + 3, y + 7, 10, 2);
+                for (int i = 0; i < 4; i++)
+                    line(g, BLACK, x + 4 + i * 2, y + 6, x + 4 + i * 2, y + 10, 1.0F);
+            }
+            case 2 -> {
+                panel(g, x + 2, y + 2, 12, 12, new Color(20, 25, 29), highlight, BLACK);
+                g.setColor(accent); g.drawOval(x + 4, y + 4, 8, 8);
+                g.setColor(new Color(10, 14, 18)); g.fillOval(x + 6, y + 6, 4, 4);
+                rect(g, highlight, x + 7, y + 2, 2, 2);
+            }
+            case 3 -> {
+                panel(g, x + 2, y + 2, 12, 12, base.darker(), highlight, BLACK);
+                for (int yy = y + 4; yy < y + 13; yy += 3)
+                    line(g, new Color(18, 22, 24), x + 3, yy, x + 13, yy, 1.4F);
+                rect(g, accent, x + 4, y + 3, 8, 1);
+            }
+            case 4 -> {
+                panel(g, x + 2, y + 2, 12, 12, new Color(19, 31, 40), highlight, BLACK);
+                rect(g, accent, x + 4, y + 4, 8, 3);
+                rect(g, new Color(205, 244, 246), x + 5, y + 5, 5, 1);
+                for (int yy = y + 9; yy < y + 13; yy += 2)
+                    rect(g, highlight, x + 4, yy, 8, 1);
+            }
+            case 5 -> {
+                panel(g, x + 3, y + 1, 10, 14, base.darker(), highlight, BLACK);
+                rect(g, accent, x + 4, y + 4, 8, 2);
+                for (int yy = y + 7; yy < y + 13; yy += 2)
+                    line(g, new Color(16, 20, 22), x + 4, yy, x + 12, yy, 1.0F);
+                rect(g, GOLD, x + 5, y + 13, 6, 1);
+            }
+            case 6 -> {
+                panel(g, x + 4, y + 1, 8, 14, new Color(35, 40, 41), highlight, BLACK);
+                for (int yy = y + 4; yy < y + 13; yy += 3)
+                    line(g, BLACK, x + 5, yy, x + 11, yy, 1.3F);
+                g.setColor(highlight); g.drawArc(x + 2, y + 6, 12, 9, 180, 180);
+            }
+            case 7 -> {
+                panel(g, x + 2, y + 2, 12, 12, base, highlight, BLACK);
+                rect(g, accent, x + 3, y + 3, 10, 2);
+                for (int i = 0; i < 3; i++) rivet(g, x + 4 + i * 4, y + 11, 1);
+            }
+            default -> {
+                panel(g, x + 2, y + 2, 12, 12, base, highlight, BLACK);
+                if (type.equals("plasma")) {
+                    for (int i = 0; i < 4; i++) {
+                        rect(g, accent, x + 3 + i * 3, y + 4, 2, 8);
+                        rect(g, new Color(209, 246, 255), x + 3 + i * 3, y + 5, 1, 5);
+                    }
+                } else if (type.equals("melta")) {
+                    for (int i = 0; i < 3; i++) {
+                        rect(g, accent, x + 4 + i * 4, y + 3, 2, 10);
+                        rect(g, new Color(255, 211, 135), x + 5 + i * 4, y + 4, 1, 8);
+                    }
+                } else if (type.equals("gauss")) {
+                    for (int i = 0; i < 4; i++) {
+                        rect(g, accent, x + 3 + i * 3, y + 3, 2, 10);
+                        rect(g, new Color(203, 255, 220), x + 4 + i * 3, y + 4, 1, 7);
+                    }
+                } else if (type.equals("pulse")) {
+                    rect(g, accent, x + 3, y + 4, 10, 2);
+                    rect(g, new Color(252, 216, 152), x + 4, y + 9, 8, 2);
+                } else if (type.equals("shuriken")) {
+                    g.setColor(accent); g.drawOval(x + 3, y + 4, 10, 8);
+                    g.setColor(new Color(234, 243, 235)); g.drawOval(x + 5, y + 5, 6, 6);
+                } else if (type.equals("chaos")) {
+                    Polygon rune = new Polygon(
+                            new int[]{x + 8, x + 12, x + 8, x + 4},
+                            new int[]{y + 2, y + 8, y + 14, y + 8}, 4);
+                    g.setColor(new Color(209, 176, 151)); g.fillPolygon(rune);
+                    rect(g, accent, x + 4, y + 7, 8, 2);
+                } else if (type.equals("shoota")) {
+                    for (int yy = y + 4; yy < y + 13; yy += 3)
+                        line(g, new Color(31, 34, 24), x + 3, yy, x + 13, yy, 2.0F);
+                    rect(g, accent, x + 4, y + 3, 8, 2);
+                } else {
+                    rect(g, accent, x + 3, y + 4, 10, 2);
+                    for (int i = 0; i < 3; i++) rivet(g, x + 4 + i * 4, y + 12, 1);
+                }
+            }
+        }
+    }
+
     private static BufferedImage weaponAtlas(String type) {
-        BufferedImage im = image(128, 128);
+        BufferedImage im = image(128, 32);
         Graphics2D g = im.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
 
@@ -165,6 +308,7 @@ public final class GenerateImperiumAssets {
             case "las" -> { base = new Color(54, 75, 65); highlight = new Color(151, 174, 155); accent = new Color(64, 215, 224); }
             case "bolt" -> { base = new Color(44, 47, 49); highlight = new Color(161, 157, 145); accent = new Color(170, 47, 48); }
             case "rifle" -> { base = new Color(36, 56, 76); highlight = new Color(128, 166, 194); accent = GOLD; }
+            case "chain" -> { base = new Color(45, 50, 53); highlight = new Color(180, 190, 188); accent = new Color(192, 52, 48); }
             case "plasma" -> { base = new Color(31, 52, 79); highlight = new Color(123, 174, 211); accent = new Color(60, 199, 255); }
             case "melta" -> { base = new Color(66, 47, 34); highlight = new Color(177, 130, 85); accent = new Color(240, 113, 42); }
             case "heavy" -> { base = new Color(35, 39, 43); highlight = new Color(151, 160, 159); accent = new Color(202, 166, 91); }
@@ -179,184 +323,8 @@ public final class GenerateImperiumAssets {
             default -> { base = IRON; highlight = IRON_LIGHT; accent = GOLD; }
         }
 
-        // Draw in a horizontal side-view, then angle the complete weapon for the inventory icon.
-        g.translate(64, 64);
-        g.rotate(-Math.PI / 4.0);
-        g.scale(0.72, 0.72);
-        g.translate(-64, -64);
-
-        if (type.equals("chain")) {
-            // Chainsword: long toothed cutting edge, motor housing, guard and grip.
-            Polygon blade = new Polygon(
-                    new int[]{29,105,117,112,103,103,94,94,84,84,74,74,64,64,54,54,44,44,34},
-                    new int[]{40,40,47,53,53,58,58,63,63,68,68,73,73,78,78,83,83,88,88},19);
-            g.setColor(BLACK); g.fillPolygon(blade);
-            Polygon edge = new Polygon(
-                    new int[]{34,103,112,105,98,98,89,89,79,79,69,69,59,59,49,49,39},
-                    new int[]{43,43,48,51,51,56,56,61,61,66,66,71,71,76,76,81,81},17);
-            g.setColor(new Color(135,145,145)); g.fillPolygon(edge);
-            for(int i=0;i<11;i++) {
-                Polygon tooth = new Polygon(
-                        new int[]{44+i*5,48+i*5,52+i*5},
-                        new int[]{78-i*3,88-i*3,78-i*3},3);
-                g.setColor(i%2==0?new Color(226,226,210):new Color(174,179,174));
-                g.fillPolygon(tooth);
-            }
-            panel(g,20,39,20,27,base,highlight,BLACK);
-            panel(g,8,43,16,17,new Color(83,48,32),new Color(169,115,67),BLACK);
-            rect(g,accent,22,41,16,4);
-            rect(g,GOLD,14,57,15,3);
-            for(int x=25;x<38;x+=5) rivet(g,x,47,1);
-        } else if (type.equals("flesh") || type.equals("venom")) {
-            // Living bio-weapon, with an asymmetrical carapace, feeding grooves and spines.
-            Polygon shell = new Polygon(
-                    new int[]{12,24,37,48,66,82,102,116,110,98,86,72,57,42,29,16},
-                    new int[]{54,43,35,32,37,31,39,50,59,69,77,85,82,77,68,61},16);
-            g.setColor(BLACK); g.fillPolygon(shell);
-            Polygon core = new Polygon(
-                    new int[]{17,28,40,51,67,81,102,110,100,88,73,59,44,31,21},
-                    new int[]{54,46,39,37,42,37,43,51,58,67,75,77,72,65,59},15);
-            g.setColor(base); g.fillPolygon(core);
-            for(int i=0;i<7;i++) {
-                int x=31+i*10;
-                Polygon spine=new Polygon(new int[]{x,x+5,x+9},new int[]{39-(i%2)*4,23-(i%2)*3,43-(i%2)*4},3);
-                g.setColor(highlight); g.fillPolygon(spine);
-                g.setColor(accent); g.drawLine(x+5,28,x+5,42);
-            }
-            for(int i=0;i<5;i++) {
-                g.setColor(accent);
-                g.fillOval(35+i*12,49+(i%2)*7,7,7);
-                g.setColor(new Color(229,247,193));
-                g.drawOval(35+i*12,49+(i%2)*7,7,7);
-            }
-            panel(g,13,51,17,14,new Color(37,28,44),highlight,BLACK);
-            for(int i=0;i<4;i++) line(g,accent,16+i*4,55,16+i*4,62,1.3F);
-        } else if (type.equals("shuriken")) {
-            // Compact Aeldari catapult with a broad disc magazine.
-            panel(g,25,39,71,28,base,highlight,BLACK);
-            panel(g,80,45,32,16,new Color(25,34,43),highlight,BLACK);
-            panel(g,9,45,27,16,base.darker(),highlight,BLACK);
-            panel(g,45,26,34,18,new Color(30,43,53),accent,BLACK);
-            g.setColor(accent); g.drawOval(52,30,19,12);
-            g.setColor(new Color(224,237,228)); g.drawOval(56,32,11,8);
-            panel(g,57,65,24,24,base.darker(),highlight,BLACK);
-            for(int i=0;i<4;i++) {
-                line(g,accent,59+i*5,68,62+i*5,85,1.0F);
-            }
-            line(g,GOLD,29,43,100,43,1.6F);
-        } else {
-            // A recognisable rifle/pistol silhouette: butt, receiver, barrel, grip and magazine.
-            panel(g,8,48,27,25,base.darker(),highlight,BLACK);  // buttstock
-            panel(g,12,52,18,16,base,highlight,BLACK);
-            rect(g,BLACK,8,70,27,4);
-            panel(g,31,39,60,37,base,highlight,BLACK);          // receiver
-            panel(g,82,48,34,17,base.darker(),highlight,BLACK); // barrel shroud
-            panel(g,103,51,16,11,new Color(22,27,30),highlight,BLACK);
-            rect(g,accent,104,53,10,2);
-            rect(g,new Color(18,23,26),115,51,5,11);
-
-            // Top rail and optical assembly.
-            panel(g,45,31,31,10,new Color(21,29,35),highlight,BLACK);
-            panel(g,51,23,20,11,base.darker(),highlight,BLACK);
-            rect(g,accent,55,26,12,2);
-            rect(g,BLACK,57,22,9,2);
-
-            // Pistol grip / hand guard.
-            panel(g,43,71,19,26,base.darker(),highlight,BLACK);
-            panel(g,46,75,12,18,new Color(40,44,42),highlight,BLACK);
-            rect(g,BLACK,43,94,19,4);
-            // Magazine / power cell.
-            panel(g,67,70,19,27,base.darker(),highlight,BLACK);
-            panel(g,71,73,11,20,base,highlight,BLACK);
-            rect(g,accent,72,78,9,3);
-            rect(g,BLACK,68,95,17,3);
-            // Trigger guard, trigger and screws.
-            g.setColor(BLACK); g.drawArc(53,66,23,19,180,180);
-            line(g,highlight,62,73,61,82,1.4F);
-            for(int x=39;x<87;x+=12) rivet(g,x,48,1);
-            // Foregrip and barrel fittings.
-            panel(g,89,66,17,10,new Color(25,32,38),highlight,BLACK);
-            rect(g,accent,93,68,9,2);
-
-            if(type.equals("las")) {
-                panel(g,72,42,26,17,new Color(21,44,51),accent,BLACK);
-                for(int i=0;i<4;i++) {
-                    rect(g,accent,76+i*5,44,2,12);
-                    rect(g,new Color(202,252,245),77+i*5,45,1,9);
-                }
-                rect(g,highlight,109,55,3,2);
-            } else if(type.equals("bolt") || type.equals("rifle") || type.equals("chaos")) {
-                panel(g,79,41,30,24,new Color(34,37,39),highlight,BLACK);
-                rect(g,accent,84,44,20,3);
-                for(int i=0;i<5;i++) rivet(g,84+i*4,61,1);
-                if(type.equals("chaos")) {
-                    for(int i=0;i<4;i++) {
-                        Polygon spike=new Polygon(new int[]{84+i*7,88+i*7,91+i*7},
-                                new int[]{42,30,42},3);
-                        g.setColor(new Color(193,165,146)); g.fillPolygon(spike);
-                    }
-                    rect(g,new Color(126,21,34),47,34,23,3);
-                }
-            } else if(type.equals("plasma")) {
-                panel(g,71,39,30,29,new Color(20,42,69),accent,BLACK);
-                for(int i=0;i<4;i++) {
-                    rect(g,accent,75+i*6,43,3,20);
-                    rect(g,new Color(202,244,255),76+i*6,44,1,16);
-                }
-                rect(g,accent,54,25,14,4);
-            } else if(type.equals("melta")) {
-                panel(g,72,40,31,27,new Color(54,32,23),accent,BLACK);
-                for(int i=0;i<3;i++) {
-                    rect(g,accent,77+i*8,43,4,18);
-                    rect(g,new Color(255,215,145),78+i*8,44,2,14);
-                }
-                rect(g,new Color(28,30,29),105,49,10,14);
-            } else if(type.equals("heavy")) {
-                panel(g,46,25,35,18,base,highlight,BLACK);
-                rect(g,accent,51,28,25,3);
-                panel(g,85,43,27,9,new Color(22,27,30),highlight,BLACK);
-                rect(g,BLACK,96,45,3,6);
-                panel(g,67,73,24,29,base.darker(),highlight,BLACK);
-            } else if(type.equals("pistol")) {
-                panel(g,38,36,43,36,base,highlight,BLACK);
-                panel(g,67,72,19,25,base.darker(),highlight,BLACK);
-                rect(g,accent,46,41,28,3);
-            } else if(type.equals("shoota")) {
-                line(g,new Color(20,22,17),37,39,111,45,4.0F);
-                panel(g,74,35,35,25,new Color(94,71,39),new Color(190,149,74),BLACK);
-                rect(g,accent,78,39,20,3);
-                rivet(g,86,55,2); rivet(g,102,55,2);
-            } else if(type.equals("gauss")) {
-                panel(g,71,40,31,27,new Color(22,49,42),accent,BLACK);
-                for(int i=0;i<5;i++) {
-                    rect(g,accent,75+i*5,44,2,18);
-                    rect(g,new Color(206,255,220),76+i*5,45,1,14);
-                }
-                line(g,accent,49,35,83,35,2.0F);
-            } else if(type.equals("pulse")) {
-                panel(g,72,39,30,28,new Color(29,48,76),accent,BLACK);
-                rect(g,accent,77,44,20,3);
-                rect(g,new Color(255,210,143),80,53,15,3);
-                panel(g,52,25,22,14,new Color(34,59,84),highlight,BLACK);
-            }
-        }
-
-        // Serial marks are placed on a broad receiver plate, never across the blade.
-        if (type.equals("chain")) {
-            panel(g,13,54,23,7,new Color(18,23,27),highlight,BLACK);
-            g.setColor(new Color(232,223,194));
-            g.setFont(new Font("Dialog",Font.BOLD,6));
-            g.drawString("CHAIN",16,60);
-        } else if (type.equals("flesh") || type.equals("venom")) {
-            panel(g,43,56,31,8,new Color(26,22,32),highlight,BLACK);
-            g.setColor(new Color(232,223,194));
-            g.setFont(new Font("Dialog",Font.BOLD,6));
-            g.drawString("BIO",48,62);
-        } else {
-            panel(g,40,57,34,8,new Color(18,23,27),highlight,BLACK);
-            g.setColor(new Color(232,223,194));
-            g.setFont(new Font("Dialog",Font.BOLD,6));
-            g.drawString("MUNITORUM",44,63);
+        for (int index = 0; index < 16; index++) {
+            atlasTile(g, index, base, highlight, accent, type);
         }
         g.dispose();
         return im;
