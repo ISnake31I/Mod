@@ -1,0 +1,16 @@
+{
+  "hud.faction.chaosrts.chaos": "Порождения хаоса",
+  "matchstart.reignofnether.faction.chaos": "ПОРОЖДЕНИЯ ХАОСА",
+  "building.chaosrts.crypt": "Склеп хаоса (столица)",
+  "building.chaosrts.crypt.description": "Главная постройка фракции. Производит костяных бесов, разведчиков и боевые отряды.",
+  "entity.chaosrts.bone_imp_unit": "Костяной бес",
+  "entity.chaosrts.bone_imp_unit.description": "Рабочий. Добывает ресурсы и строит здания.",
+  "entity.chaosrts.baby_skeleton_unit": "Детёныш скелета",
+  "entity.chaosrts.baby_skeleton_unit.description": "Быстрый разведчик с лёгкой дальней атакой.",
+  "entity.chaosrts.barrel_zombie_unit": "Бочковой зомби",
+  "entity.chaosrts.barrel_zombie_unit.description": "Выносливая пехота ближнего боя.",
+  "entity.chaosrts.bonescaller_unit": "Костезыватель",
+  "entity.chaosrts.bonescaller_unit.description": "Скелетный боец дальней поддержки.",
+  "entity.chaosrts.bloody_gadfly_unit": "Кровавая мошка",
+  "entity.chaosrts.bloody_gadfly_unit.description": "Быстрый летающий боец для обходных атак."
+}
