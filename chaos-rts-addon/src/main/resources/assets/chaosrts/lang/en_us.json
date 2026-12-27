@@ -1,0 +1,16 @@
+{
+  "hud.faction.chaosrts.chaos": "Chaos Spawn",
+  "matchstart.reignofnether.faction.chaos": "CHAOS SPAWN",
+  "building.chaosrts.crypt": "Crypt of Chaos (Capitol)",
+  "building.chaosrts.crypt.description": "The seat of the Chaos Spawn. Trains Bone Imps, scouts and battle units.",
+  "entity.chaosrts.bone_imp_unit": "Bone Imp",
+  "entity.chaosrts.bone_imp_unit.description": "Worker. Gathers resources and constructs buildings.",
+  "entity.chaosrts.baby_skeleton_unit": "Baby Skeleton",
+  "entity.chaosrts.baby_skeleton_unit.description": "Fast scout with a light ranged attack.",
+  "entity.chaosrts.barrel_zombie_unit": "Barrel Zombie",
+  "entity.chaosrts.barrel_zombie_unit.description": "Durable frontline melee infantry.",
+  "entity.chaosrts.bonescaller_unit": "Bonescaller",
+  "entity.chaosrts.bonescaller_unit.description": "Long-range skeletal support unit.",
+  "entity.chaosrts.bloody_gadfly_unit": "Bloody Gadfly",
+  "entity.chaosrts.bloody_gadfly_unit.description": "Fast flying flanker."
+}
