@@ -12,5 +12,11 @@
   "entity.chaosrts.bonescaller_unit": "Костезыватель",
   "entity.chaosrts.bonescaller_unit.description": "Скелетный боец дальней поддержки.",
   "entity.chaosrts.bloody_gadfly_unit": "Кровавая мошка",
-  "entity.chaosrts.bloody_gadfly_unit.description": "Быстрый летающий боец для обходных атак."
+  "entity.chaosrts.bloody_gadfly_unit.description": "Быстрый летающий боец для обходных атак.",
+  "building.chaosrts.stockpile": "Склад хаоса",
+  "building.chaosrts.stockpile.description": "Хранит добытые древесину и руду.",
+  "building.chaosrts.farm": "Сад хаоса",
+  "building.chaosrts.farm.description": "Производит продовольствие для фракции.",
+  "building.chaosrts.dwelling": "Призрачная обитель",
+  "building.chaosrts.dwelling.description": "Увеличивает лимит населения."
 }
