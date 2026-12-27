@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -25,11 +26,9 @@ public abstract class MatchStartScreenMixin {
     @Shadow @Final private static int FRAME_SIZE;
     @Shadow @Final private static int ROW_H;
 
-    @Shadow
-    private void renderFactionTile(GuiGraphics graphics, StartPos startPos, Faction faction,
-                                   int x, int y, String localName, int mouseX, int mouseY) {
-        throw new AssertionError();
-    }
+    @Invoker("renderFactionTile")
+    protected abstract void chaosrts$renderFactionTile(GuiGraphics graphics, StartPos startPos, Faction faction,
+                                                        int x, int y, String localName, int mouseX, int mouseY);
 
     @ModifyConstant(
             method = "renderSlotRow",
@@ -65,7 +64,7 @@ public abstract class MatchStartScreenMixin {
 
         // renderFactionTile creates the normal selectable button and routes
         // clicks through Reign of Nether's pickFaction flow.
-        renderFactionTile(graphics, startPos, chaos, chaosX, tileY,
+        chaosrts$renderFactionTile(graphics, startPos, chaos, chaosX, tileY,
                 localName, mouseX, mouseY);
     }
 }
