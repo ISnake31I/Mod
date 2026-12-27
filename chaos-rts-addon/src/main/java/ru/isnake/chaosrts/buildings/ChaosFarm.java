@@ -16,7 +16,7 @@ public final class ChaosFarm extends PumpkinFarm {
     public ChaosFarm() {
         super();
         this.name = "Chaos Garden";
-        this.icon = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/block/pumpkin_side.png");
+        this.icon = new ResourceLocation("minecraft", "textures/block/pumpkin_side.png");
     }
 
     @Override
