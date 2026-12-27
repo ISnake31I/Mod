@@ -490,32 +490,14 @@ public final class GenerateImperiumAssets {
     }
 
     private static BufferedImage armourLayerOne() {
-        BufferedImage im = image(64, 32);
-        Graphics2D g = im.createGraphics();
-        rect(g, BLUE, 0, 0, 64, 32);
-        for (int y = 0; y < 32; y += 8) {
-            for (int x = 0; x < 64; x += 8) {
-                panel(g, x, y, 8, 8, BLUE, BLUE_LIGHT, BLACK);
-            }
-        }
-        rect(g, RED, 20, 8, 23, 14);
-        rect(g, GOLD, 17, 6, 29, 2);
-        rect(g, GOLD, 17, 22, 29, 2);
-        g.dispose();
-        return im;
+        // The 3D Astartes overlay owns all visible armour geometry.
+        // Keep vanilla's single-slot chest armour layer transparent.
+        return image(64, 32);
     }
 
     private static BufferedImage armourLayerTwo() {
-        BufferedImage im = image(64, 32);
-        Graphics2D g = im.createGraphics();
-        rect(g, new Color(30, 41, 52), 0, 0, 64, 32);
-        for (int x = 0; x < 64; x += 16) {
-            panel(g, x + 1, 1, 14, 30, BLUE, BLUE_LIGHT, BLACK);
-            rect(g, GOLD, x + 3, 27, 10, 2);
-            for (int y = 5; y < 25; y += 7) rivet(g, x + 4, y, 1);
-        }
-        g.dispose();
-        return im;
+        // No separate leggings are used for the integrated powered exoskeleton.
+        return image(64, 32);
     }
 
     private static BufferedImage voxBeacon() {
@@ -586,8 +568,8 @@ public final class GenerateImperiumAssets {
         rect(g,new Color(234,221,183),15,16,2,4);
         rect(g,new Color(46,83,31),11,19,4,2);
         // Scarred scrap armour and crude chest glyph.
-        facePanel(g,41,34,12,4,new Color(86,61,38),new Color(171,127,72),shadow);
-        rect(g,GOLD,42,35,10,1);
+        facePanel(g,45,35,12,4,new Color(86,61,38),new Color(171,127,72),shadow);
+        rect(g,GOLD,46,36,10,1);
         facePanel(g,81,29,7,5,new Color(50,54,49),IRON_LIGHT,shadow);
         rect(g,new Color(133,37,34),82,30,5,3);
         rect(g,GOLD,83,31,3,1);
@@ -616,6 +598,8 @@ public final class GenerateImperiumAssets {
         cubeNet(g,0,0,7,7,9,chitin,chitinHi,shadow);
         cubeNet(g,36,0,5,2.5F,6,new Color(52,29,66),chitinHi,shadow);
         cubeNet(g,64,0,2,2,3,new Color(75,38,80),chitinHi,shadow);
+        cubeNet(g,64,12,2,2,2,new Color(75,38,80),chitinHi,shadow);
+        cubeNet(g,74,12,2,2,2,new Color(75,38,80),chitinHi,shadow);
         cubeNet(g,0,30,8,8,12,new Color(71,39,88),chitinHi,shadow);
         cubeNet(g,44,30,9,3,9,new Color(48,27,64),chitinHi,shadow);
         cubeNet(g,84,30,6,4,7,new Color(83,43,86),chitinHi,shadow);
@@ -623,6 +607,9 @@ public final class GenerateImperiumAssets {
         cubeNet(g,16,65,3,8,3,new Color(70,36,82),chitinHi,shadow);
         cubeNet(g,32,65,2,12,2,new Color(153,81,139),new Color(213,156,190),shadow);
         cubeNet(g,44,65,2,12,2,new Color(153,81,139),new Color(213,156,190),shadow);
+        cubeNet(g,0,110,1.5F,3,2,new Color(89,43,105),new Color(184,115,171),shadow);
+        cubeNet(g,12,110,1.5F,4,2,new Color(89,43,105),new Color(208,141,188),shadow);
+        cubeNet(g,24,110,1.5F,3,2,new Color(89,43,105),new Color(184,115,171),shadow);
         cubeNet(g,58,65,4,9,4,new Color(82,42,91),chitinHi,shadow);
         cubeNet(g,78,65,4,9,4,new Color(82,42,91),chitinHi,shadow);
         cubeNet(g,0,88,5,3,6,new Color(69,35,83),chitinHi,shadow);
@@ -641,24 +628,32 @@ public final class GenerateImperiumAssets {
         rect(g,new Color(224,206,173),15,15,1,2);
 
         // Segmented carapace plates, glossy ridges and vent-like grooves.
-        facePanel(g,56,42,8,8,new Color(50,27,65),chitinHi,shadow);
+        facePanel(g,12,42,8,8,new Color(50,27,65),chitinHi,shadow);
         for(int i=0;i<6;i++) {
             line(g,new Color(190,109,170),57+i,43,57+i,49,1.0F);
         }
-        facePanel(g,53,33,9,3,new Color(43,24,58),chitinHi,shadow);
+        facePanel(g,53,39,9,3,new Color(43,24,58),chitinHi,shadow);
         for(int i=0;i<5;i++) rect(g,new Color(177,92,158),54+i*2,34,1,1);
         facePanel(g,91,37,6,4,new Color(93,44,94),chitinHi,shadow);
         for(int i=0;i<4;i++) line(g,new Color(205,128,175),92+i,38,92+i,40,1.0F);
 
         // Scythe blades have pale cutting edges and dark central grooves.
+        facePanel(g,3,68,3,8,new Color(95,47,105),new Color(197,119,167),shadow);
         facePanel(g,19,68,3,8,new Color(95,47,105),new Color(197,119,167),shadow);
-        facePanel(g,35,68,2,12,new Color(103,48,106),new Color(218,202,165),shadow);
-        facePanel(g,47,68,2,12,new Color(103,48,106),new Color(218,202,165),shadow);
+        facePanel(g,34,67,2,12,new Color(103,48,106),new Color(218,202,165),shadow);
+        facePanel(g,46,67,2,12,new Color(103,48,106),new Color(218,202,165),shadow);
         line(g,new Color(231,223,191),35,69,35,78,1.0F);
         line(g,new Color(231,223,191),47,69,47,78,1.0F);
         // Tail segments and hind claws.
-        facePanel(g,56,96,3,3,new Color(51,29,65),chitinHi,shadow);
-        for(int i=0;i<4;i++) line(g,new Color(165,88,150),56,97+i,58,97+i,1.0F);
+        facePanel(g,62,69,4,9,new Color(69,35,83),chitinHi,shadow);
+        facePanel(g,82,69,4,9,new Color(69,35,83),chitinHi,shadow);
+        facePanel(g,6,94,5,3,new Color(69,35,83),chitinHi,shadow);
+        facePanel(g,31,94,5,3,new Color(69,35,83),chitinHi,shadow);
+        facePanel(g,61,99,3,3,new Color(51,29,65),chitinHi,shadow);
+        facePanel(g,87,93,2,2,new Color(51,29,65),chitinHi,shadow);
+        for(int i=0;i<3;i++) line(g,new Color(165,88,150),61,100+i,63,100+i,1.0F);
+        line(g,new Color(231,223,191),3,70,3,75,1.0F);
+        line(g,new Color(231,223,191),19,70,19,75,1.0F);
         g.dispose();
         return im;
     }

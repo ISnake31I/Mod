@@ -51,9 +51,9 @@ public class HormagauntModel extends HierarchicalModel<Hormagaunt> {
                 .texOffs(84, 30).addBox(-3.0F, 2.5F, -2.0F, 6.0F, 4.0F, 7.0F),
                 PartPose.offset(0.0F, 13.0F, 1.0F));
         thorax.addOrReplaceChild("dorsal_spines", CubeListBuilder.create()
-                .texOffs(0, 52).addBox(-3.0F, -7.0F, -2.0F, 1.5F, 3.0F, 2.0F)
-                .texOffs(12, 52).addBox(-0.75F, -8.0F, -2.0F, 1.5F, 4.0F, 2.0F)
-                .texOffs(24, 52).addBox(1.5F, -7.0F, -2.0F, 1.5F, 3.0F, 2.0F),
+                .texOffs(0, 110).addBox(-3.0F, -7.0F, -2.0F, 1.5F, 3.0F, 2.0F)
+                .texOffs(12, 110).addBox(-0.75F, -8.0F, -2.0F, 1.5F, 4.0F, 2.0F)
+                .texOffs(24, 110).addBox(1.5F, -7.0F, -2.0F, 1.5F, 3.0F, 2.0F),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("left_scythe", CubeListBuilder.create()

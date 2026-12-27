@@ -1,24 +1,246 @@
 {
-  "edition_reference": "Warhammer 40,000 11th Edition",
+  "edition_reference": "Warhammer 40,000 setting conversion profile (not a full tabletop rules implementation)",
   "minecraft_conversion": {
-    "movement": "tabletop move converted to relative Minecraft speed",
-    "wounds": "1 Wound is represented as 10 Minecraft health points for these infantry profiles",
-    "saves": "armour saves are represented with armour points and/or a save roll",
-    "weapon_abilities": "Rapid Fire adds an extra projectile against a target inside half range; weapon recoil, projectile velocity and impact profile differ by firearm"
+    "movement": "relative Minecraft movement speed by unit archetype",
+    "wounds": "converted into Minecraft health points for survival balance",
+    "saves": "armour points, damage reduction and selected unit abilities",
+    "weapon_abilities": "per-weapon projectile speed, gravity, range, cooldown, ammunition and impact effects"
+  },
+  "factions": {
+    "astra_militarum": {
+      "units": [
+        "guardsman"
+      ],
+      "special_rules": [
+        "baseline infantry",
+        "low armour"
+      ]
+    },
+    "adeptus_astartes": {
+      "units": [
+        "mk_x_powered_exoskeleton",
+        "bolter infantry"
+      ],
+      "special_rules": [
+        "powered armour",
+        "high survivability"
+      ]
+    },
+    "chaos": {
+      "units": [
+        "chaos_marine"
+      ],
+      "special_rules": [
+        "heavy armour",
+        "warp-marked equipment"
+      ]
+    },
+    "necrons": {
+      "units": [
+        "necron_warrior"
+      ],
+      "special_rules": [
+        "slow self-repair",
+        "armour save"
+      ]
+    },
+    "tau_empire": {
+      "units": [
+        "tau_fire_warrior"
+      ],
+      "special_rules": [
+        "pulse weapon profile"
+      ]
+    },
+    "aeldari": {
+      "units": [
+        "aeldari_guardian"
+      ],
+      "special_rules": [
+        "high movement speed"
+      ]
+    },
+    "orks": {
+      "units": [
+        "ork_boy"
+      ],
+      "special_rules": [
+        "Waaagh surge",
+        "improvised ammunition"
+      ]
+    },
+    "tyranids": {
+      "units": [
+        "hormagaunt",
+        "tyranid_warrior",
+        "genestealer"
+      ],
+      "special_rules": [
+        "leap assault",
+        "bio-weapons"
+      ]
+    }
   },
   "weapons": {
-    "lasgun": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":7,"range_blocks":64,"projectile":"fast, straight, luminous energy bolt","cooldown_ticks":7}},
-    "boltgun": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":12,"range_blocks":48,"projectile":"heavy, slower mass-reactive bolt","impact":"smoke and kinetic sparks","cooldown_ticks":16}},
-    "bolt_rifle": {"core_ability":"RAPID FIRE 1","minecraft":{"damage":10,"range_blocks":72,"projectile":"high-velocity bolt with tighter spread","cooldown_ticks":11}},
-    "chainsword": {"core_ability":"MELEE / rev mechanic","minecraft":{"damage":8,"attack_speed":-2.35,"rev_hold_ticks":8,"impact":"saw audio and contact sparks"}}
+    "lasgun": {
+      "ability": "Rapid Fire 1",
+      "minecraft": {
+        "damage": 7,
+        "range_blocks": 64,
+        "projectile": "fast luminous bolt",
+        "cooldown_ticks": 7
+      }
+    },
+    "boltgun": {
+      "ability": "Rapid Fire 1",
+      "minecraft": {
+        "damage": 12,
+        "range_blocks": 48,
+        "projectile": "mass-reactive bolt",
+        "impact": "smoke and kinetic sparks",
+        "cooldown_ticks": 16
+      }
+    },
+    "bolt_rifle": {
+      "ability": "Rapid Fire 1",
+      "minecraft": {
+        "damage": 10,
+        "range_blocks": 72,
+        "projectile": "high-velocity bolt",
+        "cooldown_ticks": 11
+      }
+    },
+    "plasma_gun": {
+      "ability": "plasma discharge",
+      "minecraft": {
+        "damage": 18,
+        "range_blocks": 48,
+        "projectile": "hot plasma charge",
+        "cooldown_ticks": 18
+      }
+    },
+    "melta_gun": {
+      "ability": "thermal burst",
+      "minecraft": {
+        "damage": 24,
+        "range_blocks": 24,
+        "projectile": "heavy thermal bolt",
+        "cooldown_ticks": 28
+      }
+    },
+    "heavy_bolter": {
+      "ability": "Rapid Fire 1",
+      "minecraft": {
+        "damage": 16,
+        "range_blocks": 64,
+        "projectile": "heavy bolt",
+        "cooldown_ticks": 9
+      }
+    },
+    "bolt_pistol": {
+      "ability": "sidearm",
+      "minecraft": {
+        "damage": 9,
+        "range_blocks": 40,
+        "projectile": "bolt",
+        "cooldown_ticks": 10
+      }
+    },
+    "chainsword": {
+      "ability": "melee / rev",
+      "minecraft": {
+        "damage": 8,
+        "attack_speed": -2.35,
+        "rev_hold_ticks": 8,
+        "impact": "contact sparks"
+      }
+    },
+    "ork_shoota": {
+      "ability": "Rapid Fire 1",
+      "minecraft": {
+        "damage": 8,
+        "range_blocks": 40,
+        "projectile": "scrap round with high spread",
+        "cooldown_ticks": 8
+      }
+    },
+    "tyranid_fleshborer": {
+      "ability": "bio-projectile",
+      "minecraft": {
+        "damage": 7,
+        "range_blocks": 32,
+        "projectile": "living bio-spike",
+        "cooldown_ticks": 6
+      }
+    },
+    "gauss_flayer": {
+      "ability": "gauss disintegration",
+      "minecraft": {
+        "damage": 11,
+        "range_blocks": 72,
+        "projectile": "fast green gauss bolt",
+        "cooldown_ticks": 12
+      }
+    },
+    "tau_pulse_rifle": {
+      "ability": "pulse volley",
+      "minecraft": {
+        "damage": 10,
+        "range_blocks": 70,
+        "projectile": "straight pulse charge",
+        "cooldown_ticks": 10
+      }
+    },
+    "shuriken_catapult": {
+      "ability": "monomolecular burst",
+      "minecraft": {
+        "damage": 9,
+        "range_blocks": 48,
+        "projectile": "fast shuriken disc",
+        "cooldown_ticks": 6
+      }
+    },
+    "chaos_bolter": {
+      "ability": "warp-charged bolt",
+      "minecraft": {
+        "damage": 13,
+        "range_blocks": 52,
+        "projectile": "heavy chaotic bolt",
+        "cooldown_ticks": 15
+      }
+    },
+    "venom_cannon": {
+      "ability": "venom bio-cannon",
+      "minecraft": {
+        "damage": 19,
+        "range_blocks": 38,
+        "projectile": "heavy venom spike",
+        "cooldown_ticks": 22
+      }
+    }
   },
   "armour": {
     "mk_x_powered_exoskeleton": {
-      "minecraft_equipment_slot":"chest",
-      "footprint_blocks":{"width":1.4,"height":2.7},
-      "visual_scale":{"width_depth":2.333333,"height":1.5},
-      "features":["full-body exoskeleton overlay","power backpack","armoured pauldrons","reinforced greaves","helmet visor"]
+      "minecraft_equipment_slot": "chest",
+      "footprint_blocks": {
+        "width": 0.75,
+        "height": 2.16
+      },
+      "visual_scale": {
+        "width_depth": 1.25,
+        "height": 1.2
+      },
+      "features": [
+        "single integrated item",
+        "helmet",
+        "chest plate",
+        "power backpack",
+        "pauldrons",
+        "arm guards",
+        "greaves",
+        "locked remaining armour slots"
+      ]
     }
   },
-  "note":"The data is a gameplay-oriented conversion. It is not a complete tabletop rules simulator."
+  "note": "This data profile records the playable subset currently implemented. It is not a complete catalogue of Warhammer 40,000 factions, units, vehicles, lore or tabletop rules."
 }

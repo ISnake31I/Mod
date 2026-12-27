@@ -53,9 +53,6 @@ public class OrkBoyModel extends HierarchicalModel<OrkBoy> {
                 .texOffs(38, 28).addBox(-6.0F, 2.0F, -3.5F, 12.0F, 4.0F, 7.0F)
                 .texOffs(80, 28).addBox(-3.5F, -5.0F, -4.0F, 7.0F, 5.0F, 1.0F),
                 PartPose.offset(0.0F, 13.0F, 0.0F));
-        torso.addOrReplaceChild("chest_glyph", CubeListBuilder.create()
-                .texOffs(80, 28).addBox(-3.5F, -5.0F, -4.05F, 7.0F, 5.0F, 0.6F),
-                PartPose.ZERO);
 
         PartDefinition rightArm = root.addOrReplaceChild("right_arm", CubeListBuilder.create()
                 .texOffs(0, 56).addBox(-2.5F, -2.0F, -2.5F, 5.0F, 12.0F, 5.0F),
