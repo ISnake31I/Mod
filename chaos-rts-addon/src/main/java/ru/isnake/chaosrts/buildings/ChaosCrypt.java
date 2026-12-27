@@ -9,6 +9,7 @@ import com.solegendary.reignofnether.keybinds.Keybinding;
 import com.solegendary.reignofnether.keybinds.Keybindings;
 import com.solegendary.reignofnether.resources.ResourceCosts;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import ru.isnake.chaosrts.production.ChaosUnitProductionItems;
@@ -35,7 +36,7 @@ public final class ChaosCrypt extends Mausoleum {
 
     @Override
     public BuildingPlaceButton getBuildButton(Keybinding hotkey) {
-        Component title = Component.translatable("building.chaosrts.crypt");
+        MutableComponent title = Component.translatable("building.chaosrts.crypt");
         return new BuildingPlaceButton(
                 title.getString(),
                 this.icon,
