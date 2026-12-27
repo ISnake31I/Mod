@@ -16,7 +16,7 @@ public final class ChaosStockpile extends SpruceStockpile {
     public ChaosStockpile() {
         super();
         this.name = "Chaos Stockpile";
-        this.icon = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/block/chest.png");
+        this.icon = new ResourceLocation("minecraft", "textures/block/chest.png");
     }
 
     @Override
