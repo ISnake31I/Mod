@@ -528,7 +528,7 @@ public final class GenerateImperiumAssets {
         facePanel(g,70,64,4,3,new Color(34,43,51),steelHi,shadow);
         facePanel(g,96,64,4,3,new Color(34,43,51),steelHi,shadow);
         rect(g,red,71,65,2,1);
-        rect(g,97,65,2,1);
+        rect(g,red,97,65,2,1);
 
         // Fine wear on the painted surfaces only, leaving transparent UV gutters.
         for(int i=0;i<140;i++) {
