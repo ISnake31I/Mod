@@ -451,15 +451,18 @@ public final class GenerateImperiumAssets {
         // UV islands use exactly the same dimensions and offsets as the model.
         cubeNet(g,0,0,8,8,8,ceramite,blueHi,shadow);          // helmet
         cubeNet(g,0,22,6,2,1,steel,steelHi,shadow);           // visor strip
+        cubeNet(g,20,22,6,2,1,steel,steelHi,shadow);         // lower brow
+        cubeNet(g,0,26,1,3,3,ceramite,blueHi,shadow);         // left cheek
+        cubeNet(g,12,26,1,3,3,ceramite,blueHi,shadow);        // right cheek
         cubeNet(g,36,0,8,12,5,ceramite,blueHi,shadow);        // torso
-        cubeNet(g,68,0,7,5,1,steel,steelHi,shadow);           // breastplate
-        cubeNet(g,92,0,6,3,1,new Color(30,43,56),steelHi,shadow); // abdomen
+        cubeNet(g,68,0,8,5,1,steel,steelHi,shadow);           // breastplate
+        cubeNet(g,92,0,7,3,1,new Color(30,43,56),steelHi,shadow); // abdomen
         cubeNet(g,0,30,6,8,3,new Color(34,48,60),steelHi,shadow); // backpack
         cubeNet(g,28,30,2,2,1,new Color(15,49,59),glow,shadow);   // power core
         cubeNet(g,28,34,6,2,1,new Color(27,38,47),steelHi,shadow); // ribbed plate
 
         cubeNet(g,36,30,4,11,5,ceramite,blueHi,shadow);       // arm
-        cubeNet(g,68,30,5,4,5,new Color(54,91,126),blueHi,shadow); // pauldron
+        cubeNet(g,68,30,5,4,6,new Color(54,91,126),blueHi,shadow); // pauldron
         cubeNet(g,96,30,4,4,5,steel,steelHi,shadow);          // forearm
         cubeNet(g,0,58,4,12,5,ceramite,blueHi,shadow);        // right leg
         cubeNet(g,32,58,4,12,5,ceramite,blueHi,shadow);       // left leg
@@ -510,10 +513,10 @@ public final class GenerateImperiumAssets {
         for(int x=30;x<35;x+=2) rect(g,gold,x,36,1,1);
 
         // Pauldrons get a chapter chevron and riveted rim.
-        facePanel(g,73,35,5,4,new Color(55,94,129),blueHi,shadow);
-        rect(g,red,74,36,3,2);
-        rect(g,gold,74,36,3,1);
-        for(int x=73;x<78;x+=2) rivet(g,x,38,1);
+        facePanel(g,74,36,5,4,new Color(55,94,129),blueHi,shadow);
+        rect(g,red,75,37,3,2);
+        rect(g,gold,75,37,3,1);
+        for(int x=74;x<79;x+=2) rivet(g,x,39,1);
 
         // Forearm housings, hazard labels and elbow rings.
         facePanel(g,101,35,4,4,steel,steelHi,shadow);
