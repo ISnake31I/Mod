@@ -9,6 +9,8 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.io.ByteArrayInputStream;
+import java.util.Base64;
 import java.util.Random;
 
 public final class GenerateImperiumAssets {
@@ -58,6 +60,7 @@ public final class GenerateImperiumAssets {
         write(weaponSprite("gauss"),items.resolve("gauss_flayer.png"));write(weaponSprite("pulse"),items.resolve("tau_pulse_rifle.png"));
         write(weaponSprite("shuriken"),items.resolve("shuriken_catapult.png"));write(weaponSprite("chaos"),items.resolve("chaos_bolter.png"));
         write(weaponSprite("venom"),items.resolve("venom_cannon.png"));
+        writeWeaponSpriteAtlas(items);
         write(ammoIcon(new Color(28, 67, 45), new Color(95, 231, 137)), items.resolve("gauss_cell.png"));
         write(ammoIcon(new Color(37, 71, 108), new Color(79, 195, 234)), items.resolve("pulse_cell.png"));
         write(ammoIcon(new Color(85, 78, 64), new Color(218, 228, 216)), items.resolve("shuriken_disc.png"));
@@ -71,6 +74,8 @@ public final class GenerateImperiumAssets {
         write(boltRound(), items.resolve("bolt_round.png"));
         write(lasBolt(), items.resolve("las_bolt.png"));
         write(exoskeletonIcon(), items.resolve("astartes_exoskeleton.png"));
+        for(String id:new String[]{"imperial_bastion_kit","manufactorum_kit","ork_fort_kit","chaos_altar_kit","necron_obelisk_kit","tau_shield_generator_kit","aeldari_waystone_kit","tyranid_biomass_nest_kit","vox_relay_kit"})
+            write(structureKitIcon(id),items.resolve(id+".png"));
         write(voxBeacon(), blocks.resolve("vox_beacon.png"));
         for(String id:new String[]{"plasteel_panel","imperial_bastion","aquila_shrine","manufactorum","ork_scrap_wall","waaagh_banner","chaos_altar","necron_obelisk","tau_shield_pylon","aeldari_waystone","tyranid_biomass_node","rhino_hull","leman_russ_hull","ork_trukk_hull","dreadnought_hull","titan_hull"})write(structureBlockTexture(id),blocks.resolve(id+".png"));
         write(orkSkin(), entities.resolve("ork_boy.png"));
@@ -215,6 +220,35 @@ public final class GenerateImperiumAssets {
   if(id.equals("necron_obelisk")||id.equals("aeldari_waystone")||id.equals("tau_shield_pylon")){rect(g,accent,7,5,2,6);rect(g,hi,6,7,4,2);}else if(id.equals("waaagh_banner")||id.equals("ork_scrap_wall")){line(g,accent,3,6,12,10,2);line(g,hi,3,10,12,6,1);}else if(id.equals("chaos_altar")){for(int i=0;i<3;i++)rect(g,accent,4+i*4,5,2,5);}else{rect(g,accent,6,6,4,4);rect(g,hi,7,7,2,2);}
   g.dispose();return im;
  }
+
+
+    private static final String WEAPON_SPRITES_B64 = "iVBORw0KGgoAAAANSUhEUgAAAUAAAADACAMAAABCiUr0AAAAvVBMVEXJsINrq4ejeVNreGqMXDlrWFBYVFM4UUhtPixSPDdFQ0NFNzU7PDw5NDUzNDMlNzZiJyFAJyc0LCs0IiUrKzErKicqIiQkJickISUgISQZIiUfHSMgHBwaHCBYERM5EBMoFxsoDBIbGR8cGBgdExYcChEXFx4VFBwWFRYUExUUERgUEREUCg8PEhYPDxMODhMODRELDBANChENCgsJCgsICAsIBwoKBQkFBQoFBQUDAgYDAgIJAAQAAAQAAABiS/yTAAAAP3RSTlP///////////////////////////////////////////////////////////////////////////////////+jJJOaAABFuUlEQVR42u19CWOiytat7UBkTIBikiIiIPM8CZj4//+Vbxcm6aS7z+nuc88993v3pqKJGkVYtYe1q4rF4vrZ/qW2+O86nMvlV951Pv/a+/7nAGxyxwrDn78tdA3T/QTwB/YnrFbMZPzkXU65YqhV/wngDwDUGUQJfWf96btcgTHRqo8+AfyuPVuCj5gwiMKmacqm67um6/qP8c4sAwYFGjc6nwB+16YQ+Y6DuGYc+37sATzSqrx8h19zDrUgM1GPPwH8PjucCWyA2dnVEEIcr/ICx3NUNDZ9D0bZpPiEuAngrcNG+wTw29aFDPJNE0yQQVVeVO0wTNM49HELRliWURTlxcBQAC2ivuRVlLfd+Ang9RqCyU2Yi6Iz92XDcAyk2BXjI0EQOA5uHMNx1FszqBW8g6EWySnKo9BF/38CePk7N5aEroM1LQxHbsVzYH6AF2cKBKaXBg8Bx/kPYpAmMAitcldAwt/AZv4jAGqM8DdmDn4FzQhXTMRRWpzFgcWhMgpMx/dNyzHhHkZx6DuG6fuRqZSVL5gO1+lgiasvl/+bAJJADomw/XH/hsyK+dtssKcW4JROuFpRYFoaxEBf5ww/DIPAh5TsW5oGGFqOZVp+COgGJjwNNL7nwdO/LM7/hwBsQzca5mSIKfAeuK343HD9ZPy2XgAH+9sAHKgNJzX5asXxeSuYpgFAFUFURkkYhlGSN0ZQDZkVJUmYQPNcKOP8QOdaBux28X8JwDOiOMokwAwMj0ykA4+gEMWYFG8gI3lBbExCEwUI/W0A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";
+    private static void writeWeaponSpriteAtlas(Path items) throws Exception {
+        BufferedImage atlas=ImageIO.read(new ByteArrayInputStream(Base64.getDecoder().decode(WEAPON_SPRITES_B64)));
+        String[] names={"lasgun","boltgun","bolt_rifle","bolt_pistol","heavy_bolter","plasma_gun","melta_gun",
+                "chainsword","ork_shoota","tyranid_fleshborer","gauss_flayer","tau_pulse_rifle","shuriken_catapult","chaos_bolter","venom_cannon"};
+        if(atlas==null||atlas.getWidth()!=320||atlas.getHeight()!=192)throw new IllegalStateException("Invalid 5x3 weapon sprite atlas");
+        for(int i=0;i<names.length;i++)write(atlas.getSubimage((i%5)*64,(i/5)*64,64,64),items.resolve(names[i]+".png"));
+    }
+
+
+    private static BufferedImage structureKitIcon(String id) {
+        BufferedImage im=image(64,64);Graphics2D g=im.createGraphics();
+        Color dark=new Color(16,20,24),steel=new Color(74,83,88),hi=new Color(181,188,179),gold=new Color(211,169,87);
+        rect(g,dark,0,0,64,64);panel(g,4,4,56,56,new Color(38,48,55),hi,dark);
+        switch(id){
+            case "imperial_bastion_kit" -> {rect(g,steel,11,26,42,26);rect(g,hi,11,23,42,4);for(int x=13;x<48;x+=8)rect(g,gold,x,18,4,8);rect(g,dark,27,34,10,18);rect(g,new Color(35,47,58),19,30,5,6);rect(g,new Color(35,47,58),40,30,5,6);}
+            case "manufactorum_kit" -> {rect(g,steel,12,25,40,27);rect(g,hi,12,22,40,4);rect(g,dark,17,31,10,21);rect(g,dark,34,31,12,21);rect(g,gold,37,8,6,16);rect(g,hi,38,5,4,4);rect(g,new Color(154,58,43),14,28,36,3);}
+            case "ork_fort_kit" -> {rect(g,new Color(79,78,55),10,29,44,23);for(int x=11;x<52;x+=9){rect(g,new Color(150,55,39),x,20,4,10);rect(g,gold,x+1,19,2,3);}rect(g,dark,25,36,14,16);line(g,hi,12,32,50,44,2);}
+            case "chaos_altar_kit" -> {rect(g,new Color(56,34,40),12,40,40,12);rect(g,new Color(90,45,54),17,32,30,8);rect(g,new Color(28,18,25),23,25,18,8);Polygon s=new Polygon(new int[]{32,36,39,35,32,29,25,29},new int[]{11,20,27,31,28,31,27,20},8);g.setColor(new Color(195,49,52));g.fillPolygon(s);}
+            case "necron_obelisk_kit" -> {rect(g,steel,17,46,30,8);rect(g,steel,23,24,18,22);rect(g,new Color(83,255,151),27,13,10,33);rect(g,hi,29,8,6,6);rect(g,new Color(83,255,151),30,4,4,4);}
+            case "tau_shield_generator_kit" -> {rect(g,new Color(66,99,130),12,42,40,10);for(int x:new int[]{14,43})for(int y:new int[]{14,35}){rect(g,new Color(91,145,183),x,y,7,13);rect(g,new Color(227,148,68),x+2,y-3,3,4);}rect(g,new Color(115,206,238),23,24,18,18);rect(g,new Color(220,244,249),28,28,8,10);}
+            case "aeldari_waystone_kit" -> {rect(g,new Color(108,125,133),13,44,38,9);Polygon c=new Polygon(new int[]{32,42,37,32,27,22},new int[]{7,24,42,52,42,24},6);g.setColor(new Color(101,226,215));g.fillPolygon(c);line(g,new Color(225,252,238),32,12,32,49,2);}
+            case "tyranid_biomass_nest_kit" -> {g.setColor(new Color(87,48,86));g.fillOval(9,24,46,30);g.setColor(new Color(165,91,151));g.fillOval(17,28,30,23);for(int x:new int[]{16,25,39,48}){Polygon sp=new Polygon(new int[]{x-4,x,x+4},new int[]{36,9,36},3);g.setColor(new Color(187,231,104));g.fillPolygon(sp);}g.setColor(new Color(92,255,130));g.fillOval(26,33,12,12);}
+            default -> {rect(g,steel,17,42,30,10);rect(g,hi,28,17,8,25);rect(g,gold,30,7,4,13);rect(g,new Color(42,193,213),24,24,20,4);for(int x:new int[]{17,43}){rect(g,steel,x,25,5,17);rect(g,gold,x+1,22,3,4);}}
+        }
+        g.dispose();return im;
+    }
 
     private static void atlasTile(Graphics2D g, int index, Color base,
                                    Color highlight, Color accent, String type) {
@@ -479,103 +513,77 @@ public final class GenerateImperiumAssets {
     private static BufferedImage exoskeletonTexture() {
         BufferedImage im = image(128, 128);
         Graphics2D g = im.createGraphics();
-        Color ceramite = new Color(46, 79, 111);
-        Color blueHi = new Color(135, 174, 204);
-        Color shadow = new Color(14, 23, 33);
-        Color steel = new Color(74, 91, 104);
-        Color steelHi = new Color(174, 190, 196);
-        Color gold = new Color(207, 169, 91);
-        Color red = new Color(151, 42, 43);
-        Color glow = new Color(51, 205, 220);
+        Color ceramite = new Color(39, 66, 92);
+        Color blueHi = new Color(104, 146, 178);
+        Color shadow = new Color(12, 19, 26);
 
-        // UV islands use exactly the same dimensions and offsets as the model.
-        cubeNet(g,0,0,8,8,8,ceramite,blueHi,shadow);          // helmet
-        cubeNet(g,0,22,6,2,1,steel,steelHi,shadow);           // visor strip
-        cubeNet(g,20,22,6,2,1,steel,steelHi,shadow);         // lower brow
-        cubeNet(g,0,26,1,3,3,ceramite,blueHi,shadow);         // left cheek
-        cubeNet(g,12,26,1,3,3,ceramite,blueHi,shadow);        // right cheek
-        cubeNet(g,36,0,8,12,5,ceramite,blueHi,shadow);        // torso
-        cubeNet(g,68,0,8,5,1,steel,steelHi,shadow);           // breastplate
-        cubeNet(g,92,0,7,3,1,new Color(30,43,56),steelHi,shadow); // abdomen
-        cubeNet(g,0,30,6,8,3,new Color(34,48,60),steelHi,shadow); // backpack
-        cubeNet(g,28,30,2,2,1,new Color(15,49,59),glow,shadow);   // power core
-        cubeNet(g,28,34,6,2,1,new Color(27,38,47),steelHi,shadow); // ribbed plate
+        cubeNet(g,0,0,8.4F,8.4F,8.4F,ceramite,blueHi,shadow);
+        cubeNet(g,36,0,8.4F,12.4F,5.4F,ceramite,blueHi,shadow);
+        cubeNet(g,68,0,9.0F,5.8F,1.1F,new Color(48,82,112),blueHi,shadow);
+        cubeNet(g,92,0,7.4F,3.2F,0.9F,new Color(33,54,72),blueHi,shadow);
+        cubeNet(g,0,30,8.0F,9.0F,3.6F,new Color(25,36,46),IRON_LIGHT,shadow);
+        cubeNet(g,28,30,2.4F,2.4F,1.2F,new Color(25,75,91),new Color(101,189,205),shadow);
+        cubeNet(g,36,30,4.5F,12.0F,5.1F,new Color(40,64,84),blueHi,shadow);
+        cubeNet(g,68,30,6.2F,4.6F,6.5F,new Color(44,76,104),blueHi,shadow);
+        cubeNet(g,96,30,5.0F,4.2F,5.8F,new Color(33,54,72),blueHi,shadow);
+        cubeNet(g,0,58,4.8F,12.0F,5.2F,new Color(35,54,72),blueHi,shadow);
+        cubeNet(g,32,58,4.8F,12.0F,5.2F,new Color(35,54,72),blueHi,shadow);
+        cubeNet(g,64,58,5.0F,3.0F,7.0F,new Color(24,32,39),IRON_LIGHT,shadow);
+        cubeNet(g,90,58,5.0F,3.0F,7.0F,new Color(24,32,39),IRON_LIGHT,shadow);
+        cubeNet(g,80,86,4.5F,6.5F,1.0F,new Color(45,76,103),blueHi,shadow);
+        cubeNet(g,96,86,4.5F,6.5F,1.0F,new Color(45,76,103),blueHi,shadow);
+        cubeNet(g,112,86,4.0F,2.5F,0.7F,new Color(32,48,63),blueHi,shadow);
 
-        cubeNet(g,36,30,4,11,5,ceramite,blueHi,shadow);       // arm
-        cubeNet(g,68,30,5,4,6,new Color(54,91,126),blueHi,shadow); // pauldron
-        cubeNet(g,96,30,4,4,5,steel,steelHi,shadow);          // forearm
-        cubeNet(g,0,58,4,12,5,ceramite,blueHi,shadow);        // right leg
-        cubeNet(g,32,58,4,12,5,ceramite,blueHi,shadow);       // left leg
-        cubeNet(g,80,86,4,6,1,steel,steelHi,shadow);          // greaves
-        cubeNet(g,64,58,4,3,6,new Color(31,40,49),steelHi,shadow); // right boots
-        cubeNet(g,90,58,4,3,6,new Color(31,40,49),steelHi,shadow); // left boots
+        // Helmet: dark optical slit, red brow and pale metal insignia.
+        facePanel(g,8,8,9,9,new Color(26,42,57),blueHi,shadow);
+        rect(g, new Color(116,34,37), 9, 9, 7, 2);
+        rect(g, new Color(8,15,22), 9, 12, 7, 3);
+        rect(g, new Color(55,210,218), 11, 13, 4, 1);
+        rect(g, GOLD, 9, 8, 7, 1);
 
-        // Helmet front face: inset black visor, cyan optics and layered brow.
-        facePanel(g,8,8,8,8,new Color(31,46,61),blueHi,shadow);
-        rect(g,red,9,9,6,1);
-        rect(g,shadow,9,11,6,3);
-        rect(g,new Color(25,92,110),10,12,4,1);
-        rect(g,glow,11,12,3,1);
-        rect(g,gold,9,15,6,1);
-        for(int x=9;x<16;x+=2) rivet(g,x,8,1);
+        // Breastplate front and winged device.
+        facePanel(g,69,1,9,6,new Color(41,73,102),blueHi,shadow);
+        rect(g,GOLD,70,2,7,1);
+        g.setColor(new Color(228,215,181));
+        Polygon eagle = new Polygon(new int[]{70,73,75,78,76,74,72},new int[]{4,3,4,3,6,5,6},7);
+        g.fillPolygon(eagle);
+        rect(g,new Color(139,38,39),73,4,2,2);
+        // Abdominal segmented plates.
+        facePanel(g,93,1,7,3,new Color(25,36,46),IRON_LIGHT,shadow);
+        for(int i=0;i<4;i++) line(g,GOLD,94+i*2,2,94+i*2,3,1.0F);
 
-        // Breastplate front: raised aquila, layered collar and unit markings.
-        facePanel(g,69,1,7,5,new Color(45,76,105),blueHi,shadow);
-        rect(g,shadow,70,2,5,1);
-        rect(g,gold,70,3,5,1);
-        Polygon aquila=new Polygon(
-                new int[]{70,72,73,74,75,76,74,73,72},
-                new int[]{4,3,4,3,4,3,5,5,5},9);
-        g.setColor(new Color(228,215,179)); g.fillPolygon(aquila);
-        rect(g,red,72,4,2,1);
-        // Chest side plates and fasteners.
-        facePanel(g,41,5,8,12,ceramite,blueHi,shadow);
-        rect(g,gold,42,6,6,1);
-        for(int y=8;y<16;y+=3) {
-            rect(g,new Color(27,40,54),42,y,6,1);
-            rect(g,new Color(83,111,132),43,y,4,1);
+        // Reactor backpack with four raised exhausts.
+        facePanel(g,4,34,8,9,new Color(23,33,43),IRON_LIGHT,shadow);
+        for(int i=0;i<4;i++) {
+            panel(g,5+i*2,35,1,6,new Color(12,17,20),IRON_LIGHT,shadow);
+            rect(g,new Color(193,73,40),5+i*2,36,1,2);
         }
-        // Segmented abdomen.
-        facePanel(g,93,1,6,3,new Color(28,39,50),steelHi,shadow);
-        for(int y=2;y<4;y++) line(g,gold,94,y,98,y,0.8F);
+        rect(g,GOLD,5,42,6,1);
+        // Chest-mounted power core.
+        facePanel(g,29,31,2,2,new Color(15,42,52),new Color(93,210,225),shadow);
+        rect(g,new Color(53,211,228),29,31,2,1);
+        rect(g,new Color(190,246,236),30,32,1,1);
 
-        // Backpack exhausts and reactor hazard markings.
-        facePanel(g,3,33,6,8,new Color(27,38,48),steelHi,shadow);
-        for(int x=4;x<9;x+=2) {
-            rect(g,shadow,x,34,1,6);
-            rect(g,new Color(190,71,42),x,35,1,2);
+        // Pauldrons carry heraldic markings; forearms and greaves have rivets.
+        facePanel(g,74,37,6,5,new Color(46,77,105),blueHi,shadow);
+        rect(g,new Color(122,32,35),75,38,4,3);
+        rect(g,GOLD,76,38,2,1);
+        facePanel(g,102,36,5,4,new Color(31,49,65),blueHi,shadow);
+        for(int i=0;i<4;i++) rivet(g,103+i,37,1);
+        facePanel(g,5,63,5,12,new Color(34,53,70),blueHi,shadow);
+        facePanel(g,37,63,5,12,new Color(34,53,70),blueHi,shadow);
+        for(int i=0;i<5;i++) {
+            rect(g,GOLD,6,65+i*2,3,1);
+            rect(g,GOLD,38,65+i*2,3,1);
         }
-        rect(g,gold,4,41,4,1);
-        facePanel(g,29,31,2,2,new Color(14,48,58),glow,shadow);
-        rect(g,glow,29,31,2,1);
-        rect(g,new Color(213,248,241),30,32,1,1);
-        facePanel(g,29,35,6,2,new Color(28,42,54),steelHi,shadow);
-        for(int x=30;x<35;x+=2) rect(g,gold,x,36,1,1);
-
-        // Pauldrons get a chapter chevron and riveted rim.
-        facePanel(g,74,36,5,4,new Color(55,94,129),blueHi,shadow);
-        rect(g,red,75,37,3,2);
-        rect(g,gold,75,37,3,1);
-        for(int x=74;x<79;x+=2) rivet(g,x,39,1);
-
-        // Forearm housings, hazard labels and elbow rings.
-        facePanel(g,101,35,4,4,steel,steelHi,shadow);
-        for(int y=36;y<39;y+=2) rect(g,gold,102,y,2,1);
-        // Right and left greaves.
-        facePanel(g,81,87,4,6,ceramite,blueHi,shadow);
-        for(int y=88;y<93;y+=2) line(g,gold,82,y,84,y,0.9F);
-        // Boots: dark rubber soles and toe caps.
-        facePanel(g,70,64,4,3,new Color(34,43,51),steelHi,shadow);
-        facePanel(g,96,64,4,3,new Color(34,43,51),steelHi,shadow);
-        rect(g,red,71,65,2,1);
-        rect(g,red,97,65,2,1);
-
-        // Fine wear on the painted surfaces only, leaving transparent UV gutters.
-        for(int i=0;i<140;i++) {
-            int x = 41 + (i*17)%8;
-            int y = 6 + (i*11)%11;
-            if((i%3)==0) rect(g,new Color(205,205,186,95),x,y,1,1);
-        }
+        facePanel(g,71,65,5,3,new Color(28,37,45),IRON_LIGHT,shadow);
+        facePanel(g,97,65,5,3,new Color(28,37,45),IRON_LIGHT,shadow);
+        // Distinctive knee shield and red warning panels on the shins.
+        facePanel(g,81,87,5,7,new Color(41,68,92),blueHi,shadow);
+        facePanel(g,97,87,5,7,new Color(41,68,92),blueHi,shadow);
+        rect(g,GOLD,82,88,3,1); rect(g,GOLD,98,88,3,1);
+        rect(g,new Color(123,36,36),82,91,3,2);
+        rect(g,new Color(123,36,36),98,91,3,2);
 
         g.dispose();
         return im;
@@ -770,93 +778,97 @@ public final class GenerateImperiumAssets {
     }
 
     private static BufferedImage factionWarriorTexture(String faction) {
-        BufferedImage im = image(128, 128);
-        Graphics2D g = im.createGraphics();
-        Color armour, highlight, accent, shadow, skin;
-        switch (faction) {
-            case "chaos" -> { armour=new Color(58,29,39); highlight=new Color(151,86,79); accent=new Color(191,50,53); shadow=new Color(20,12,17); skin=new Color(116,73,67); }
-            case "necron" -> { armour=new Color(72,87,81); highlight=new Color(159,171,153); accent=new Color(70,239,147); shadow=new Color(17,26,25); skin=new Color(59,89,79); }
-            case "tau" -> { armour=new Color(49,83,125); highlight=new Color(136,171,202); accent=new Color(226,133,61); shadow=new Color(16,28,43); skin=new Color(77,102,126); }
-            case "aeldari" -> { armour=new Color(65,91,99); highlight=new Color(164,195,191); accent=new Color(82,211,197); shadow=new Color(21,33,40); skin=new Color(152,165,161); }
-            case "tyranid" -> { armour=new Color(69,43,83); highlight=new Color(157,93,144); accent=new Color(177,225,96); shadow=new Color(22,16,31); skin=new Color(112,70,105); }
-            case "genestealer" -> { armour=new Color(65,37,85); highlight=new Color(151,83,158); accent=new Color(173,223,105); shadow=new Color(23,15,34); skin=new Color(105,62,132); }
-            case "astartes" -> { armour=new Color(48,65,79); highlight=new Color(145,163,173); accent=new Color(197,160,91); shadow=new Color(18,26,34); skin=new Color(124,143,150); }
-            case "sister" -> { armour=new Color(92,36,47); highlight=new Color(184,147,129); accent=new Color(211,194,163); shadow=new Color(30,18,24); skin=new Color(190,148,116); }
-            case "custodian" -> { armour=new Color(153,111,42); highlight=new Color(237,201,112); accent=new Color(71,45,37); shadow=new Color(33,25,18); skin=new Color(163,137,105); }
-            case "ork_nob" -> { armour=new Color(67,100,43); highlight=new Color(159,157,99); accent=new Color(173,56,35); shadow=new Color(23,31,20); skin=new Color(89,145,54); }
-            case "gretchin" -> { armour=new Color(82,96,55); highlight=new Color(149,139,92); accent=new Color(126,65,41); shadow=new Color(26,32,21); skin=new Color(128,167,82); }
-            case "termagant" -> { armour=new Color(68,43,89); highlight=new Color(147,93,159); accent=new Color(181,224,105); shadow=new Color(21,16,33); skin=new Color(112,72,131); }
-            case "immortal" -> { armour=new Color(84,101,93); highlight=new Color(179,194,173); accent=new Color(57,245,143); shadow=new Color(18,26,24); skin=new Color(63,87,75); }
-            case "crisis" -> { armour=new Color(52,86,127); highlight=new Color(153,185,208); accent=new Color(236,144,63); shadow=new Color(18,31,49); skin=new Color(81,108,136); }
-            case "drukhari" -> { armour=new Color(53,38,72); highlight=new Color(143,111,166); accent=new Color(73,202,193); shadow=new Color(19,15,29); skin=new Color(157,112,160); }
-            case "cultist" -> { armour=new Color(66,39,39); highlight=new Color(145,92,76); accent=new Color(190,55,49); shadow=new Color(27,16,18); skin=new Color(132,91,78); }
-            default -> { armour=new Color(68,78,59); highlight=new Color(148,151,108); accent=new Color(177,145,86); shadow=new Color(24,30,24); skin=new Color(180,137,100); }
+        BufferedImage im=image(128,128);Graphics2D g=im.createGraphics();
+        Color armour,highlight,accent,shadow,skin;
+        switch(faction){
+            case "chaos"->{armour=new Color(58,29,39);highlight=new Color(151,86,79);accent=new Color(191,50,53);shadow=new Color(20,12,17);skin=new Color(116,73,67);}
+            case "necron","immortal"->{armour=new Color(72,87,81);highlight=new Color(159,171,153);accent=new Color(70,239,147);shadow=new Color(17,26,25);skin=new Color(59,89,79);}
+            case "tau"->{armour=new Color(49,83,125);highlight=new Color(136,171,202);accent=new Color(226,133,61);shadow=new Color(16,28,43);skin=new Color(77,102,126);}
+            case "aeldari"->{armour=new Color(65,91,99);highlight=new Color(164,195,191);accent=new Color(82,211,197);shadow=new Color(21,33,40);skin=new Color(152,165,161);}
+            case "tyranid","termagant"->{armour=new Color(69,43,83);highlight=new Color(157,93,144);accent=new Color(177,225,96);shadow=new Color(22,16,31);skin=new Color(112,70,105);}
+            case "genestealer"->{armour=new Color(65,37,85);highlight=new Color(151,83,158);accent=new Color(173,223,105);shadow=new Color(23,15,34);skin=new Color(105,62,132);}
+            case "astartes"->{armour=new Color(48,65,79);highlight=new Color(145,163,173);accent=new Color(197,160,91);shadow=new Color(18,26,34);skin=new Color(124,143,150);}
+            case "sister"->{armour=new Color(92,36,47);highlight=new Color(184,147,129);accent=new Color(211,194,163);shadow=new Color(30,18,24);skin=new Color(190,148,116);}
+            case "custodian"->{armour=new Color(153,111,42);highlight=new Color(237,201,112);accent=new Color(71,45,37);shadow=new Color(33,25,18);skin=new Color(163,137,105);}
+            case "ork_nob"->{armour=new Color(67,100,43);highlight=new Color(159,157,99);accent=new Color(173,56,35);shadow=new Color(23,31,20);skin=new Color(89,145,54);}
+            case "gretchin"->{armour=new Color(82,96,55);highlight=new Color(149,139,92);accent=new Color(126,65,41);shadow=new Color(26,32,21);skin=new Color(128,167,82);}
+            case "crisis"->{armour=new Color(52,86,127);highlight=new Color(153,185,208);accent=new Color(236,144,63);shadow=new Color(18,31,49);skin=new Color(81,108,136);}
+            case "drukhari"->{armour=new Color(53,38,72);highlight=new Color(143,111,166);accent=new Color(73,202,193);shadow=new Color(19,15,29);skin=new Color(157,112,160);}
+            case "cultist"->{armour=new Color(66,39,39);highlight=new Color(145,92,76);accent=new Color(190,55,49);shadow=new Color(27,16,18);skin=new Color(132,91,78);}
+            default->{armour=new Color(68,78,59);highlight=new Color(148,151,108);accent=new Color(177,145,86);shadow=new Color(24,30,24);skin=new Color(180,137,100);}
         }
 
-        cubeNet(g,0,0,7,8,7,skin,highlight,shadow);
-        cubeNet(g,32,0,8,11,5,armour,highlight,shadow);
-        cubeNet(g,62,0,4,10,4,armour.darker(),highlight,shadow);
-        cubeNet(g,82,0,4,10,4,armour.darker(),highlight,shadow);
+        // Match every primary cube to the geometry dimensions in FactionWarriorModel.
+        float hw=7,hh=8,hd=7,bw=8,bh=11,bd=5,aw=4,ah=10,ad=4,lw=4.4F,lh=10,ld=4.4F;
+        if(faction.equals("ork_nob")){hw=8;bw=9;bd=6;aw=4.5F;ad=4.5F;lw=4.8F;ld=4.8F;}
+        if(faction.equals("gretchin")){hw=6;hh=7;hd=6;bw=6;bh=8;bd=4;aw=3;ah=7;ad=3;lw=3.3F;lh=7;ld=3.3F;}
+        if(faction.equals("termagant")){hh=6;bh=9;bd=6;ah=9;}
+        if(faction.equals("necron")||faction.equals("immortal")){bw=6.5F;bd=4;aw=3.4F;ad=3.4F;lw=3.6F;ld=3.6F;}
+        if(faction.equals("crisis")){hw=6.5F;hh=7;hd=6.5F;bw=9;bh=10;bd=6;aw=4.8F;ah=10;ad=4.8F;lw=4.8F;lh=10;ld=4.8F;}
+        if(faction.equals("aeldari")||faction.equals("drukhari")){bw=6.5F;bd=4;aw=3.4F;ad=3.4F;lw=3.8F;ld=3.8F;}
+        if(faction.equals("tyranid")||faction.equals("genestealer")){hh=7;bw=8.5F;bh=10;bd=5.5F;aw=4.2F;ah=9;ad=4.2F;}
+
+        cubeNet(g,0,0,hw,hh,hd,skin,highlight,shadow);
+        cubeNet(g,32,0,bw,bh,bd,armour,highlight,shadow);
+        cubeNet(g,62,0,aw,ah,ad,armour.darker(),highlight,shadow);
+        cubeNet(g,82,0,aw,ah,ad,armour.darker(),highlight,shadow);
         cubeNet(g,42,32,5,4,5,armour,highlight,shadow);
         cubeNet(g,66,32,5,4,5,armour,highlight,shadow);
-        cubeNet(g,0,56,4.4F,10,4.4F,armour.darker(),highlight,shadow);
-        cubeNet(g,20,56,4.4F,10,4.4F,armour.darker(),highlight,shadow);
+        cubeNet(g,0,56,lw,lh,ld,armour.darker(),highlight,shadow);
+        cubeNet(g,20,56,lw,lh,ld,armour.darker(),highlight,shadow);
         cubeNet(g,88,32,6,7,1,armour.brighter(),highlight,shadow);
+        cubeNet(g,0,32,8,3,5.6F,armour.darker(),highlight,shadow);
+        if(faction.equals("astartes")||faction.equals("chaos")||faction.equals("custodian")||faction.equals("crisis"))cubeNet(g,96,0,6,8,3,armour.darker(),highlight,shadow);
+        if(faction.equals("sister")||faction.equals("drukhari")||faction.equals("cultist"))cubeNet(g,96,48,4,8,1,armour.darker(),highlight,shadow);
+        if(faction.equals("necron")||faction.equals("immortal"))cubeNet(g,96,64,6,5,1,armour,highlight,shadow);
+        if(faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer"))cubeNet(g,112,64,2,8,2,armour.darker(),highlight,shadow);
+        if(faction.equals("aeldari")||faction.equals("drukhari")||faction.equals("custodian"))cubeNet(g,112,0,1,3,2,armour,highlight,shadow);
+        if(faction.equals("ork_nob")||faction.equals("chaos")||faction.equals("drukhari")||faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer"))cubeNet(g,112,24,2,4,2,armour,highlight,shadow);
+        if(faction.equals("crisis"))cubeNet(g,112,40,4,4,3,armour,highlight,shadow);
 
-        // Helmet/face: faction-specific lenses and distinctive brow markings.
-        facePanel(g,7,7,7,8,skin,highlight,shadow);
-        rect(g,shadow,7,9,7,2);
-        rect(g,accent,8,11,2,2);
-        rect(g,accent,12,11,2,2);
-        if(faction.equals("necron")) {
-            rect(g,new Color(53,255,137),8,12,2,1);
-            rect(g,new Color(53,255,137),12,12,2,1);
-        }
-        if(faction.equals("tyranid") || faction.equals("genestealer")) {
-            rect(g,new Color(15,18,26),8,14,6,1);
-            rect(g,new Color(226,203,174),8,15,1,2);
-            rect(g,new Color(226,203,174),13,15,1,2);
-        }
+        // Helmet/face.
+        facePanel(g,7,7,(int)hw,(int)hh,skin,highlight,shadow);
+        rect(g,shadow,8,9,Math.max(3,(int)hw-1),2);
+        if(faction.equals("necron")||faction.equals("immortal")){rect(g,new Color(50,255,140),9,11,2,2);rect(g,new Color(50,255,140),13,11,2,2);rect(g,shadow,9,14,6,1);}
+        else if(faction.equals("gretchin")){rect(g,new Color(244,192,60),8,11,2,2);rect(g,new Color(244,192,60),13,11,2,2);rect(g,shadow,9,12,1,1);rect(g,shadow,14,12,1,1);rect(g,new Color(235,224,184),10,15,4,2);}
+        else if(faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer")){rect(g,new Color(155,236,99),8,11,2,2);rect(g,new Color(155,236,99),13,11,2,2);rect(g,shadow,9,12,1,1);rect(g,shadow,14,12,1,1);for(int i=0;i<4;i++)line(g,accent,8+i*2,16,9+i*2,18,1);}
+        else if(faction.equals("custodian")){rect(g,new Color(34,28,23),8,11,7,2);rect(g,new Color(255,215,100),9,11,5,1);rect(g,new Color(238,212,142),10,15,3,1);}
+        else if(faction.equals("crisis")||faction.equals("tau")){rect(g,new Color(24,37,51),8,11,7,2);rect(g,accent,9,11,2,2);rect(g,accent,13,11,2,2);}
+        else if(faction.equals("sister")){rect(g,new Color(28,19,24),8,11,7,2);rect(g,new Color(219,192,163),9,11,5,1);rect(g,accent,10,15,3,1);}
+        else if(faction.equals("cultist")){rect(g,new Color(25,15,17),8,11,7,4);rect(g,accent,10,12,3,1);rect(g,new Color(225,206,171),9,15,1,2);rect(g,new Color(225,206,171),14,15,1,2);}
+        else{rect(g,accent,8,11,2,2);rect(g,accent,13,11,2,2);rect(g,new Color(18,20,20),9,12,1,1);rect(g,new Color(18,20,20),14,12,1,1);}
 
-        // Chest plate, belt and faction insignia.
+        // Faction insignia.
         facePanel(g,37,5,8,11,armour,highlight,shadow);
-        rect(g,accent,39,7,4,2);
-        rect(g,new Color(12,18,22),38,11,6,1);
-        if(faction.equals("chaos")) {
-            Polygon star = new Polygon(new int[]{40,42,44,42,40,38},new int[]{8,10,12,14,12,10},6);
-            g.setColor(new Color(212,177,128)); g.fillPolygon(star);
-        } else if(faction.equals("necron")) {
-            rect(g,accent,40,8,2,6); rect(g,new Color(32,99,69),38,10,6,2);
-        } else if(faction.equals("tau")) {
-            line(g,accent,39,8,44,14,2.0F); line(g,accent,44,8,39,14,2.0F);
-        } else if(faction.equals("aeldari")) {
-            g.setColor(accent); g.drawOval(39,8,5,6);
-        } else if(faction.equals("tyranid") || faction.equals("genestealer")) {
-            for(int i=0;i<3;i++) line(g,accent,39+i*2,8,41+i*2,14,1.0F);
-        } else {
-            rect(g,new Color(216,202,165),40,8,2,6);
-            line(g,GOLD,38,10,46,10,1.0F);
-        }
+        if(faction.equals("chaos")||faction.equals("cultist")){Polygon s=new Polygon(new int[]{40,42,44,42,40,38},new int[]{8,10,12,14,12,10},6);g.setColor(new Color(221,185,138));g.fillPolygon(s);rect(g,accent,41,9,2,4);}
+        else if(faction.equals("necron")||faction.equals("immortal")){rect(g,accent,40,8,2,6);rect(g,new Color(32,99,69),38,10,6,2);for(int y=7;y<15;y+=2)line(g,highlight,39,y,44,y,1);}
+        else if(faction.equals("tau")||faction.equals("crisis")){line(g,accent,39,8,44,14,2);line(g,accent,44,8,39,14,2);rect(g,new Color(230,235,226),41,9,2,4);}
+        else if(faction.equals("aeldari")||faction.equals("drukhari")){g.setColor(accent);g.drawOval(39,8,5,6);line(g,highlight,42,7,42,15,1.2F);if(faction.equals("drukhari"))line(g,new Color(43,236,216),39,14,45,8,1.5F);}
+        else if(faction.equals("sister")){g.setColor(new Color(235,221,193));g.drawOval(40,8,4,4);line(g,accent,42,7,42,15,1.3F);line(g,accent,39,11,45,11,1.3F);}
+        else if(faction.equals("custodian")){g.setColor(new Color(255,223,130));g.drawOval(39,7,6,7);rect(g,new Color(54,34,24),41,9,2,3);for(int i=0;i<3;i++)line(g,new Color(255,228,147),38+i,6,40+i,4,1);}
+        else if(faction.equals("astartes")){Polygon aquila=new Polygon(new int[]{38,40,42,44,46,44,42,40},new int[]{10,8,10,8,10,13,12,13},8);g.setColor(new Color(227,217,184));g.fillPolygon(aquila);rect(g,accent,41,12,2,3);}
+        else if(faction.equals("ork_nob")||faction.equals("gretchin")){rect(g,new Color(130,34,28),39,8,6,2);line(g,new Color(239,197,72),39,12,45,9,2);if(faction.equals("ork_nob"))line(g,shadow,38,7,45,14,2);}
+        else if(faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer")){for(int i=0;i<3;i++)line(g,accent,39+i*2,8,41+i*2,14,1);rect(g,highlight,40,13,4,1);}
+        else{rect(g,new Color(216,202,165),40,8,2,6);line(g,accent,38,10,46,10,1);}
 
-        // Shoulder heraldry and forearm details.
-        facePanel(g,47,37,5,4,armour,highlight,shadow);
-        facePanel(g,71,37,5,4,armour,highlight,shadow);
-        for(int i=0;i<4;i++) {
-            rect(g,accent,48+i%2,38+i/2,1,1);
-            rect(g,accent,72+i%2,38+i/2,1,1);
-        }
-        facePanel(g,5,60,4,10,armour.darker(),highlight,shadow);
-        facePanel(g,25,60,4,10,armour.darker(),highlight,shadow);
-        for(int y=62;y<69;y+=2) {
-            line(g,accent,6,y,8,y,1.0F);
-            line(g,accent,26,y,28,y,1.0F);
-        }
-        // Chest inset and unit serial marks.
-        facePanel(g,89,33,6,7,armour,highlight,shadow);
-        rect(g,accent,90,35,4,1);
-        rect(g,shadow,90,38,4,1);
-        g.dispose();
-        return im;
+        facePanel(g,47,37,5,4,armour,highlight,shadow);facePanel(g,71,37,5,4,armour,highlight,shadow);
+        if(faction.equals("astartes")||faction.equals("custodian")||faction.equals("sister")){rect(g,accent,48,38,3,2);rect(g,new Color(230,220,190),73,38,2,2);line(g,highlight,48,41,52,37,1);}
+        else if(faction.equals("ork_nob")){line(g,accent,47,38,52,41,2);rect(g,new Color(148,36,31),73,38,2,2);}
+        else if(faction.equals("necron")||faction.equals("immortal")){rect(g,accent,48,38,3,2);rect(g,new Color(49,245,140),73,38,2,2);}
+        else if(faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer")){for(int y=38;y<42;y++)rect(g,accent,48+(y%2),y,2,1);for(int y=38;y<42;y++)rect(g,highlight,73-(y%2),y,2,1);}
+        else for(int i=0;i<4;i++){rect(g,accent,48+i%2,38+i/2,1,1);rect(g,accent,72+i%2,38+i/2,1,1);}
+
+        if(faction.equals("astartes")||faction.equals("chaos")||faction.equals("custodian")||faction.equals("crisis")){facePanel(g,97,1,6,8,armour,highlight,shadow);for(int y=2;y<8;y+=2)line(g,accent,98,y,101,y,1);rect(g,shadow,108,2,3,5);rect(g,accent,109,3,1,3);}
+        if(faction.equals("sister")||faction.equals("drukhari")||faction.equals("cultist")){facePanel(g,97,49,4,8,armour.darker(),highlight,shadow);if(faction.equals("sister")){line(g,accent,98,50,99,55,1);line(g,accent,102,50,101,55,1);}if(faction.equals("drukhari")){line(g,new Color(53,234,222),98,50,101,56,1.5F);rect(g,accent,100,53,1,2);}if(faction.equals("cultist")){rect(g,accent,98,51,2,4);rect(g,shadow,101,51,2,4);}}
+        if(faction.equals("necron")||faction.equals("immortal")){facePanel(g,97,65,6,5,armour,highlight,shadow);for(int x=97;x<103;x+=2)line(g,accent,x,65,x,69,1.2F);}
+        if(faction.equals("crisis")){facePanel(g,113,41,4,4,armour,highlight,shadow);rect(g,accent,114,42,2,2);rect(g,new Color(235,238,226),115,43,1,1);}
+        if(faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer")){facePanel(g,113,65,2,8,armour,highlight,shadow);for(int y=66;y<72;y+=2)rect(g,accent,113,y,2,1);}
+        if(faction.equals("ork_nob")||faction.equals("chaos")||faction.equals("drukhari")||faction.equals("tyranid")||faction.equals("termagant")||faction.equals("genestealer")){facePanel(g,113,25,2,4,armour,highlight,shadow);line(g,accent,113,25,114,28,1.2F);}
+
+        facePanel(g,5,60,4,10,armour.darker(),highlight,shadow);facePanel(g,25,60,4,10,armour.darker(),highlight,shadow);
+        for(int y=62;y<69;y+=2){line(g,accent,6,y,8,y,1);line(g,accent,26,y,28,y,1);}
+        for(int i=0;i<80;i++)if(i%3==0)rect(g,new Color(220,218,190,90),34+(i*7)%7,4+(i*11)%10,1,1);
+        g.dispose();return im;
     }
 
     private static BufferedImage icon() {
