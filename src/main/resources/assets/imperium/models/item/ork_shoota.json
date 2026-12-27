@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "imperium:item/ork_shoota",
-    "particle": "imperium:item/ork_shoota"
-  }
-}

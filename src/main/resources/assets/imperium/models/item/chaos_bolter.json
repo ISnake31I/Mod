@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "imperium:item/chaos_bolter",
-    "particle": "imperium:item/chaos_bolter"
-  }
-}
