@@ -1,5 +1,6 @@
 package dev.imperium.registry;
 import dev.imperium.Imperium;import dev.imperium.item.AstartesExoskeletonItem;import dev.imperium.item.ChainswordItem;import dev.imperium.item.ImperialGunItem;
+import dev.imperium.item.StructurePlacerItem;
 import net.minecraft.core.Registry;import net.minecraft.core.registries.BuiltInRegistries;import net.minecraft.world.item.Item;import net.minecraft.world.item.SpawnEggItem;
 public final class ModItems{
  public static final Item CHARGE_CELL=reg("charge_cell"),BOLT_ROUND=reg("bolt_round"),LAS_BOLT=reg("las_bolt"),PLASMA_CELL=reg("plasma_cell"),PROMETHIUM_CELL=reg("promethium_cell"),SCRAP_ROUND=reg("scrap_round"),BIOMASS_SPIKE=reg("biomass_spike"),GAUSS_CELL=reg("gauss_cell"),PULSE_CELL=reg("pulse_cell"),SHURIKEN_DISC=reg("shuriken_disc"),CHAOS_BOLT=reg("chaos_bolt"),VENOM_SPIKE=reg("venom_spike");
@@ -17,6 +18,17 @@ public final class ModItems{
  public static final Item AELDARI_SHURIKEN_CATAPULT=register("shuriken_catapult",new ImperialGunItem(SHURIKEN_DISC,SHURIKEN_DISC,9,6,48,5,.001,1.6F,false,true));
  public static final Item CHAOS_BOLTER_GUN=register("chaos_bolter",new ImperialGunItem(CHAOS_BOLT,CHAOS_BOLT,13,15,52,3.9,.002,.8F,false,true));
  public static final Item TYRANID_VENOM_CANNON=register("venom_cannon",new ImperialGunItem(VENOM_SPIKE,VENOM_SPIKE,19,22,38,2.8,.009,.9F,false,false));
+
+ public static final Item IMPERIAL_BASTION_KIT=register("imperial_bastion_kit",new StructurePlacerItem(StructurePlacerItem.Design.IMPERIAL_BASTION));
+ public static final Item MANUFACTORUM_KIT=register("manufactorum_kit",new StructurePlacerItem(StructurePlacerItem.Design.MANUFACTORUM));
+ public static final Item ORK_FORT_KIT=register("ork_fort_kit",new StructurePlacerItem(StructurePlacerItem.Design.ORK_FORT));
+ public static final Item CHAOS_ALTAR_KIT=register("chaos_altar_kit",new StructurePlacerItem(StructurePlacerItem.Design.CHAOS_ALTAR));
+ public static final Item NECRON_OBELISK_KIT=register("necron_obelisk_kit",new StructurePlacerItem(StructurePlacerItem.Design.NECRON_OBELISK));
+ public static final Item TAU_SHIELD_GENERATOR_KIT=register("tau_shield_generator_kit",new StructurePlacerItem(StructurePlacerItem.Design.TAU_GENERATOR));
+ public static final Item AELDARI_WAYSTONE_KIT=register("aeldari_waystone_kit",new StructurePlacerItem(StructurePlacerItem.Design.AELDARI_WAYSTONE));
+ public static final Item TYRANID_BIOMASS_NEST_KIT=register("tyranid_biomass_nest_kit",new StructurePlacerItem(StructurePlacerItem.Design.TYRANID_NEST));
+ public static final Item VOX_RELAY_KIT=register("vox_relay_kit",new StructurePlacerItem(StructurePlacerItem.Design.VOX_RELAY));
+
  public static final Item CHAIN_SWORD=register("chainsword",new ChainswordItem());
  public static final Item ASTARTES_EXOSKELETON=register("astartes_exoskeleton",new AstartesExoskeletonItem());
  public static final Item ORK_BOY_SPAWN_EGG=register("ork_boy_spawn_egg",new SpawnEggItem(ModEntities.ORK_BOY,0x4D8A35,0x8B2E24,new Item.Properties()));

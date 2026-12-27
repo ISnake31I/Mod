@@ -1,5 +1,5 @@
 {
-  "itemGroup.imperium.arsenal": "Империум — арсенал, войска и строения",
+  "itemGroup.imperium.arsenal": "Империум — оружие, войска и постройки",
   "item.imperium.lasgun": "Лазган M36",
   "item.imperium.boltgun": "Болтер образца Годвин",
   "item.imperium.bolt_rifle": "Болтовая винтовка Астартес",
@@ -84,5 +84,14 @@
   "block.imperium.leman_russ_hull": "Сегмент корпуса танка «Леман Русс»",
   "block.imperium.ork_trukk_hull": "Сегмент корпуса орочьего грузовика",
   "block.imperium.dreadnought_hull": "Броня саркофага дредноута",
-  "block.imperium.titan_hull": "Сегмент брони титана"
+  "block.imperium.titan_hull": "Сегмент брони титана",
+  "item.imperium.imperial_bastion_kit": "Набор постройки имперского бастиона",
+  "item.imperium.manufactorum_kit": "Набор постройки мануфакторума",
+  "item.imperium.ork_fort_kit": "Набор орочьего укрепления",
+  "item.imperium.chaos_altar_kit": "Набор постройки алтаря Хаоса",
+  "item.imperium.necron_obelisk_kit": "Набор постройки обелиска некронов",
+  "item.imperium.tau_shield_generator_kit": "Набор щитового генератора Т’ау",
+  "item.imperium.aeldari_waystone_kit": "Набор постройки путевого камня Эльдар",
+  "item.imperium.tyranid_biomass_nest_kit": "Набор тиранидного биогнезда",
+  "item.imperium.vox_relay_kit": "Набор имперского вокс-ретранслятора"
 }

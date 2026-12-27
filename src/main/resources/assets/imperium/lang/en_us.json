@@ -84,5 +84,14 @@
   "block.imperium.leman_russ_hull": "Leman Russ Tank Hull Segment",
   "block.imperium.ork_trukk_hull": "Ork Trukk Hull Segment",
   "block.imperium.dreadnought_hull": "Dreadnought Sarcophagus Plating",
-  "block.imperium.titan_hull": "Titan Armour Segment"
+  "block.imperium.titan_hull": "Titan Armour Segment",
+  "item.imperium.imperial_bastion_kit": "Imperial Bastion Construction Kit",
+  "item.imperium.manufactorum_kit": "Imperial Manufactorum Construction Kit",
+  "item.imperium.ork_fort_kit": "Ork Scrap Fort Kit",
+  "item.imperium.chaos_altar_kit": "Chaos Altar Construction Kit",
+  "item.imperium.necron_obelisk_kit": "Necron Obelisk Construction Kit",
+  "item.imperium.tau_shield_generator_kit": "T'au Shield Generator Kit",
+  "item.imperium.aeldari_waystone_kit": "Aeldari Waystone Construction Kit",
+  "item.imperium.tyranid_biomass_nest_kit": "Tyranid Biomass Nest Kit",
+  "item.imperium.vox_relay_kit": "Imperial Vox Relay Kit"
 }
