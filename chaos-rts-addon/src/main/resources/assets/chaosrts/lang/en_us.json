@@ -12,5 +12,11 @@
   "entity.chaosrts.bonescaller_unit": "Bonescaller",
   "entity.chaosrts.bonescaller_unit.description": "Long-range skeletal support unit.",
   "entity.chaosrts.bloody_gadfly_unit": "Bloody Gadfly",
-  "entity.chaosrts.bloody_gadfly_unit.description": "Fast flying flanker."
+  "entity.chaosrts.bloody_gadfly_unit.description": "Fast flying flanker.",
+  "building.chaosrts.stockpile": "Chaos Stockpile",
+  "building.chaosrts.stockpile.description": "Stores gathered wood and ore.",
+  "building.chaosrts.farm": "Chaos Garden",
+  "building.chaosrts.farm.description": "Produces food for the faction.",
+  "building.chaosrts.dwelling": "Haunted Dwelling",
+  "building.chaosrts.dwelling.description": "Increases the population supply."
 }
