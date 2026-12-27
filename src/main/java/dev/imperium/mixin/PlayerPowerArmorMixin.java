@@ -21,8 +21,7 @@ public abstract class PlayerPowerArmorMixin {
     private void imperium$resizeAstartes(Pose pose,
             CallbackInfoReturnable<EntityDimensions> cir) {
         if ((Object) this instanceof Player player && PowerArmor.isEquipped(player)) {
-            // Astartes scale: still imposing, but no longer Iron-Golem sized.
-            cir.setReturnValue(cir.getReturnValue().scale(1.25F, 1.20F));
+            cir.setReturnValue(cir.getReturnValue().scale(1.10F, 1.08F));
         }
     }
 

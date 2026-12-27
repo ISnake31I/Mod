@@ -223,22 +223,22 @@
     "mk_x_powered_exoskeleton": {
       "minecraft_equipment_slot": "chest",
       "footprint_blocks": {
-        "width": 0.75,
-        "height": 2.16
+        "width": 0.66,
+        "height": 1.944
       },
       "visual_scale": {
-        "width_depth": 1.25,
-        "height": 1.2
+        "width_depth": 1.1,
+        "height": 1.08
       },
       "features": [
         "single integrated item",
-        "helmet",
-        "chest plate",
-        "power backpack",
-        "pauldrons",
-        "arm guards",
-        "greaves",
-        "locked remaining armour slots"
+        "sealed helmet with visor",
+        "shaped ceramite breastplate",
+        "compact power backpack with exhausts",
+        "articulated pauldrons and forearm guards",
+        "segmented greaves and boots",
+        "vanilla skin hidden under the complete armour mesh",
+        "remaining armour slots locked"
       ]
     }
   },

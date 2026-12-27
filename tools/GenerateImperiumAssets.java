@@ -162,164 +162,190 @@ public final class GenerateImperiumAssets {
 
         Color base, highlight, accent;
         switch (type) {
-            case "las" -> { base = new Color(50, 65, 57); highlight = new Color(142, 164, 145); accent = new Color(62, 218, 223); }
-            case "bolt" -> { base = new Color(43, 45, 43); highlight = new Color(157, 151, 132); accent = new Color(158, 39, 43); }
-            case "rifle" -> { base = new Color(34, 52, 72); highlight = new Color(114, 154, 185); accent = GOLD; }
-            case "plasma" -> { base = new Color(28, 48, 74); highlight = new Color(111, 160, 198); accent = new Color(54, 190, 255); }
-            case "melta" -> { base = new Color(64, 46, 31); highlight = new Color(174, 123, 75); accent = new Color(239, 104, 35); }
-            case "heavy" -> { base = new Color(34, 37, 39); highlight = new Color(144, 151, 150); accent = new Color(202, 166, 87); }
-            case "pistol" -> { base = new Color(47, 49, 51); highlight = new Color(151, 155, 151); accent = new Color(175, 47, 45); }
-            case "shoota" -> { base = new Color(56, 61, 40); highlight = new Color(143, 133, 87); accent = new Color(208, 164, 55); }
-            case "flesh" -> { base = new Color(68, 40, 78); highlight = new Color(164, 89, 143); accent = new Color(173, 226, 98); }
-            case "gauss" -> { base = new Color(27, 49, 40); highlight = new Color(104, 151, 127); accent = new Color(86, 255, 142); }
-            case "pulse" -> { base = new Color(42, 66, 97); highlight = new Color(125, 163, 194); accent = new Color(242, 151, 60); }
-            case "shuriken" -> { base = new Color(55, 62, 68); highlight = new Color(160, 181, 190); accent = new Color(112, 221, 211); }
-            case "chaos" -> { base = new Color(58, 31, 39); highlight = new Color(150, 88, 82); accent = new Color(191, 48, 52); }
-            case "venom" -> { base = new Color(52, 39, 67); highlight = new Color(136, 91, 144); accent = new Color(182, 232, 97); }
+            case "las" -> { base = new Color(54, 75, 65); highlight = new Color(151, 174, 155); accent = new Color(64, 215, 224); }
+            case "bolt" -> { base = new Color(44, 47, 49); highlight = new Color(161, 157, 145); accent = new Color(170, 47, 48); }
+            case "rifle" -> { base = new Color(36, 56, 76); highlight = new Color(128, 166, 194); accent = GOLD; }
+            case "plasma" -> { base = new Color(31, 52, 79); highlight = new Color(123, 174, 211); accent = new Color(60, 199, 255); }
+            case "melta" -> { base = new Color(66, 47, 34); highlight = new Color(177, 130, 85); accent = new Color(240, 113, 42); }
+            case "heavy" -> { base = new Color(35, 39, 43); highlight = new Color(151, 160, 159); accent = new Color(202, 166, 91); }
+            case "pistol" -> { base = new Color(47, 49, 51); highlight = new Color(160, 161, 155); accent = new Color(179, 48, 47); }
+            case "shoota" -> { base = new Color(61, 64, 42); highlight = new Color(154, 145, 95); accent = new Color(209, 166, 66); }
+            case "flesh" -> { base = new Color(71, 44, 84); highlight = new Color(166, 91, 148); accent = new Color(180, 229, 98); }
+            case "gauss" -> { base = new Color(34, 57, 48); highlight = new Color(126, 158, 140); accent = new Color(71, 248, 145); }
+            case "pulse" -> { base = new Color(46, 72, 104); highlight = new Color(145, 177, 208); accent = new Color(240, 151, 64); }
+            case "shuriken" -> { base = new Color(60, 70, 78); highlight = new Color(179, 193, 196); accent = new Color(109, 222, 209); }
+            case "chaos" -> { base = new Color(62, 34, 43); highlight = new Color(160, 92, 90); accent = new Color(204, 49, 60); }
+            case "venom" -> { base = new Color(60, 42, 75); highlight = new Color(154, 103, 158); accent = new Color(185, 235, 105); }
             default -> { base = IRON; highlight = IRON_LIGHT; accent = GOLD; }
         }
 
-        // Narrow opaque edge strips are used by the 2.5D extruded item model.
-        rect(g, new Color(20, 24, 27), 14, 0, 2, 128);
-        rect(g, new Color(20, 24, 27), 112, 0, 2, 128);
-        rect(g, new Color(24, 27, 29), 16, 0, 96, 2);
-        rect(g, new Color(24, 27, 29), 16, 126, 96, 2);
+        // Draw in a horizontal side-view, then angle the complete weapon for the inventory icon.
+        g.translate(64, 64);
+        g.rotate(-Math.PI / 4.0);
+        g.scale(0.82, 0.82);
+        g.translate(-64, -64);
 
-        // Dark outline and continuous weapon silhouette, not an atlas of unrelated tiles.
         if (type.equals("chain")) {
+            // Chainsword: long toothed cutting edge, motor housing, guard and grip.
             Polygon blade = new Polygon(
-                    new int[]{43, 85, 82, 77, 80, 74, 77, 70, 72, 65, 67, 60, 62, 53, 56, 45},
-                    new int[]{8, 8, 23, 23, 34, 34, 46, 46, 60, 60, 72, 72, 84, 84, 96, 96}, 16);
+                    new int[]{29,105,117,112,103,103,94,94,84,84,74,74,64,64,54,54,44,44,34},
+                    new int[]{40,40,47,53,53,58,58,63,63,68,68,73,73,78,78,83,83,88,88},19);
             g.setColor(BLACK); g.fillPolygon(blade);
-            Polygon inner = new Polygon(
-                    new int[]{47, 81, 77, 73, 75, 70, 72, 67, 68, 63, 64, 59, 60, 55, 53, 49},
-                    new int[]{12, 12, 26, 26, 37, 37, 49, 49, 62, 62, 74, 74, 85, 85, 92, 92}, 16);
-            g.setColor(new Color(143, 151, 150)); g.fillPolygon(inner);
-            for (int i = 0; i < 10; i++) {
-                int y = 16 + i * 7;
-                Polygon tooth = new Polygon(new int[]{70, 82, 74}, new int[]{y, y + 4, y + 8}, 3);
-                g.setColor(i % 2 == 0 ? new Color(226, 225, 209) : GOLD);
+            Polygon edge = new Polygon(
+                    new int[]{34,103,112,105,98,98,89,89,79,79,69,69,59,59,49,49,39},
+                    new int[]{43,43,48,51,51,56,56,61,61,66,66,71,71,76,76,81,81},17);
+            g.setColor(new Color(135,145,145)); g.fillPolygon(edge);
+            for(int i=0;i<11;i++) {
+                Polygon tooth = new Polygon(
+                        new int[]{44+i*5,48+i*5,52+i*5},
+                        new int[]{78-i*3,88-i*3,78-i*3},3);
+                g.setColor(i%2==0?new Color(226,226,210):new Color(174,179,174));
                 g.fillPolygon(tooth);
             }
-            panel(g, 48, 89, 27, 18, base, highlight, BLACK);
-            panel(g, 54, 104, 18, 19, new Color(100, 54, 35), new Color(169, 111, 68), BLACK);
-            rect(g, accent, 51, 91, 23, 3);
-            rect(g, BLACK, 58, 108, 10, 4);
-        } else if (type.equals("flesh")) {
-            Polygon organic = new Polygon(
-                    new int[]{52, 75, 91, 86, 102, 91, 81, 78, 70, 65, 54, 42, 33, 37, 27, 37},
-                    new int[]{7, 9, 23, 37, 48, 62, 76, 97, 113, 121, 112, 100, 80, 65, 45, 28}, 16);
-            g.setColor(BLACK); g.fillPolygon(organic);
+            panel(g,20,39,20,27,base,highlight,BLACK);
+            panel(g,8,43,16,17,new Color(83,48,32),new Color(169,115,67),BLACK);
+            rect(g,accent,22,41,16,4);
+            rect(g,GOLD,14,57,15,3);
+            for(int x=25;x<38;x+=5) rivet(g,x,47,1);
+        } else if (type.equals("flesh") || type.equals("venom")) {
+            // Living bio-weapon, with an asymmetrical carapace, feeding grooves and spines.
             Polygon shell = new Polygon(
-                    new int[]{54, 73, 86, 82, 94, 84, 76, 71, 65, 59, 48, 40, 34, 40, 33, 42},
-                    new int[]{12, 14, 27, 39, 49, 62, 78, 96, 111, 114, 105, 93, 79, 63, 46, 29}, 16);
-            g.setColor(base); g.fillPolygon(shell);
-            for (int i = 0; i < 7; i++) {
-                g.setColor(new Color(156, 79, 140));
-                g.fillOval(47 + (i % 3) * 9, 25 + i * 11, 7, 8);
+                    new int[]{12,24,37,48,66,82,102,116,110,98,86,72,57,42,29,16},
+                    new int[]{54,43,35,32,37,31,39,50,59,69,77,85,82,77,68,61},16);
+            g.setColor(BLACK); g.fillPolygon(shell);
+            Polygon core = new Polygon(
+                    new int[]{17,28,40,51,67,81,102,110,100,88,73,59,44,31,21},
+                    new int[]{54,46,39,37,42,37,43,51,58,67,75,77,72,65,59},15);
+            g.setColor(base); g.fillPolygon(core);
+            for(int i=0;i<7;i++) {
+                int x=31+i*10;
+                Polygon spine=new Polygon(new int[]{x,x+5,x+9},new int[]{39-(i%2)*4,23-(i%2)*3,43-(i%2)*4},3);
+                g.setColor(highlight); g.fillPolygon(spine);
+                g.setColor(accent); g.drawLine(x+5,28,x+5,42);
+            }
+            for(int i=0;i<5;i++) {
                 g.setColor(accent);
-                g.drawOval(47 + (i % 3) * 9, 25 + i * 11, 7, 8);
+                g.fillOval(35+i*12,49+(i%2)*7,7,7);
+                g.setColor(new Color(229,247,193));
+                g.drawOval(35+i*12,49+(i%2)*7,7,7);
             }
-            rect(g, accent, 48, 18, 7, 4);
-            rect(g, accent, 66, 20, 7, 4);
+            panel(g,13,51,17,14,new Color(37,28,44),highlight,BLACK);
+            for(int i=0;i<4;i++) line(g,accent,16+i*4,55,16+i*4,62,1.3F);
+        } else if (type.equals("shuriken")) {
+            // Compact Aeldari catapult with a broad disc magazine.
+            panel(g,25,39,71,28,base,highlight,BLACK);
+            panel(g,80,45,32,16,new Color(25,34,43),highlight,BLACK);
+            panel(g,9,45,27,16,base.darker(),highlight,BLACK);
+            panel(g,45,26,34,18,new Color(30,43,53),accent,BLACK);
+            g.setColor(accent); g.drawOval(52,30,19,12);
+            g.setColor(new Color(224,237,228)); g.drawOval(56,32,11,8);
+            panel(g,57,65,24,24,base.darker(),highlight,BLACK);
+            for(int i=0;i<4;i++) {
+                line(g,accent,59+i*5,68,62+i*5,85,1.0F);
+            }
+            line(g,GOLD,29,43,100,43,1.6F);
         } else {
-            // Butt, receiver, barrel and grip are one readable side silhouette.
-            panel(g, 35, 83, 23, 34, BLACK, IRON_LIGHT, BLACK);
-            panel(g, 39, 85, 16, 27, base.darker(), highlight, BLACK);
-            panel(g, 72, 78, 23, 39, BLACK, IRON_LIGHT, BLACK);
-            panel(g, 76, 81, 15, 32, base.darker(), highlight, BLACK);
-            panel(g, 46, 67, 30, 35, BLACK, IRON_LIGHT, BLACK);
-            panel(g, 49, 70, 24, 29, base.darker(), highlight, BLACK);
-            panel(g, 25, 42, 78, 38, BLACK, IRON_LIGHT, BLACK);
-            panel(g, 29, 45, 70, 31, base, highlight, BLACK);
-            panel(g, 45, 17, 29, 34, BLACK, IRON_LIGHT, BLACK);
-            panel(g, 49, 19, 21, 33, base.darker(), highlight, BLACK);
-            panel(g, 42, 7, 35, 15, BLACK, highlight, BLACK);
-            rect(g, highlight, 48, 9, 22, 3);
-            rect(g, accent, 51, 21, 17, 3);
-            panel(g, 40, 35, 48, 9, base.brighter(), highlight, BLACK);
-            rect(g, accent, 31, 49, 63, 3);
-            rect(g, new Color(16, 20, 23), 31, 56, 63, 3);
-            panel(g, 57, 30, 18, 12, new Color(18, 23, 27), highlight, BLACK);
-            rect(g, accent, 62, 33, 8, 4);
+            // A recognisable rifle/pistol silhouette: butt, receiver, barrel, grip and magazine.
+            panel(g,8,48,27,25,base.darker(),highlight,BLACK);  // buttstock
+            panel(g,12,52,18,16,base,highlight,BLACK);
+            rect(g,BLACK,8,70,27,4);
+            panel(g,31,39,60,37,base,highlight,BLACK);          // receiver
+            panel(g,82,48,34,17,base.darker(),highlight,BLACK); // barrel shroud
+            panel(g,103,51,16,11,new Color(22,27,30),highlight,BLACK);
+            rect(g,accent,104,53,10,2);
+            rect(g,new Color(18,23,26),115,51,5,11);
 
-            if (type.equals("plasma")) {
-                panel(g, 42, 20, 36, 20, new Color(19, 41, 66), accent, BLACK);
-                for (int i=0;i<4;i++) {
-                    rect(g, accent, 47+i*8, 23, 4, 14);
-                    rect(g, new Color(207, 245, 255), 48+i*8, 24, 1, 11);
+            // Top rail and optical assembly.
+            panel(g,45,31,31,10,new Color(21,29,35),highlight,BLACK);
+            panel(g,51,23,20,11,base.darker(),highlight,BLACK);
+            rect(g,accent,55,26,12,2);
+            rect(g,BLACK,57,22,9,2);
+
+            // Pistol grip / hand guard.
+            panel(g,43,71,19,26,base.darker(),highlight,BLACK);
+            panel(g,46,75,12,18,new Color(40,44,42),highlight,BLACK);
+            rect(g,BLACK,43,94,19,4);
+            // Magazine / power cell.
+            panel(g,67,70,19,27,base.darker(),highlight,BLACK);
+            panel(g,71,73,11,20,base,highlight,BLACK);
+            rect(g,accent,72,78,9,3);
+            rect(g,BLACK,68,95,17,3);
+            // Trigger guard, trigger and screws.
+            g.setColor(BLACK); g.drawArc(53,66,23,19,180,180);
+            line(g,highlight,62,73,61,82,1.4F);
+            for(int x=39;x<87;x+=12) rivet(g,x,48,1);
+            // Foregrip and barrel fittings.
+            panel(g,89,66,17,10,new Color(25,32,38),highlight,BLACK);
+            rect(g,accent,93,68,9,2);
+
+            if(type.equals("las")) {
+                panel(g,72,42,26,17,new Color(21,44,51),accent,BLACK);
+                for(int i=0;i<4;i++) {
+                    rect(g,accent,76+i*5,44,2,12);
+                    rect(g,new Color(202,252,245),77+i*5,45,1,9);
                 }
-            } else if (type.equals("melta")) {
-                panel(g, 43, 18, 34, 23, new Color(53, 32, 24), accent, BLACK);
-                for (int i=0;i<3;i++) {
-                    rect(g, accent, 49+i*9, 21, 5, 16);
-                    rect(g, new Color(255, 202, 113), 50+i*9, 22, 2, 13);
+                rect(g,highlight,109,55,3,2);
+            } else if(type.equals("bolt") || type.equals("rifle") || type.equals("chaos")) {
+                panel(g,79,41,30,24,new Color(34,37,39),highlight,BLACK);
+                rect(g,accent,84,44,20,3);
+                for(int i=0;i<5;i++) rivet(g,84+i*4,61,1);
+                if(type.equals("chaos")) {
+                    for(int i=0;i<4;i++) {
+                        Polygon spike=new Polygon(new int[]{84+i*7,88+i*7,91+i*7},
+                                new int[]{42,30,42},3);
+                        g.setColor(new Color(193,165,146)); g.fillPolygon(spike);
+                    }
+                    rect(g,new Color(126,21,34),47,34,23,3);
                 }
-            } else if (type.equals("heavy")) {
-                panel(g, 37, 9, 46, 27, base, highlight, BLACK);
-                rect(g, accent, 47, 12, 27, 3);
-                panel(g, 34, 37, 48, 10, base.brighter(), highlight, BLACK);
-                panel(g, 32, 4, 20, 17, BLACK, highlight, BLACK);
-                panel(g, 77, 4, 20, 17, BLACK, highlight, BLACK);
-            } else if (type.equals("pistol")) {
-                panel(g, 39, 32, 39, 37, base, highlight, BLACK);
-                panel(g, 49, 6, 19, 32, base.darker(), highlight, BLACK);
-                panel(g, 52, 71, 24, 40, base.darker(), highlight, BLACK);
-            } else if (type.equals("shoota")) {
-                rect(g, new Color(114, 85, 47), 22, 44, 13, 30);
-                rect(g, new Color(183, 142, 58), 21, 48, 4, 20);
-                line(g, new Color(20, 22, 16), 33, 40, 103, 40, 3);
-                rivet(g, 38, 51, 2); rivet(g, 91, 66, 2);
-                rect(g, accent, 28, 72, 20, 3);
-            } else {
-                panel(g, 56, 14, 22, 29, new Color(20, 36, 42), accent, BLACK);
-                rect(g, accent, 58, 18, 18, 3);
-            }
-            if (type.equals("rifle")) {
-                panel(g, 50, 24, 24, 15, new Color(17, 27, 39), GOLD, BLACK);
-                g.setColor(new Color(177, 220, 232)); g.drawOval(56, 24, 13, 13);
-                line(g, GOLD, 62, 22, 62, 40, 1.4F);
-            }
-            if (type.equals("gauss")) {
-                for (int i=0;i<5;i++) {
-                    rect(g,new Color(48,174,103),48+i*6,23,3,16);
-                    rect(g,new Color(159,255,183),49+i*6,24,1,13);
+            } else if(type.equals("plasma")) {
+                panel(g,71,39,30,29,new Color(20,42,69),accent,BLACK);
+                for(int i=0;i<4;i++) {
+                    rect(g,accent,75+i*6,43,3,20);
+                    rect(g,new Color(202,244,255),76+i*6,44,1,16);
                 }
-                line(g,accent,44,28,82,28,2.0F);
-            } else if (type.equals("pulse")) {
-                panel(g,48,20,31,20,new Color(23,43,66),accent,BLACK);
-                rect(g,accent,52,24,22,3);
-                rect(g,new Color(255,215,145),56,31,14,2);
-            } else if (type.equals("shuriken")) {
+                rect(g,accent,54,25,14,4);
+            } else if(type.equals("melta")) {
+                panel(g,72,40,31,27,new Color(54,32,23),accent,BLACK);
                 for(int i=0;i<3;i++) {
-                    g.setColor(new Color(190,205,208));
-                    g.drawOval(48+i*10,26+(i%2)*8,10,10);
-                    line(g,accent,53+i*10,24+(i%2)*8,53+i*10,38+(i%2)*8,1.2F);
+                    rect(g,accent,77+i*8,43,4,18);
+                    rect(g,new Color(255,215,145),78+i*8,44,2,14);
                 }
-            } else if (type.equals("chaos")) {
+                rect(g,new Color(28,30,29),105,49,10,14);
+            } else if(type.equals("heavy")) {
+                panel(g,46,25,35,18,base,highlight,BLACK);
+                rect(g,accent,51,28,25,3);
+                panel(g,85,43,27,9,new Color(22,27,30),highlight,BLACK);
+                rect(g,BLACK,96,45,3,6);
+                panel(g,67,73,24,29,base.darker(),highlight,BLACK);
+            } else if(type.equals("pistol")) {
+                panel(g,38,36,43,36,base,highlight,BLACK);
+                panel(g,67,72,19,25,base.darker(),highlight,BLACK);
+                rect(g,accent,46,41,28,3);
+            } else if(type.equals("shoota")) {
+                line(g,new Color(20,22,17),37,39,111,45,4.0F);
+                panel(g,74,35,35,25,new Color(94,71,39),new Color(190,149,74),BLACK);
+                rect(g,accent,78,39,20,3);
+                rivet(g,86,55,2); rivet(g,102,55,2);
+            } else if(type.equals("gauss")) {
+                panel(g,71,40,31,27,new Color(22,49,42),accent,BLACK);
                 for(int i=0;i<5;i++) {
-                    Polygon rune=new Polygon(new int[]{49+i*6,52+i*6,55+i*6},new int[]{26,20,26},3);
-                    g.setColor(accent); g.fillPolygon(rune);
+                    rect(g,accent,75+i*5,44,2,18);
+                    rect(g,new Color(206,255,220),76+i*5,45,1,14);
                 }
-                rect(g,new Color(20,12,17),51,32,28,4);
-            } else if (type.equals("venom")) {
-                for(int i=0;i<5;i++) {
-                    g.setColor(new Color(167,82,142));
-                    g.fillOval(48+i*6,24+(i%2)*6,6,7);
-                    g.setColor(accent); g.drawOval(48+i*6,24+(i%2)*6,6,7);
-                }
+                line(g,accent,49,35,83,35,2.0F);
+            } else if(type.equals("pulse")) {
+                panel(g,72,39,30,28,new Color(29,48,76),accent,BLACK);
+                rect(g,accent,77,44,20,3);
+                rect(g,new Color(255,210,143),80,53,15,3);
+                panel(g,52,25,22,14,new Color(34,59,84),highlight,BLACK);
             }
         }
 
-        // Manufacturer marks, screws and edge wear stay on the weapon body.
-        for (int y=48; y<75; y+=9) {
-            rivet(g, 34, y, 1);
-            rivet(g, 94, y, 1);
-        }
-        panel(g, 45, 58, 37, 8, new Color(20, 24, 26), GOLD, BLACK);
-        g.setColor(new Color(235, 224, 193));
-        g.setFont(new Font("Dialog", Font.BOLD, 6));
-        g.drawString(type.equals("flesh") ? "BIO-09" : "MUNITORUM", 48, 64);
+        // Distinct surface seams and manufacturer plate; no opaque background tiles.
+        panel(g,40,57,34,8,new Color(18,23,27),highlight,BLACK);
+        g.setColor(new Color(232,223,194));
+        g.setFont(new Font("Dialog",Font.BOLD,6));
+        g.drawString(type.equals("flesh")||type.equals("venom")?"BIO":"MUNITORUM",44,63);
         g.dispose();
         return im;
     }
@@ -413,77 +439,100 @@ public final class GenerateImperiumAssets {
     private static BufferedImage exoskeletonTexture() {
         BufferedImage im = image(128, 128);
         Graphics2D g = im.createGraphics();
-        Color ceramite = new Color(39, 66, 92);
-        Color blueHi = new Color(104, 146, 178);
-        Color shadow = new Color(12, 19, 26);
+        Color ceramite = new Color(46, 79, 111);
+        Color blueHi = new Color(135, 174, 204);
+        Color shadow = new Color(14, 23, 33);
+        Color steel = new Color(74, 91, 104);
+        Color steelHi = new Color(174, 190, 196);
+        Color gold = new Color(207, 169, 91);
+        Color red = new Color(151, 42, 43);
+        Color glow = new Color(51, 205, 220);
 
-        cubeNet(g,0,0,8.4F,8.4F,8.4F,ceramite,blueHi,shadow);
-        cubeNet(g,36,0,8.4F,12.4F,5.4F,ceramite,blueHi,shadow);
-        cubeNet(g,68,0,9.0F,5.8F,1.1F,new Color(48,82,112),blueHi,shadow);
-        cubeNet(g,92,0,7.4F,3.2F,0.9F,new Color(33,54,72),blueHi,shadow);
-        cubeNet(g,0,30,8.0F,9.0F,3.6F,new Color(25,36,46),IRON_LIGHT,shadow);
-        cubeNet(g,28,30,2.4F,2.4F,1.2F,new Color(25,75,91),new Color(101,189,205),shadow);
-        cubeNet(g,36,30,4.5F,12.0F,5.1F,new Color(40,64,84),blueHi,shadow);
-        cubeNet(g,68,30,6.2F,4.6F,6.5F,new Color(44,76,104),blueHi,shadow);
-        cubeNet(g,96,30,5.0F,4.2F,5.8F,new Color(33,54,72),blueHi,shadow);
-        cubeNet(g,0,58,4.8F,12.0F,5.2F,new Color(35,54,72),blueHi,shadow);
-        cubeNet(g,32,58,4.8F,12.0F,5.2F,new Color(35,54,72),blueHi,shadow);
-        cubeNet(g,64,58,5.0F,3.0F,7.0F,new Color(24,32,39),IRON_LIGHT,shadow);
-        cubeNet(g,90,58,5.0F,3.0F,7.0F,new Color(24,32,39),IRON_LIGHT,shadow);
-        cubeNet(g,80,86,4.5F,6.5F,1.0F,new Color(45,76,103),blueHi,shadow);
-        cubeNet(g,96,86,4.5F,6.5F,1.0F,new Color(45,76,103),blueHi,shadow);
-        cubeNet(g,112,86,4.0F,2.5F,0.7F,new Color(32,48,63),blueHi,shadow);
+        // UV islands use exactly the same dimensions and offsets as the model.
+        cubeNet(g,0,0,8,8,8,ceramite,blueHi,shadow);          // helmet
+        cubeNet(g,0,22,6,2,1,steel,steelHi,shadow);           // visor strip
+        cubeNet(g,36,0,8,12,5,ceramite,blueHi,shadow);        // torso
+        cubeNet(g,68,0,7,5,1,steel,steelHi,shadow);           // breastplate
+        cubeNet(g,92,0,6,3,1,new Color(30,43,56),steelHi,shadow); // abdomen
+        cubeNet(g,0,30,6,8,3,new Color(34,48,60),steelHi,shadow); // backpack
+        cubeNet(g,28,30,2,2,1,new Color(15,49,59),glow,shadow);   // power core
+        cubeNet(g,28,34,6,2,1,new Color(27,38,47),steelHi,shadow); // ribbed plate
 
-        // Helmet: dark optical slit, red brow and pale metal insignia.
-        facePanel(g,8,8,9,9,new Color(26,42,57),blueHi,shadow);
-        rect(g, new Color(116,34,37), 9, 9, 7, 2);
-        rect(g, new Color(8,15,22), 9, 12, 7, 3);
-        rect(g, new Color(55,210,218), 11, 13, 4, 1);
-        rect(g, GOLD, 9, 8, 7, 1);
+        cubeNet(g,36,30,4,11,5,ceramite,blueHi,shadow);       // arm
+        cubeNet(g,68,30,5,4,5,new Color(54,91,126),blueHi,shadow); // pauldron
+        cubeNet(g,96,30,4,4,5,steel,steelHi,shadow);          // forearm
+        cubeNet(g,0,58,4,12,5,ceramite,blueHi,shadow);        // right leg
+        cubeNet(g,32,58,4,12,5,ceramite,blueHi,shadow);       // left leg
+        cubeNet(g,80,86,4,6,1,steel,steelHi,shadow);          // greaves
+        cubeNet(g,64,58,4,3,6,new Color(31,40,49),steelHi,shadow); // right boots
+        cubeNet(g,90,58,4,3,6,new Color(31,40,49),steelHi,shadow); // left boots
 
-        // Breastplate front and winged device.
-        facePanel(g,69,1,9,6,new Color(41,73,102),blueHi,shadow);
-        rect(g,GOLD,70,2,7,1);
-        g.setColor(new Color(228,215,181));
-        Polygon eagle = new Polygon(new int[]{70,73,75,78,76,74,72},new int[]{4,3,4,3,6,5,6},7);
-        g.fillPolygon(eagle);
-        rect(g,new Color(139,38,39),73,4,2,2);
-        // Abdominal segmented plates.
-        facePanel(g,93,1,7,3,new Color(25,36,46),IRON_LIGHT,shadow);
-        for(int i=0;i<4;i++) line(g,GOLD,94+i*2,2,94+i*2,3,1.0F);
+        // Helmet front face: inset black visor, cyan optics and layered brow.
+        facePanel(g,8,8,8,8,new Color(31,46,61),blueHi,shadow);
+        rect(g,red,9,9,6,1);
+        rect(g,shadow,9,11,6,3);
+        rect(g,new Color(25,92,110),10,12,4,1);
+        rect(g,glow,11,12,3,1);
+        rect(g,gold,9,15,6,1);
+        for(int x=9;x<16;x+=2) rivet(g,x,8,1);
 
-        // Reactor backpack with four raised exhausts.
-        facePanel(g,4,34,8,9,new Color(23,33,43),IRON_LIGHT,shadow);
-        for(int i=0;i<4;i++) {
-            panel(g,5+i*2,35,1,6,new Color(12,17,20),IRON_LIGHT,shadow);
-            rect(g,new Color(193,73,40),5+i*2,36,1,2);
+        // Breastplate front: raised aquila, layered collar and unit markings.
+        facePanel(g,69,1,7,5,new Color(45,76,105),blueHi,shadow);
+        rect(g,shadow,70,2,5,1);
+        rect(g,gold,70,3,5,1);
+        Polygon aquila=new Polygon(
+                new int[]{70,72,73,74,75,76,74,73,72},
+                new int[]{4,3,4,3,4,3,5,5,5},9);
+        g.setColor(new Color(228,215,179)); g.fillPolygon(aquila);
+        rect(g,red,72,4,2,1);
+        // Chest side plates and fasteners.
+        facePanel(g,41,5,8,12,ceramite,blueHi,shadow);
+        rect(g,gold,42,6,6,1);
+        for(int y=8;y<16;y+=3) {
+            rect(g,new Color(27,40,54),42,y,6,1);
+            rect(g,new Color(83,111,132),43,y,4,1);
         }
-        rect(g,GOLD,5,42,6,1);
-        // Chest-mounted power core.
-        facePanel(g,29,31,2,2,new Color(15,42,52),new Color(93,210,225),shadow);
-        rect(g,new Color(53,211,228),29,31,2,1);
-        rect(g,new Color(190,246,236),30,32,1,1);
+        // Segmented abdomen.
+        facePanel(g,93,1,6,3,new Color(28,39,50),steelHi,shadow);
+        for(int y=2;y<4;y++) line(g,gold,94,y,98,y,0.8F);
 
-        // Pauldrons carry heraldic markings; forearms and greaves have rivets.
-        facePanel(g,74,37,6,5,new Color(46,77,105),blueHi,shadow);
-        rect(g,new Color(122,32,35),75,38,4,3);
-        rect(g,GOLD,76,38,2,1);
-        facePanel(g,102,36,5,4,new Color(31,49,65),blueHi,shadow);
-        for(int i=0;i<4;i++) rivet(g,103+i,37,1);
-        facePanel(g,5,63,5,12,new Color(34,53,70),blueHi,shadow);
-        facePanel(g,37,63,5,12,new Color(34,53,70),blueHi,shadow);
-        for(int i=0;i<5;i++) {
-            rect(g,GOLD,6,65+i*2,3,1);
-            rect(g,GOLD,38,65+i*2,3,1);
+        // Backpack exhausts and reactor hazard markings.
+        facePanel(g,3,33,6,8,new Color(27,38,48),steelHi,shadow);
+        for(int x=4;x<9;x+=2) {
+            rect(g,shadow,x,34,1,6);
+            rect(g,new Color(190,71,42),x,35,1,2);
         }
-        facePanel(g,71,65,5,3,new Color(28,37,45),IRON_LIGHT,shadow);
-        facePanel(g,97,65,5,3,new Color(28,37,45),IRON_LIGHT,shadow);
-        // Distinctive knee shield and red warning panels on the shins.
-        facePanel(g,81,87,5,7,new Color(41,68,92),blueHi,shadow);
-        facePanel(g,97,87,5,7,new Color(41,68,92),blueHi,shadow);
-        rect(g,GOLD,82,88,3,1); rect(g,GOLD,98,88,3,1);
-        rect(g,new Color(123,36,36),82,91,3,2);
-        rect(g,new Color(123,36,36),98,91,3,2);
+        rect(g,gold,4,41,4,1);
+        facePanel(g,29,31,2,2,new Color(14,48,58),glow,shadow);
+        rect(g,glow,29,31,2,1);
+        rect(g,new Color(213,248,241),30,32,1,1);
+        facePanel(g,29,35,6,2,new Color(28,42,54),steelHi,shadow);
+        for(int x=30;x<35;x+=2) rect(g,gold,x,36,1,1);
+
+        // Pauldrons get a chapter chevron and riveted rim.
+        facePanel(g,73,35,5,4,new Color(55,94,129),blueHi,shadow);
+        rect(g,red,74,36,3,2);
+        rect(g,gold,74,36,3,1);
+        for(int x=73;x<78;x+=2) rivet(g,x,38,1);
+
+        // Forearm housings, hazard labels and elbow rings.
+        facePanel(g,101,35,4,4,steel,steelHi,shadow);
+        for(int y=36;y<39;y+=2) rect(g,gold,102,y,2,1);
+        // Right and left greaves.
+        facePanel(g,81,87,4,6,ceramite,blueHi,shadow);
+        for(int y=88;y<93;y+=2) line(g,gold,82,y,84,y,0.9F);
+        // Boots: dark rubber soles and toe caps.
+        facePanel(g,70,64,4,3,new Color(34,43,51),steelHi,shadow);
+        facePanel(g,96,64,4,3,new Color(34,43,51),steelHi,shadow);
+        rect(g,red,71,65,2,1);
+        rect(g,97,65,2,1);
+
+        // Fine wear on the painted surfaces only, leaving transparent UV gutters.
+        for(int i=0;i<140;i++) {
+            int x = 41 + (i*17)%8;
+            int y = 6 + (i*11)%11;
+            if((i%3)==0) rect(g,new Color(205,205,186,95),x,y,1,1);
+        }
 
         g.dispose();
         return im;
