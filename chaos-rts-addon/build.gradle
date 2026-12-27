@@ -21,9 +21,17 @@ minecraft {
         }
     }
 }
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven { url = 'https://www.cursemaven.com/' }
+}
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+
+    // Compile-only target mod APIs; original mods are not bundled.
+    compileOnly fg.deobf('curse.maven:reign-of-nether-rts-in-minecraft-1118855:9574247')
+    compileOnly fg.deobf('curse.maven:born-in-chaos-686437:7917933')
+    compileOnly fg.deobf('curse.maven:geckolib-388172:6027567')
 }
 tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
