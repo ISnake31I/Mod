@@ -93,3 +93,20 @@ Bone Imp — рабочий; Baby Skeleton — разведчик; Barrel Zombie
 - Получен JAR `chaos-rts-addon-0.1.0.jar` из артефакта Actions. Проверено, что в нём есть `pack.mcmeta`, обе локализации содержат `hud.faction.reignofnether.chaos` и не содержат старый неверный ключ.
 - Скопирована клиентская hotfix-сборка для пользователя: `chaos-rts-addon-0.1.0-clientfix.jar`; размер 36 279 байт; SHA-256 `73a56158cf6b3c70d588bc22ba4bf96302191e4d23deebd8f870540340dca067`.
 - Следующий клиентский тест нужен для подтверждения главного меню, отображения выбранной стороны и спавна/рендера RTS-юнитов. По присланному логу подтверждена регистрация стороны, но не полный матч.
+
+
+## Исправление отсутствующей кнопки фракции — 2026-12-28
+
+### Диагностика по скриншоту и точному JAR 1.5.1d
+- Надпись «Вы наблюдатель» рисуется Reign of Nether, когда локальный игрок отсутствует в списке RTSPlayer (`PlayerClientEvents.isRTSPlayer() == false`). Это означает, что игрок ещё не занял стартовую позицию в RTS-матче.
+- Исследован непосредственно загруженный пользователем `Reign-of-Nether-1.5.1d-RU(1).jar` через javap. В `MatchStartScreen.renderSlotRow` выбор стороны захардкожен массивом `{ VILLAGERS, MONSTERS, PIGLINS, RANDOM }`; дополнительный `PLAYABLE_FACTIONS` там не обходится. Это и объясняет, почему новая фракция была зарегистрирована, но кнопка в стартовом меню не отображалась.
+- Добавлен клиентский `MatchStartScreenMixin`: добавляет пятый selectable faction tile через штатный приватный `renderFactionTile` / invoker, меняет резервируемую ширину с 70 до 92 px, чтобы tile не перекрывал кнопку Ready.
+- Mixin включён через `[[mixins]]` в mods.toml, `chaosrts.mixins.json`, manifest `MixinConfigs`; включены MixinGradle 0.7.x и annotation processor с refmap. Target-методы Reign помечены `remap=false`, поскольку это классы стороннего мода, а не обфусцируемые методы Minecraft.
+- Точная версия 1.5.1d проверена: `MatchStartScreen.renderSlotRow`, `renderFactionTile`, `renderReadyTile` и constant 70 присутствуют в самом загруженном пользователем JAR.
+
+### Сборка
+- Workflow run `52152268390` (#55), commit `150703a9c970f8e49e13537b77f7577678f94db2`: Gradle build и `checkRoster` успешно.
+- Артефакт скачан и проверен: `chaos-rts-addon-0.1.0-faction-ui-fix.jar`, 38 404 bytes.
+- SHA-256: `d2cc588972666f9ad01e19624127adef28bc3929db2d9bf95f7cbb355554c481`.
+- Проверено наличие `MatchStartScreenMixin.class`, `chaosrts.mixins.json`, `chaosrts.refmap.json`, записи в mods.toml и manifest.
+- Runtime-тест внедрения в меню ещё не выполнен. Пользователь должен заменить JAR, открыть экран старта Classic (кнопка режима / F9 при наличии стартовых позиций), занять свободную стартовую позицию и выбрать пятый значок «Порождения хаоса». Пока не выбран слот, игрок остаётся наблюдателем; это штатное состояние Reign of Nether.
