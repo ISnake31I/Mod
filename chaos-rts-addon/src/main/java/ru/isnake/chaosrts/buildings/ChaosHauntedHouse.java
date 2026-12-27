@@ -16,7 +16,7 @@ public final class ChaosHauntedHouse extends HauntedHouse {
     public ChaosHauntedHouse() {
         super();
         this.name = "Chaos Dwelling";
-        this.icon = ResourceLocation.fromNamespaceAndPath("minecraft", "textures/block/dark_oak_log.png");
+        this.icon = new ResourceLocation("minecraft", "textures/block/dark_oak_log.png");
     }
 
     @Override
