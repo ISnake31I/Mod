@@ -1,10 +1,18 @@
 {
   "item.imperium.lasgun": "Лазган M36",
   "item.imperium.boltgun": "Болтер образца Годвин",
+  "item.imperium.bolt_rifle": "Болтовая винтовка",
+  "item.imperium.chainsword": "Цепной меч",
   "item.imperium.charge_cell": "Энергоячейка лазгана",
   "item.imperium.bolt_round": "Болт-патрон",
+  "item.imperium.astartes_helmet": "Шлем силовой брони Mk X",
+  "item.imperium.astartes_chestplate": "Нагрудник силовой брони Mk X",
+  "item.imperium.astartes_leggings": "Поножи силовой брони Mk X",
+  "item.imperium.astartes_boots": "Сапоги силовой брони Mk X",
   "item.imperium.ork_boy_spawn_egg": "Яйцо призыва орка",
+  "item.imperium.hormagaunt_spawn_egg": "Яйцо призыва гормогоунта",
   "block.imperium.vox_beacon": "Вокс-маяк",
   "entity.imperium.ork_boy": "Орк-парень",
+  "entity.imperium.hormagaunt": "Гормогоунт",
   "message.imperium.no_ammo": "Нет боеприпасов!"
 }

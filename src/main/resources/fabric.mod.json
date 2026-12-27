@@ -3,7 +3,7 @@
   "id": "imperium",
   "version": "${version}",
   "name": "Warhammer 40,000: Imperium's Frontier",
-  "description": "An unofficial fan-made 40K survival and combat expansion for Minecraft.",
+  "description": "A 40K survival and combat expansion with Astartes power armour, Orks, Tyranid bioforms and faction weapons.",
   "authors": ["ISnake31I"],
   "license": "All-Rights-Reserved",
   "icon": "assets/imperium/icon.png",
@@ -12,6 +12,9 @@
     "main": ["dev.imperium.Imperium"],
     "client": ["dev.imperium.client.ImperiumClient"]
   },
+  "mixins": [
+    "imperium.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.15.11",
     "minecraft": "~1.21.1",

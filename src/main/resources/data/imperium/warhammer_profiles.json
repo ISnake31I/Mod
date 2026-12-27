@@ -1,0 +1,47 @@
+{
+  "edition": "Warhammer 40,000 11th Edition",
+  "conversion": {
+    "movement": "tabletop inches converted to a relative Minecraft movement speed",
+    "wounds": "1 tabletop Wound = 10 Minecraft health points for these infantry profiles",
+    "saves": "armour saves are represented with armour points/toughness; xenos 5+ saves also have a 1-in-3 save roll",
+    "note": "The Minecraft implementation is a playable balance conversion, not a literal tabletop rules engine."
+  },
+  "intercessor": {
+    "move": "6in",
+    "toughness": 5,
+    "save": "3+",
+    "wounds": 2,
+    "leadership": "6+",
+    "objective_control": 2,
+    "bolt_rifle": {"range": "24in", "attacks": "1 focused / 2 saturation", "strength": "6 / 5", "ap": -1, "damage": "2 / 1"}
+  },
+  "ork_boy": {
+    "move": "6in",
+    "toughness": 5,
+    "save": "5+",
+    "wounds": 3,
+    "leadership": "7+",
+    "objective_control": 2,
+    "shoota": {"range": "18in", "attacks": 2, "strength": 4, "ap": 0, "damage": 1},
+    "choppa": {"attacks": 3, "strength": 5, "ap": -1, "damage": 1},
+    "abilities": ["Waaagh!", "Tide of Muscle / charge aggression"]
+  },
+  "hormagaunt": {
+    "move": "10in",
+    "toughness": 3,
+    "save": "5+",
+    "wounds": 1,
+    "leadership": "8+",
+    "objective_control": 2,
+    "hormagaunt_talons": {"attacks": 3, "skill": "4+", "strength": 3, "ap": -1, "damage": 1},
+    "abilities": ["Bounding Leap", "Synapse faction hook reserved for later"]
+  },
+  "terminator_reference": {
+    "move": "5in",
+    "toughness": 6,
+    "save": "2+",
+    "wounds": 3,
+    "invulnerable_save": "4+",
+    "note": "A Terminator armour set and teleport homer are planned as a separate equipment tier."
+  }
+}

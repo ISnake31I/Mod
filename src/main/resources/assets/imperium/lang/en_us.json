@@ -1,10 +1,18 @@
 {
   "item.imperium.lasgun": "M36 Lasgun",
   "item.imperium.boltgun": "Godwyn-pattern Bolter",
+  "item.imperium.bolt_rifle": "Astartes Bolt Rifle",
+  "item.imperium.chainsword": "Astartes Chainsword",
   "item.imperium.charge_cell": "Lasgun Power Cell",
   "item.imperium.bolt_round": "Bolt Round",
+  "item.imperium.astartes_helmet": "Mk X Power Armour Helmet",
+  "item.imperium.astartes_chestplate": "Mk X Power Armour Chestplate",
+  "item.imperium.astartes_leggings": "Mk X Power Armour Greaves",
+  "item.imperium.astartes_boots": "Mk X Power Armour Boots",
   "item.imperium.ork_boy_spawn_egg": "Ork Boy Spawn Egg",
+  "item.imperium.hormagaunt_spawn_egg": "Hormagaunt Spawn Egg",
   "block.imperium.vox_beacon": "Vox Relay Beacon",
   "entity.imperium.ork_boy": "Ork Boy",
+  "entity.imperium.hormagaunt": "Hormagaunt",
   "message.imperium.no_ammo": "No ammunition!"
 }
