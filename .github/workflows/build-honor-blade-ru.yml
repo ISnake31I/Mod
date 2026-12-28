@@ -1,0 +1,74 @@
+name: Build Honor and Blade RTS Russian edition
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-honor-blade-ru.yml"
+      - "Мод/honor_and_blade_rts-0.4.1.jar"
+      - "Мод/honor_and_blade_ru_patch.json"
+  workflow_dispatch:
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch Russian locale into the original mod JAR
+        run: |
+          python - <<'PY'
+          import json, re, zipfile
+          from pathlib import Path
+
+          source = Path("Мод/honor_and_blade_rts-0.4.1.jar")
+          patch_path = Path("Мод/honor_and_blade_ru_patch.json")
+          output = Path("honor_and_blade_rts-0.4.1-RU.jar")
+          locale_name = "assets/honor_and_blade/lang/ru_ru.json"
+          en_name = "assets/honor_and_blade/lang/en_us.json"
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          placeholders = re.compile(r"%(?:\\d+\\$)?[sdif]")
+
+          with zipfile.ZipFile(source, "r") as zin:
+              names = zin.namelist()
+              if locale_name not in names or en_name not in names:
+                  raise SystemExit("Required en_us.json / ru_ru.json not found in mod JAR")
+              en = json.loads(zin.read(en_name).decode("utf-8"))
+              ru = json.loads(zin.read(locale_name).decode("utf-8"))
+              if set(en) != set(ru):
+                  raise SystemExit("English and Russian locale keys differ")
+              unknown = sorted(set(patch) - set(ru))
+              if unknown:
+                  raise SystemExit("Unknown locale keys: " + ", ".join(unknown))
+              mismatches = []
+              for key, value in patch.items():
+                  if sorted(placeholders.findall(en[key])) != sorted(placeholders.findall(value)):
+                      mismatches.append(key)
+                  ru[key] = value
+              if mismatches:
+                  raise SystemExit("Placeholder mismatch: " + ", ".join(mismatches))
+              ru_bytes = (json.dumps(ru, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+              with zipfile.ZipFile(output, "w") as zout:
+                  for item in zin.infolist():
+                      data = ru_bytes if item.filename == locale_name else zin.read(item.filename)
+                      zout.writestr(item, data)
+
+          Path("ru_ru.json").write_bytes(ru_bytes)
+          report = [
+              "Honor and Blade RTS 0.4.1 — Russian locale update",
+              f"Locale key count: {len(ru)}",
+              f"Translated/polished entries: {len(patch)}",
+              "Placeholder validation: passed",
+              "Original mod code/assets: unchanged",
+              f"Output JAR size: {output.stat().st_size} bytes",
+          ]
+          Path("translation-report.txt").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+          print("\\n".join(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: honor-and-blade-rts-0.4.1-ru
+          path: |
+            honor_and_blade_rts-0.4.1-RU.jar
+            ru_ru.json
+            translation-report.txt
+          if-no-files-found: error
+          retention-days: 30
