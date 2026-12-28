@@ -1,0 +1,43 @@
+name: Export Honor and Blade language files
+
+on:
+  push:
+    paths:
+      - ".github/workflows/export-honor-blade-languages.yml"
+      - "Мод/honor_and_blade_rts-0.4.1.jar"
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract language resources
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          jar = Path("Мод/honor_and_blade_rts-0.4.1.jar")
+          out = Path("exported-honor-blade")
+          out.mkdir(exist_ok=True)
+          with zipfile.ZipFile(jar) as z:
+              paths = [n for n in z.namelist()
+                       if n.endswith(".json") and
+                       ("/lang/" in n or n.endswith("/lang.json") or n.endswith("/en_us.json"))]
+              print("Found language resources:", len(paths))
+              for name in paths:
+                  target = out / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(name))
+                  print(name, len(z.read(name)))
+          with zipfile.ZipFile("honor-blade-language-source.zip", "w", zipfile.ZIP_DEFLATED) as z:
+              for p in out.rglob("*"):
+                  if p.is_file():
+                      z.write(p, p.relative_to(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: honor-blade-language-source
+          path: honor-blade-language-source.zip
+          if-no-files-found: error
+          retention-days: 7
