@@ -45,7 +45,7 @@ jobs:
                   ru[key] = value
               if mismatches:
                   raise SystemExit("Placeholder mismatch: " + ", ".join(mismatches))
-              ru_bytes = (json.dumps(ru, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+              ru_bytes = (json.dumps(ru, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
               with zipfile.ZipFile(output, "w") as zout:
                   for item in zin.infolist():
                       data = ru_bytes if item.filename == locale_name else zin.read(item.filename)
@@ -60,8 +60,8 @@ jobs:
               "Original mod code/assets: unchanged",
               f"Output JAR size: {output.stat().st_size} bytes",
           ]
-          Path("translation-report.txt").write_text("\\n".join(report) + "\\n", encoding="utf-8")
-          print("\\n".join(report))
+          Path("translation-report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+          print("\n".join(report))
           PY
       - uses: actions/upload-artifact@v4
         with:
